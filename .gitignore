@@ -1,0 +1,23 @@
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+Client.launch
+
+# Compiled and generated output
+bin/
+output/
+reobf/
+md5/
+
+# Game run directory (saves, options, logs)
+game/
+
+# Downloaded Minecraft jars
+jars/
+
+# Original decompiled source (regenerable)
+src_original/
