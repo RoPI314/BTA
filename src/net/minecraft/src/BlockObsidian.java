@@ -1,0 +1,20 @@
+package net.minecraft.src;
+
+import java.util.Random;
+
+public class BlockObsidian extends BlockStone {
+	public BlockObsidian(int var1, int var2) {
+		super(var1, var2);
+	}
+
+	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
+	}
+
+	public int quantityDropped(Random var1) {
+		return 1;
+	}
+
+	public int idDropped(int var1, ItemStack var2, Random var3) {
+		return Block.obsidian.blockID;
+	}
+}

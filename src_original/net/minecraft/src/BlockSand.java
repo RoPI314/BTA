@@ -1,0 +1,73 @@
+package net.minecraft.src;
+
+import java.util.Random;
+
+public class BlockSand extends Block {
+	public static boolean fallInstantly = false;
+	public int stepID;
+
+	public BlockSand(int var1, int var2, int var3) {
+		super(var1, var2, Material.sand);
+		this.stepID = var3;
+	}
+
+	public void compact(World var1, int var2, int var3, int var4) {
+		int var5 = var1.getBlockId(var2, var3 - 1, var4);
+		if(var5 == this.stepID) {
+			var1.setBlockWithNotify(var2, var3 - 1, var4, this.blockID);
+			var1.setBlockWithNotify(var2, var3, var4, this.stepID);
+		} else {
+			var1.scheduleBlockUpdate(var2, var3, var4, this.blockID);
+		}
+
+	}
+
+	public void onBlockAdded(World var1, int var2, int var3, int var4) {
+		this.compact(var1, var2, var3, var4);
+		this.tryToFall(var1, var2, var3, var4);
+	}
+
+	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
+		this.tryToFall(var1, var2, var3, var4);
+	}
+
+	private void tryToFall(World var1, int var2, int var3, int var4) {
+		if(canFallBelow(var1, var2, var3 - 1, var4) && var3 >= 0) {
+			EntityFallingSand var5 = new EntityFallingSand(var1, (float)var2 + 0.5F, (float)var3 + 0.5F, (float)var4 + 0.5F, this.blockID, this.stepID);
+			if(fallInstantly) {
+				while(!var5.isDead) {
+					var5.onUpdate();
+				}
+			} else {
+				var1.spawnEntityInWorld(var5);
+			}
+		} else {
+			this.compact(var1, var2, var3, var4);
+		}
+
+	}
+
+	public int tickRate() {
+		return 3;
+	}
+
+	public static boolean canFallBelow(World var0, int var1, int var2, int var3) {
+		int var4 = var0.getBlockId(var1, var2, var3);
+		Block var5 = Block.blocksList[var4];
+		boolean var6 = var4 == 0 || var4 == Block.fire.blockID || var4 == Block.snow.blockID || var5 instanceof BlockClayBrick || var5 instanceof BlockFallingStep || var5 instanceof BlockStep;
+		if(var6) {
+			return true;
+		} else {
+			Material var7 = Block.blocksList[var4].material;
+			return var7 == Material.water || var7 == Material.lava;
+		}
+	}
+
+	public int idDropped(int var1, ItemStack var2, Random var3) {
+		return Item.sandChunk.shiftedIndex;
+	}
+
+	public int quantityDropped(Random var1) {
+		return 6;
+	}
+}
