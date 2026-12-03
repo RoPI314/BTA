@@ -17,7 +17,7 @@ public class ShapelessRecipe implements IRecipe {
         this.resultId = result.itemID;
     }
 
-    public boolean matches(int[] grid) {
+    public boolean matchesGrid(int[] grid) {
         List remaining = new ArrayList();
         for(int i = 0; i < this.ingredients.length; ++i) {
             remaining.add(Integer.valueOf(this.ingredients[i]));
@@ -37,7 +37,7 @@ public class ShapelessRecipe implements IRecipe {
         return remaining.isEmpty();
     }
 
-    public ItemStack getCraftingResult(int[] grid) {
+    public ItemStack craftResult(int[] grid) {
         return new ItemStack(this.resultStack.itemID, this.resultStack.stackSize);
     }
 
@@ -84,7 +84,7 @@ public class ShapelessRecipe implements IRecipe {
         }
     }
 
-    public int getRecipeSize() {
+    public int recipeSize() {
         return this.ingredients.length;
     }
 }

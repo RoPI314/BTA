@@ -1,9 +1,9 @@
 package net.minecraft.src;
 
 public interface IRecipe {
-    boolean matches(int[] grid);
-    ItemStack getCraftingResult(int[] grid);
-    ItemStack[] getExtraOutputs();
-    int getRecipeSize();
+    boolean matchesGrid(int[] grid);
+    ItemStack craftResult(int[] grid);
+    int recipeSize();
     void onCrafted(InventoryCrafting grid);
+    ItemStack[] getExtraOutputs();
 }

@@ -31,6 +31,10 @@ public class CraftingRecipe implements IRecipe {
 		return false;
 	}
 
+	public boolean matchesGrid(int[] grid) {
+		return this.matches(grid);
+	}
+
 	private boolean checkMatch(int[] var1, int var2, int var3, boolean var4) {
 		for(int var5 = 0; var5 < 3; ++var5) {
 			for(int var6 = 0; var6 < 3; ++var6) {
@@ -58,6 +62,11 @@ public class CraftingRecipe implements IRecipe {
 		return new ItemStack(this.resultStack.itemID, this.resultStack.stackSize);
 	}
 
+	public ItemStack craftResult(int[] grid) {
+		return this.getCraftingResult(grid);
+	}
+
+
 	public ItemStack[] getExtraOutputs() {
 		return null;
 	}
@@ -72,5 +81,9 @@ public class CraftingRecipe implements IRecipe {
 
 	public int getRecipeSize() {
 		return this.width * this.height;
+	}
+
+	public int recipeSize() {
+		return this.getRecipeSize();
 	}
 }

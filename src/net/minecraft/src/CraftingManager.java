@@ -170,7 +170,7 @@ public class CraftingManager {
 	public IRecipe findRecipe(int[] var1) {
 		for(int var2 = 0; var2 < this.recipes.size(); ++var2) {
 			IRecipe var3 = (IRecipe)this.recipes.get(var2);
-			if(var3.matches(var1)) {
+			if(var3.matchesGrid(var1)) {
 				return var3;
 			}
 		}
@@ -179,6 +179,6 @@ public class CraftingManager {
 
 	public ItemStack findMatchingRecipe(int[] var1) {
 		IRecipe var2 = this.findRecipe(var1);
-		return var2 == null ? null : var2.getCraftingResult(var1);
+		return var2 == null ? null : var2.craftResult(var1);
 	}
 }
