@@ -66,7 +66,7 @@ public class EntityFallingSand extends Entity {
 			int by = MathHelper.floor_double(this.posY);
 			int bz = MathHelper.floor_double(this.posZ);
 			if(this.worldObj.getBlockId(bx, by, bz) == this.blockID) {
-				this.worldObj.setBlock(bx, by, bz, 0);
+				this.worldObj.setBlockWithNotify(bx, by, bz, 0);
 			}
 
 			boolean step = false;

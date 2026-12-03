@@ -21,7 +21,8 @@ public class BlockOre extends Block {
 		boolean isCoal = this.blockID == Block.oreCoal.blockID;
 		boolean isIron = this.blockID == Block.oreIron.blockID;
 		boolean isDiamond = this.blockID == Block.oreDiamond.blockID;
-		boolean pickaxe = itemStack.getItem() instanceof ItemPickaxe;
+
+		boolean pickaxe = (itemStack != null) && (itemStack.getItem() instanceof ItemPickaxe);
 
 		int droppedID = 0;
 		if (isCoal) {
