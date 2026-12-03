@@ -8,8 +8,8 @@ public class BlockDirt extends Block {
 	}
 
 	protected boolean isItemEfficient(ItemStack held) {
-		return held.itemID == Item.shovel.shiftedIndex
-				|| held.itemID == Item.shovelDiamond.shiftedIndex;
+		return (held != null) && (held.itemID == Item.shovel.shiftedIndex
+				|| held.itemID == Item.shovelDiamond.shiftedIndex);
 	}
 
 	public void attemptToLoosen(World world, int x, int y, int z) {
