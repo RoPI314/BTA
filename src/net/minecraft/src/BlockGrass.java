@@ -47,7 +47,8 @@ public class BlockGrass extends Block {
 		return isItemEfficient(held) ? Block.looseDirt.blockID : Item.dirtChunk.shiftedIndex;
 	}
 
-	public int quantityDropped(int metadata, ItemStack itemStack, Random var3) {
+	@Override
+	public int quantityDropped(ItemStack itemStack, Random var3) {
 		return isItemEfficient(itemStack) ? 1 : 6;
 	}
 }
