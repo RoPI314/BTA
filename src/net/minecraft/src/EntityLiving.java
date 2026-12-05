@@ -375,7 +375,9 @@ public class EntityLiving extends Entity {
 			strength = 1;
 			EntityPlayer player = (EntityPlayer)attacker;
 			ItemStack held = player.getCurrentEquippedItem();
-			boolean isWeapon = held != null && (held.getItem() instanceof ItemSword || held.getItem() instanceof ItemTool);
+			boolean isWeapon = held != null
+					&& (held.getItem() instanceof ItemSword || held.getItem() instanceof ItemTool)
+					&& !(held.getItem() instanceof ItemKnitting);
 			if (!isWeapon) return;
 		}
 

@@ -72,7 +72,7 @@ public class Chunk {
 			for(int var3 = 0; var3 < 16; ++var3) {
 				int var4 = 127;
 
-				for(int var5 = var2 << 11 | var3 << 7; var4 > 0 && Block.lightOpacity[this.blocks[var5 + var4 - 1]] == 0; --var4) {
+				for(int var5 = var2 << 11 | var3 << 7; var4 > 0 && Block.lightOpacity[this.blocks[var5 + var4 - 1] & 255] == 0; --var4) {
 				}
 
 				this.heightMap[var3 << 4 | var2] = (byte)var4;
@@ -140,7 +140,7 @@ public class Chunk {
 			var5 = var2;
 		}
 
-		for(int var6 = var1 << 11 | var3 << 7; var5 > 0 && Block.lightOpacity[this.blocks[var6 + var5 - 1]] == 0; --var5) {
+		for(int var6 = var1 << 11 | var3 << 7; var5 > 0 && Block.lightOpacity[this.blocks[var6 + var5 - 1] & 255] == 0; --var5) {
 		}
 
 		if(var5 != var4) {
@@ -207,8 +207,8 @@ public class Chunk {
 		}
 	}
 
-	public int getBlockID(int var1, int var2, int var3) {
-		return this.blocks[var1 << 11 | var3 << 7 | var2];
+	public int getBlockID(int x, int y, int z) {
+		return this.blocks[x << 11 | z << 7 | y] & 255;
 	}
 
 	public boolean setBlockIDWithMetadata(int var1, int var2, int var3, int var4, int var5) {
@@ -226,7 +226,7 @@ public class Chunk {
 			}
 
 			this.data.set(var1, var2, var3, var5);
-			if(Block.lightOpacity[var6] != 0) {
+			if(Block.lightOpacity[var4] != 0) {
 				if(var2 >= var7) {
 					this.relightBlock(var1, var2 + 1, var3);
 				}
@@ -261,7 +261,7 @@ public class Chunk {
 			}
 
 			this.data.set(var1, var2, var3, 0);
-			if(Block.lightOpacity[var5] != 0) {
+			if(Block.lightOpacity[var4] != 0) {
 				if(var2 >= var6) {
 					this.relightBlock(var1, var2 + 1, var3);
 				}

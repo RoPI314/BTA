@@ -1,35 +1,11 @@
 package net.minecraft.src;
 
-public class ItemReed extends Item {
-	private int blockID;
-
+public class ItemReed extends ItemBlockPlacer {
 	public ItemReed(int var1, Block var2) {
-		super(var1);
-		this.blockID = var2.blockID;
+		super(var1, var2);
 	}
 
-	public boolean onItemUse(ItemStack var1, EntityPlayer var2, World var3, int var4, int var5, int var6, int var7) {
-		if(var3.getBlockId(var4, var5, var6) == Block.snow.blockID) {
-			var7 = 0;
-		} else {
-			var5 += var7 == 0 ? -1 : (var7 == 1 ? 1 : 0);
-			var6 += var7 == 2 ? -1 : (var7 == 3 ? 1 : 0);
-			var4 += var7 == 4 ? -1 : (var7 == 5 ? 1 : 0);
-		}
-
-		if(var1.stackSize == 0) {
-			return false;
-		} else {
-			if(var3.canBlockBePlacedAt(this.blockID, var4, var5, var6, false)) {
-				Block var8 = Block.blocksList[this.blockID];
-				if(var3.setBlockWithNotify(var4, var5, var6, this.blockID)) {
-					Block.blocksList[this.blockID].onBlockPlaced(var3, var4, var5, var6, var7);
-					var3.playSoundEffect((double)((float)var4 + 0.5F), (double)((float)var5 + 0.5F), (double)((float)var6 + 0.5F), var8.stepSound.getStepSound(), (var8.stepSound.getVolume() + 1.0F) / 2.0F, var8.stepSound.getPitch() * 0.8F);
-					--var1.stackSize;
-				}
-			}
-
-			return true;
-		}
+	public boolean onItemUse(ItemStack itemStack, EntityPlayer player, World world, int x, int y, int z, int side) {
+		return false;
 	}
 }

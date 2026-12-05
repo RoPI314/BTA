@@ -7,7 +7,7 @@ public class ItemFirePlough extends ItemKnitting {
 	}
 
 	public boolean onItemUse(ItemStack var1, EntityPlayer var2, World var3, int var4, int var5, int var6, int var7) {
-		if(var1.itemDmg <= 0) {
+		if(var1.itemDmg <= 1) {
 			this.ignite(var3, var4, var5, var6, var7);
 			--var1.stackSize;
 			if(var1.stackSize < 0) {

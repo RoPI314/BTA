@@ -10,7 +10,6 @@ public class EntityFallingStep extends EntityFallingSand {
 
 	public void onUpdate() {
 		if(this.blockID == 0) {
-			System.out.println("FUCK");
 			this.setEntityDead();
 		} else {
 			this.prevPosX = this.posX;
@@ -44,10 +43,13 @@ public class EntityFallingStep extends EntityFallingSand {
 					if(this.fullBlockID < 0 || !this.worldObj.setBlockWithNotify(var1, var2, var3, this.fullBlockID)) {
 						drop = true;
 					}
-				} else if(!this.isCellReplaceable(var1, var2, var3) || !this.worldObj.canBlockBePlacedAt(this.blockID, var1, var2, var3, true) || !this.worldObj.setBlockWithNotify(var1, var2, var3, this.blockID)) {
+				} else if(!this.placeInCell(var1, var2, var3, this.blockID)) {
 					drop = true;
 				}
-				if (drop) this.dropBroken(block);
+
+				if(drop) {
+					this.dropBroken(block);
+				}
 			} else if(this.fallTime > 100) {
 				this.dropBroken(block);
 				this.setEntityDead();

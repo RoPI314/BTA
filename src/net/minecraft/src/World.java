@@ -1594,7 +1594,9 @@ public class World implements IBlockAccess {
 				var8 = var4 & 15;
 				var9 = var4 >> 8 & 15;
 				var10 = var4 >> 16 & 127;
-				byte var15 = var14.blocks[var8 << 11 | var9 << 7 | var10];
+
+
+				int var15 = var14.blocks[var8 << 11 | var9 << 7 | var10] & 255;
 				if(Block.tickOnLoad[var15]) {
 					Block.blocksList[var15].updateTick(this, var8 + var1, var10, var9 + var2, this.rand);
 				}
@@ -1736,20 +1738,30 @@ public class World implements IBlockAccess {
 		int at = this.getBlockId(x, y, z);
 		Block blockAt = Block.blocksList[at];
 		Block block = Block.blocksList[placing];
-
-		AxisAlignedBB var9 = block.getCollisionBoundingBoxFromPool(this, x, y, z);
-		if(var5) {
-			var9 = null;
+		if(block == null) {
+			return false;
 		}
 
-        if ((var9 != null && !this.checkIfAABBIsClear(var9))) return false;
-        return blockAt == Block.waterMoving
+		AxisAlignedBB box = block.getCollisionBoundingBoxFromPool(this, x, y, z);
+		if(var5) {
+			box = null;
+		}
+
+		if(box != null && !this.checkIfAABBIsClear(box)) {
+			return false;
+		}
+
+		// the cell must be empty or hold something that can be built over
+		boolean replaceable = blockAt == null
+				|| blockAt == Block.waterMoving
 				|| blockAt == Block.waterStill
 				|| blockAt == Block.lavaMoving
 				|| blockAt == Block.lavaStill
-				|| !(blockAt instanceof BlockFire)
-				|| blockAt == Block.snow;
-    }
+				|| blockAt instanceof BlockFire
+				|| blockAt instanceof BlockSnow;
+
+		return replaceable && block.canPlaceBlockAt(this, x, y, z);
+	}
 
 	public PathEntity getPathToEntity(Entity var1, Entity var2, float var3) {
 		int var4 = MathHelper.floor_double(var1.posX);

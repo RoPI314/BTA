@@ -5,13 +5,25 @@ import net.minecraft.client.Minecraft;
 public class EntityPlayerSP extends EntityPlayer {
 	public MovementInput movementInput;
 	private Minecraft mc;
+	private volatile String pendingSkinUrl;
+
 
 	public EntityPlayerSP(Minecraft var1, World var2, Session var3) {
 		super(var2);
 		this.mc = var1;
+
 		if(var3 != null && var3.username != null && var3.username.length() > 0) {
-			this.skinUrl = "http://www.minecraft.net/skin/" + var3.username + ".png";
-			System.out.println("Loading texture " + this.skinUrl);
+			final String name = var3.username;
+			new Thread("Skin resolver") {
+				public void run() {
+					String url = SkinResolver.resolveSkinUrl(name);
+					if(url != null) {
+						EntityPlayerSP.this.pendingSkinUrl = url;
+					} else {
+						System.out.println("No skin found for " + name);
+					}
+				}
+			}.start();
 		}
 
 		this.username = var3.username;
@@ -21,10 +33,18 @@ public class EntityPlayerSP extends EntityPlayer {
 		super.updateEntityActionState();
 		this.moveStrafing = this.movementInput.moveStrafe * this.moveSpeed;
 		this.moveForward = this.movementInput.moveForward * this.moveSpeed;
-		this.isJumping = this.movementInput.jump;
+		this.isJumping = this.movementInput.jump && this.health > 4;
 	}
 
 	public void onLivingUpdate() {
+		String pending = this.pendingSkinUrl;
+		if(pending != null) {
+			this.pendingSkinUrl = null;
+			this.skinUrl = pending;
+			System.out.println("Loading texture " + pending);
+			this.mc.renderGlobal.obtainEntitySkin(this);
+		}
+
 		this.movementInput.updatePlayerMoveState(this);
 		if(this.movementInput.sneak && this.ySize < 0.2F) {
 			this.ySize = 0.2F;

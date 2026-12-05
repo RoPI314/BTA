@@ -19,8 +19,15 @@ public class ItemSharpStone extends ItemChisel {
 		return var2;
 	}
 
-	public boolean canHarvestBlock(Block var1) {
-		int var2 = var1.blockID;
-		return var1 instanceof BlockStone || var1 instanceof BlockWeakStone || var2 == Block.oreCoal.blockID || var2 == Block.oreIron.blockID || var1 instanceof BlockLooseBrick || var1 instanceof BlockLooseBrickStep || var1 instanceof BlockLog || var1 instanceof BlockStrippedLog;
+	public boolean canHarvestBlock(Block block) {
+		int blockID = block.blockID;
+		return block instanceof BlockStone
+				|| block instanceof BlockWeakStone
+				|| blockID == Block.oreCoal.blockID
+				|| blockID == Block.oreIron.blockID
+				|| block instanceof BlockLooseBrick
+				|| block instanceof BlockLooseBrickStep
+				|| block instanceof BlockLog
+				|| block instanceof BlockStrippedLog;
 	}
 }

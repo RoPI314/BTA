@@ -10,10 +10,10 @@ public class ItemUnlitTorch extends ItemBlock {
 	}
 
 	public boolean onItemUse(ItemStack itemStack, EntityPlayer player, World world, int x, int y, int z, int side) {
-		int blockID = world.getBlockId(x, y, z);
-		if (blockID == Block.snow.blockID) {
+		int clickedID = world.getBlockId(x, y, z);
+		if(clickedID == Block.snow.blockID) {
 			side = 0;
-		} else if (blockID == Block.torch.blockID) {
+		} else if(clickedID == Block.torch.blockID) {
 			itemStack.itemID = Block.torch.blockID;
 			return false;
 		} else {
@@ -45,12 +45,16 @@ public class ItemUnlitTorch extends ItemBlock {
 		if(itemStack.stackSize == 0) {
 			return false;
 		} else {
-			this.attemptedPlace(itemStack, world, x, y, z);
+			if(this.tryLightFromFire(itemStack, world, x, y, z)) {
+				// lit from fire or lava, so don't place anything
+				return true;
+			}
+
 			if(world.canBlockBePlacedAt(this.blockID, x, y, z, false)) {
-				Block var8 = Block.blocksList[this.blockID];
+				Block block = Block.blocksList[this.blockID];
 				if(world.setBlockAndMetadataWithNotify(x, y, z, this.blockID, this.getMetadata(itemStack))) {
-					Block.blocksList[this.blockID].onBlockPlaced(world, x, y, z, side);
-					world.playSoundEffect((double)((float)x + 0.5F), (double)((float)y + 0.5F), (double)((float)z + 0.5F), var8.stepSound.getStepSound(), (var8.stepSound.getVolume() + 1.0F) / 2.0F, var8.stepSound.getPitch() * 0.8F);
+					block.onBlockPlaced(world, x, y, z, side);
+					world.playSoundEffect((double)((float)x + 0.5F), (double)((float)y + 0.5F), (double)((float)z + 0.5F), block.stepSound.getStepSound(), (block.stepSound.getVolume() + 1.0F) / 2.0F, block.stepSound.getPitch() * 0.8F);
 					--itemStack.stackSize;
 				}
 			}
@@ -59,11 +63,14 @@ public class ItemUnlitTorch extends ItemBlock {
 		}
 	}
 
-	protected void attemptedPlace(ItemStack var1, World var2, int var3, int var4, int var5) {
-		int var6 = var2.getBlockId(var3, var4, var5);
-		Block var7 = Block.blocksList[var6];
-		if(var6 == Block.lavaStill.blockID || var6 == Block.lavaMoving.blockID || var7 instanceof BlockFire) {
-			var1.itemID = Block.torch.blockID;
+	protected boolean tryLightFromFire(ItemStack stack, World world, int x, int y, int z) {
+		int id = world.getBlockId(x, y, z);
+		Block block = Block.blocksList[id];
+		if(id == Block.lavaStill.blockID || id == Block.lavaMoving.blockID || block instanceof BlockFire) {
+			stack.itemID = Block.torch.blockID;
+			return true;
 		}
+
+		return false;
 	}
 }

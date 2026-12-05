@@ -7,8 +7,8 @@ import java.util.Random;
 public class BlockRedstoneTorch extends BlockTorch {
 	private static List torchUpdates = new ArrayList();
 
-	public int getBlockTextureFromSideAndMetadata(int var1, int var2) {
-		return var1 == 1 ? Block.redstoneWire.getBlockTextureFromSideAndMetadata(var1, var2) : super.getBlockTextureFromSideAndMetadata(var1, var2);
+	public int getBlockTextureFromSideAndMetadata(int side, int metadata) {
+		return side == 1 ? Block.redstoneWire.getBlockTextureFromSideAndMetadata(side, metadata) : super.getBlockTextureFromSideAndMetadata(side, metadata);
 	}
 
 	private boolean checkForBurnout(World var1, int var2, int var3, int var4, boolean var5) {

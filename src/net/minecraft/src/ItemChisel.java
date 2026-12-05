@@ -13,7 +13,7 @@ public class ItemChisel extends ItemTool {
 	}
 
 	private static Block[] mergeBlocks(Block[] var0) {
-		Block[] var1 = new Block[]{Block.stone, Block.weakStone, Block.looseBrick, Block.looseBrickStep, Block.wood, Block.strippedLog};
+		Block[] var1 = new Block[]{Block.stone, Block.deepslate, Block.blackstone, Block.weakStone, Block.weakDeepslate, Block.weakBlackstone, Block.looseBrick, Block.looseBrickStep, Block.wood, Block.strippedLog};
 		if(var0 == null) {
 			return var1;
 		}

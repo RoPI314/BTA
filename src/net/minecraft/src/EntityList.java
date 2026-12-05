@@ -9,11 +9,11 @@ public class EntityList {
 	private static Map IDtoClassMapping = new HashMap();
 	private static Map classToIDMapping = new HashMap();
 
-	private static void addMapping(Class var0, String var1, int var2) {
-		stringToClassMapping.put(var1, var0);
-		classToStringMapping.put(var0, var1);
-		IDtoClassMapping.put(Integer.valueOf(var2), var0);
-		classToIDMapping.put(var0, Integer.valueOf(var2));
+	private static void addMapping(Class aClass, String name, int id) {
+		stringToClassMapping.put(name, aClass);
+		classToStringMapping.put(aClass, name);
+		IDtoClassMapping.put(Integer.valueOf(id), aClass);
+		classToIDMapping.put(aClass, Integer.valueOf(id));
 	}
 
 	public static Entity createEntityByName(String var0, World var1) {
@@ -98,6 +98,7 @@ public class EntityList {
 		addMapping(EntityChicken.class, "Chicken", 91);
 		addMapping(EntityTNTPrimed.class, "PrimedTnt", 20);
 		addMapping(EntityFallingSand.class, "FallingSand", 21);
+		addMapping(EntityFallingStep.class, "FallingStep", 22);
 		addMapping(EntityMinecart.class, "Minecart", 40);
 		addMapping(EntityBoat.class, "Boat", 41);
 	}

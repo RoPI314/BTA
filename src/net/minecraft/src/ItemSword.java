@@ -3,15 +3,21 @@ package net.minecraft.src;
 public class ItemSword extends Item {
 	private int weaponDamage;
 
-	public ItemSword(int var1, int var2) {
+	public ItemSword(int var1, int material) {
 		super(var1);
 		this.maxStackSize = 1;
-		this.maxDamage = 9 + var2 * 10;
-		if(var2 == 3) {
-			this.maxDamage *= 4;
+
+		if (material == 0) { // Gold
+			this.maxDamage = 31;
+		} else if (material == 1) { // Stone
+			this.maxDamage = 49;
+		} else if (material == 2) { // Iron
+			this.maxDamage = 499;
+		} else if (material == 3) { // Diamond
+			this.maxDamage = 1560;
 		}
 
-		this.weaponDamage = 2 + var2 * 2;
+		this.weaponDamage = 2 + material * 2;
 	}
 
 	public float getStrVsBlock(ItemStack var1, Block var2) {

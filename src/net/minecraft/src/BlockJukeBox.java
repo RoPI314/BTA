@@ -32,13 +32,13 @@ public class BlockJukeBox extends Block {
 		var1.spawnEntityInWorld(var14);
 	}
 
-	public void dropBlockAsItemWithChance(World var1, ItemStack var2, int var3, int var4, int var5, int var6, float var7) {
-		if(!var1.multiplayerWorld) {
+	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int var6, float var7) {
+		if(!world.multiplayerWorld) {
 			if(var6 > 0) {
-				this.ejectRecord(var1, var3, var4, var5, var6);
+				this.ejectRecord(world, x, y, z, var6);
 			}
 
-			super.dropBlockAsItemWithChance(var1, var2, var3, var4, var5, var6, var7);
+			super.dropBlockAsItemWithChance(world, itemStack, x, y, z, var6, var7);
 		}
 
 	}

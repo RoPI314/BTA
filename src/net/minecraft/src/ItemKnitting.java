@@ -4,10 +4,13 @@ public class ItemKnitting extends ItemTool {
 	int maxKnitting;
 
 	public ItemKnitting(int itemID, int maxKnitting) {
-		super(itemID, 2, 0.0F);
+		super(itemID, 1, 0.0F);
 		this.maxStackSize = 1;
 		this.maxDamage = maxKnitting;
 		this.maxKnitting = maxKnitting;
+	}
+
+	public void hitEntity(ItemStack var1, EntityLiving var2) {
 	}
 
 	public void onItemStackInit(ItemStack itemStack) {
@@ -15,11 +18,15 @@ public class ItemKnitting extends ItemTool {
 	}
 
 	public ItemStack onItemRightClick(ItemStack itemStack, World var2, EntityPlayer var3) {
-		if (itemStack.itemDmg <= 0) {
+		if (itemStack.itemDmg <= 1) {
 			return this.onItemKnitted();
 		}
 		--itemStack.itemDmg;
 		return itemStack;
+	}
+
+	public boolean onItemUse(ItemStack var1, EntityPlayer var2, World var3, int var4, int var5, int var6, int var7) {
+		return true;
 	}
 
 	protected ItemStack onItemKnitted() {

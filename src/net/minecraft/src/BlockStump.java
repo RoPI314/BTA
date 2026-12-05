@@ -4,20 +4,20 @@ import java.util.Random;
 
 public class BlockStump extends Block {
 
-	protected BlockStump(int var1) {
+	protected BlockStump(int var1, int textureIndex) {
 		super(var1, Material.wood);
-		this.blockIndexInTexture = 78;
+		this.blockIndexInTexture = textureIndex;
 	}
 
 	protected void chisel(World var1, int var2, int var3, int var4) {
 		this.chisel(var1, var2, var3, var4, var1.getBlockMetadata(var2, var3, var4));
 	}
 
-	protected void chisel(World var1, int var2, int var3, int var4, int var5) {
-		if(var5 == 0) {
-			var1.setBlockAndMetadataWithNotify(var2, var3, var4, this.blockID, 1);
-		} else if(var5 == 1) {
+	protected void chisel(World var1, int var2, int var3, int var4, int metadata) {
+		if (metadata >= 3) {
 			var1.setBlockWithNotify(var2, var3, var4, Block.workbench.blockID);
+		} else {
+			var1.setBlockAndMetadataWithNotify(var2, var3, var4, this.blockID, metadata + 1);
 		}
 
 	}
@@ -34,8 +34,24 @@ public class BlockStump extends Block {
 		return 0;
 	}
 
-	public int getBlockTextureFromSideAndMetadata(int var1, int var2) {
-		return var1 == 0 ? 21 : (var1 == 1 ? (var2 == 0 ? 21 : 77) : (var2 == 0 ? 106 : (var1 != 2 && var1 != 4 ? this.blockIndexInTexture : this.blockIndexInTexture + 1)));
+	public int getBlockTextureFromSideAndMetadata(int side, int metadata) {
+		if(side == 0) {
+			return 21;
+		}
+
+		if(side == 1) {
+			if(metadata == 0) {
+				return 21;
+			}
+			return 59;
+		}
+
+		// sides 2-5
+		if(metadata == 0) {
+			return 106;
+		}
+
+		return this.blockIndexInTexture + metadata - 1;
 	}
 
 	public int getBlockTextureFromSide(int var1) {

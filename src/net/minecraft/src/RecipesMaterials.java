@@ -19,5 +19,9 @@ public class RecipesMaterials {
 				.setDamagedOnCraft(Item.axeDiamond, 1)
 				.addExtraOutput(new ItemStack(Item.bark, 1))
 				.addExtraOutput(new ItemStack(Item.sawdust, 4));
+
+		// Ores
+		CM.addShapelessRecipe(new ItemStack(Item.coal, 1), Item.coalDust, Item.coalDust);
+		CM.addShapelessRecipe(new ItemStack(Item.ironChunk, 1), Item.ironDust, Item.ironDust);
 	}
 }

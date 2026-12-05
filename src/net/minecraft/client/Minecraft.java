@@ -127,7 +127,7 @@ public abstract class Minecraft implements Runnable {
 	long systemTime = System.currentTimeMillis();
 	private int joinPlayerCounter = 0;
 	public static Minecraft mcInstance;
-	public static String version = "Better Than Alpha v0.1.1";
+	public static String version = "Better Than Alpha v0.2.0";
 
 	public Minecraft(Component var1, Canvas var2, MinecraftApplet var3, int var4, int var5, boolean var6) {
 		this.tempDisplayWidth = var4;

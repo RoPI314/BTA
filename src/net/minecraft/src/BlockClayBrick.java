@@ -28,7 +28,7 @@ public class BlockClayBrick extends Block {
 	}
 
 	private void handleDrying(World world, int x, int y, int z, Random random) {
-		if(random.nextInt(9) <= 0) {
+		if(random.nextInt(10) == 0) {
 			int var6 = world.getBlockMetadata(x, y, z);
 			if(var6 < 15) {
 				++var6;
@@ -59,9 +59,11 @@ public class BlockClayBrick extends Block {
 	}
 
 	public boolean canPlaceBlockAt(World world, int x, int y, int z) {
-		int var5 = world.getBlockId(x, y - 1, z);
-		Block var6 = Block.blocksList[var5];
-		return var6 instanceof BlockDirt || var6 instanceof BlockGrass || var6 instanceof BlockSand || var6 instanceof BlockClay || var6 instanceof BlockStone || var6 instanceof BlockOre || var6 instanceof BlockOreBlock || var6 instanceof BlockBookshelf || var6 instanceof BlockStump || var6 instanceof BlockGlass || var6 == Block.cobblestone || var6 == Block.cobblestoneMossy || var6 == Block.wood || var6 == Block.planks || var6 == Block.cloth;
+		int below = world.getBlockId(x, y - 1, z);
+		Block block = Block.blocksList[below];
+		boolean ok = block != null && block.isOpaqueCube();
+		System.out.println("canPlaceBlockAt " + x + "," + y + "," + z + " below=" + below + " -> " + ok);
+		return ok;
 	}
 
 	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {

@@ -57,13 +57,19 @@ public class BlockSand extends Block {
 	}
 
 	public static boolean canFallBelow(World var0, int var1, int var2, int var3) {
-		int var4 = var0.getBlockId(var1, var2, var3);
-		Block var5 = Block.blocksList[var4];
-		boolean var6 = var4 == 0 || var4 == Block.fire.blockID || var4 == Block.snow.blockID || var5 instanceof BlockClayBrick || var5 instanceof BlockFallingStep || var5 instanceof BlockStep;
+		int below = var0.getBlockId(var1, var2, var3);
+		Block block = Block.blocksList[below];
+		boolean var6 = below == 0
+				|| below == Block.fire.blockID
+				|| below == Block.snow.blockID
+				|| block instanceof BlockClayBrick
+				|| block instanceof BlockFallingStep
+				|| block instanceof BlockStep
+				|| block instanceof BlockTorch;
 		if(var6) {
 			return true;
 		} else {
-			Material var7 = Block.blocksList[var4].material;
+			Material var7 = Block.blocksList[below].material;
 			return var7 == Material.water || var7 == Material.lava;
 		}
 	}

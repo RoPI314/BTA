@@ -76,14 +76,14 @@ public class BlockLeaves extends BlockLeavesBase {
 		}
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
+	public void updateTick(World var1, int var2, int var3, int var4, Random random) {
 		int var6 = var1.getBlockMetadata(var2, var3, var4);
 		if(var6 == 0) {
 			this.decayCounter = 0;
 			this.updateCurrentLeaves(var1, var2, var3, var4);
 		} else if(var6 == 1) {
 			this.removeLeaves(var1, var2, var3, var4);
-		} else if(var5.nextInt(10) == 0) {
+		} else if(random.nextInt(10) == 0) {
 			this.updateCurrentLeaves(var1, var2, var3, var4);
 		}
 
@@ -94,8 +94,8 @@ public class BlockLeaves extends BlockLeavesBase {
 		var1.setBlockWithNotify(var2, var3, var4, 0);
 	}
 
-	public int quantityDropped(Random var1) {
-		return 0;
+	public int quantityDropped(Random random) {
+		return random.nextInt(20) == 0 ? 1 : 0;
 	}
 
 	public int idDropped(int var1, ItemStack var2, Random var3) {

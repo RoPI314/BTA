@@ -55,8 +55,6 @@ public class CraftingManager {
 		this.addRecipe(new ItemStack(Block.button, 1), new Object[]{"#", "#", Character.valueOf('#'), Block.stone});
 		this.addRecipe(new ItemStack(Block.pressurePlateStone, 1), new Object[]{"###", Character.valueOf('#'), Block.stone});
 		this.addRecipe(new ItemStack(Block.pressurePlateWood, 1), new Object[]{"###", Character.valueOf('#'), Block.planks});
-		this.addRecipe(new ItemStack(Item.firePlough, 1), new Object[]{"##", Character.valueOf('#'), Item.stick});
-		this.addRecipe(new ItemStack(Item.unlitTorch, 1), new Object[]{"X", "#", Character.valueOf('X'), Item.coal, Character.valueOf('#'), Item.stick});
 
 		this.addRecipe(new ItemStack(Block.looseDirtStep, 1), new Object[]{"##", "##", Character.valueOf('#'), Item.dirtChunk});
 		this.addRecipe(new ItemStack(Block.looseDirtStep, 4), new Object[]{"##", Character.valueOf('#'), Block.looseDirt});
@@ -81,11 +79,6 @@ public class CraftingManager {
 		this.addRecipe(new ItemStack(Block.looseBrickStep, 4), new Object[]{"##", Character.valueOf('#'), Block.looseBrick});
 		this.addRecipe(new ItemStack(Block.looseBrick, 1), new Object[]{"#", "#", Character.valueOf('#'), Block.looseBrickStep});
 		this.addRecipe(new ItemStack(Block.brickOvenIdle, 1), new Object[]{"##", "##", Character.valueOf('#'), Block.looseBrickStep});
-
-		this.addRecipe(new ItemStack(Item.coal, 1), new Object[]{"##", Character.valueOf('#'), Item.coalDust});
-		this.addRecipe(new ItemStack(Item.coal, 1), new Object[]{"#", "#", Character.valueOf('#'), Item.coalDust});
-		this.addRecipe(new ItemStack(Item.ironChunk, 1), new Object[]{"##", Character.valueOf('#'), Item.ironDust});
-		this.addRecipe(new ItemStack(Item.ironChunk, 1), new Object[]{"#", "#", Character.valueOf('#'), Item.ironDust});
 
 		this.addRecipe(new ItemStack(Item.ingotIron, 1), new Object[]{"###", "###", "###", Character.valueOf('#'), Item.ironNugget});
 		this.addRecipe(new ItemStack(Item.ironNugget, 9), new Object[]{"#", Character.valueOf('#'), Item.ingotIron});

@@ -181,8 +181,8 @@ public class BlockStairs extends Block {
 		return this.modelBlock.quantityDropped(var1);
 	}
 
-	public int getBlockTextureFromSideAndMetadata(int var1, int var2) {
-		return this.modelBlock.getBlockTextureFromSideAndMetadata(var1, var2);
+	public int getBlockTextureFromSideAndMetadata(int side, int metadata) {
+		return this.modelBlock.getBlockTextureFromSideAndMetadata(side, metadata);
 	}
 
 	public int getBlockTextureFromSide(int var1) {
@@ -226,8 +226,8 @@ public class BlockStairs extends Block {
 		this.modelBlock.onBlockRemoval(var1, var2, var3, var4);
 	}
 
-	public void dropBlockAsItemWithChance(World var1, ItemStack var2, int var3, int var4, int var5, int var6, float var7) {
-		this.modelBlock.dropBlockAsItemWithChance(var1, var2, var3, var4, var5, var6, var7);
+	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int var6, float var7) {
+		this.modelBlock.dropBlockAsItemWithChance(world, itemStack, x, y, z, var6, var7);
 	}
 
 	public void dropBlockAsItem(World var1, ItemStack var2, int var3, int var4, int var5, int var6) {

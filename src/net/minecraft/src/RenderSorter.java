@@ -9,13 +9,24 @@ public class RenderSorter implements Comparator {
 		this.baseEntity = var1;
 	}
 
-	public int doCompare(WorldRenderer var1, WorldRenderer var2) {
-		boolean var3 = var1.isInFrustum;
-		boolean var4 = var2.isInFrustum;
-		return var3 && !var4 ? 1 : (var4 && !var3 ? -1 : (var1.distanceToEntitySquared(this.baseEntity) < var2.distanceToEntitySquared(this.baseEntity) ? 1 : -1));
+	public int doCompare(WorldRenderer a, WorldRenderer b) {
+		if(a == b) {
+			return 0;
+		}
+
+		if(a.isInFrustum != b.isInFrustum) {
+			return a.isInFrustum ? 1 : -1;
+		}
+
+		int byDistance = Double.compare(b.distanceToEntitySquared(this.baseEntity), a.distanceToEntitySquared(this.baseEntity));
+		if(byDistance != 0) {
+			return byDistance;
+		}
+
+		return Integer.compare(b.chunkIndex, a.chunkIndex);
 	}
 
-	public int compare(Object var1, Object var2) {
-		return this.doCompare((WorldRenderer)var1, (WorldRenderer)var2);
+	public int compare(Object a, Object b) {
+		return this.doCompare((WorldRenderer)a, (WorldRenderer)b);
 	}
 }

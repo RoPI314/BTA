@@ -15,15 +15,15 @@ public class BlockDoor extends Block {
 		this.setBlockBounds(0.5F - var3, 0.0F, 0.5F - var3, 0.5F + var3, var4, 0.5F + var3);
 	}
 
-	public int getBlockTextureFromSideAndMetadata(int var1, int var2) {
-		if(var1 != 0 && var1 != 1) {
-			int var3 = this.getState(var2);
-			if((var3 == 0 || var3 == 2) ^ var1 <= 3) {
+	public int getBlockTextureFromSideAndMetadata(int side, int metadata) {
+		if(side != 0 && side != 1) {
+			int var3 = this.getState(metadata);
+			if((var3 == 0 || var3 == 2) ^ side <= 3) {
 				return this.blockIndexInTexture;
 			} else {
-				int var4 = var3 / 2 + (var1 & 1 ^ var3);
-				var4 += (var2 & 4) / 4;
-				int var5 = this.blockIndexInTexture - (var2 & 8) * 2;
+				int var4 = var3 / 2 + (side & 1 ^ var3);
+				var4 += (metadata & 4) / 4;
+				int var5 = this.blockIndexInTexture - (metadata & 8) * 2;
 				if((var4 & 1) != 0) {
 					var5 = -var5;
 				}

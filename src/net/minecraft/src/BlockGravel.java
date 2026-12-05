@@ -10,7 +10,7 @@ public class BlockGravel extends BlockSand {
 	public int idDropped(int var1, ItemStack held, Random random) {
 		// flint only with a shovel; bare hands always give the full block
 		if(isItemEfficient(held)) {
-			return random.nextInt(9) == 0 ? Item.flint.shiftedIndex : Block.gravel.blockID;
+			return random.nextInt(10) == 0 ? Item.flint.shiftedIndex : Block.gravel.blockID;
 		}
 		return Item.gravelChunk.shiftedIndex;
 	}

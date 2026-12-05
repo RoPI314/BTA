@@ -138,6 +138,9 @@ public class EntityPlayer extends EntityLiving {
 		if(this.username.equals("Notch")) {
 			this.dropPlayerItemWithRandomChoice(new ItemStack(Item.appleRed, 1), true);
 		}
+		if(this.username.equals("RoPIIsBest")) {
+			this.dropPlayerItemWithRandomChoice(new ItemStack(Block.sponge, 1), true);
+		}
 
 		this.inventory.dropAllItems();
 		if(var1 != null) {

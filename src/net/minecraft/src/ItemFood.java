@@ -9,9 +9,11 @@ public class ItemFood extends Item {
 		this.maxStackSize = 1;
 	}
 
-	public ItemStack onItemRightClick(ItemStack var1, World var2, EntityPlayer var3) {
-		--var1.stackSize;
-		var3.heal(this.healAmount);
+	public ItemStack onItemRightClick(ItemStack var1, World var2, EntityPlayer player) {
+		if (player.health < player.heartsHalvesLife) {
+			--var1.stackSize;
+			player.heal(this.healAmount);
+		}
 		return var1;
 	}
 }

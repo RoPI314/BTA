@@ -30,9 +30,43 @@ public class BlockReed extends Block {
 
 	}
 
-	public boolean canPlaceBlockAt(World var1, int var2, int var3, int var4) {
-		int var5 = var1.getBlockId(var2, var3 - 1, var4);
-		return var5 == this.blockID ? true : (var5 != Block.grass.blockID && var5 != Block.dirt.blockID && var5 != Block.sand.blockID && var5 != Block.looseDirt.blockID ? false : (var1.getBlockMaterial(var2 - 1, var3 - 1, var4) == Material.water ? true : (var1.getBlockMaterial(var2 + 1, var3 - 1, var4) == Material.water ? true : (var1.getBlockMaterial(var2, var3 - 1, var4 - 1) == Material.water ? true : var1.getBlockMaterial(var2, var3 - 1, var4 + 1) == Material.water))));
+	public boolean canPlaceBlockAt(World world, int x, int y, int z) {
+		int below = world.getBlockId(x, y - 1, z);
+
+		// can stack on a root
+		if(below == Block.reedRoots.blockID) {
+			if (this.blockID != Block.reedRoots.blockID) {
+				return true;
+			}
+		}
+
+		// can stack on top of itself
+		if(below == this.blockID) {
+			return true;
+		}
+
+		// otherwise it needs a suitable ground block...
+		if(below != Block.grass.blockID
+				&& below != Block.dirt.blockID
+				&& below != Block.sand.blockID
+				&& below != Block.looseDirt.blockID) {
+			return false;
+		}
+
+		// ...with water directly next to it, one level down
+		if(world.getBlockMaterial(x - 1, y - 1, z) == Material.water) {
+			return true;
+		}
+
+		if(world.getBlockMaterial(x + 1, y - 1, z) == Material.water) {
+			return true;
+		}
+
+		if(world.getBlockMaterial(x, y - 1, z - 1) == Material.water) {
+			return true;
+		}
+
+		return world.getBlockMaterial(x, y - 1, z + 1) == Material.water;
 	}
 
 	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {

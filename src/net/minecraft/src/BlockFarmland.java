@@ -23,8 +23,8 @@ public class BlockFarmland extends Block {
 		return false;
 	}
 
-	public int getBlockTextureFromSideAndMetadata(int var1, int var2) {
-		return var1 == 1 && var2 > 0 ? this.blockIndexInTexture - 1 : (var1 == 1 ? this.blockIndexInTexture : 2);
+	public int getBlockTextureFromSideAndMetadata(int side, int metadata) {
+		return side == 1 && metadata > 0 ? this.blockIndexInTexture - 1 : (side == 1 ? this.blockIndexInTexture : 2);
 	}
 
 	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {

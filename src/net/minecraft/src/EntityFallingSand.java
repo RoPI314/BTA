@@ -32,12 +32,40 @@ public class EntityFallingSand extends Entity {
 
 	protected boolean isCellReplaceable(int x, int y, int z) {
 		int id = this.worldObj.getBlockId(x, y, z);
-		if(id == 0 || id == Block.fire.blockID || id == Block.snow.blockID) {
-			return true;
+		Block block = Block.blocksList[id];
+
+		if (block != null) {
+			boolean replaceable = id == 0
+					|| id == Block.fire.blockID
+					|| id == Block.snow.blockID
+					|| block instanceof BlockTorch;
+			if(replaceable) {
+				return true;
+			}
+
+			Material m = block.material;
+			return m == Material.water || m == Material.lava;
+		}
+		return true;
+	}
+
+	protected boolean placeInCell(int x, int y, int z, int id) {
+		if(!this.isCellReplaceable(x, y, z)) {
+			return false;
 		}
 
-		Material m = Block.blocksList[id].material;
-		return m == Material.water || m == Material.lava;
+		int existing = this.worldObj.getBlockId(x, y, z);
+		int meta = this.worldObj.getBlockMetadata(x, y, z);
+		if(!this.worldObj.setBlockWithNotify(x, y, z, id)) {
+			return false;
+		}
+
+		// give the torch back instead of deleting it
+		if(existing > 0 && Block.blocksList[existing] instanceof BlockTorch) {
+			Block.blocksList[existing].dropBlockAsItem(this.worldObj, (ItemStack)null, x, y, z, meta);
+		}
+
+		return true;
 	}
 
 	protected void dropBroken(Block block) {
@@ -88,12 +116,8 @@ public class EntityFallingSand extends Entity {
 					if(this.stepID < 0 || !this.worldObj.setBlockWithNotify(bx, by, bz, this.blockID) || !this.worldObj.setBlockWithNotify(bx, by + 1, bz, this.stepID)) {
 						drop = true;
 					}
-				} else {
-					if(this.isCellReplaceable(bx, by, bz) && this.worldObj.canBlockBePlacedAt(this.blockID, bx, by, bz, true)) {
-						if(!this.worldObj.setBlockWithNotify(bx, by, bz, this.blockID)) {
-							drop = true;
-						}
-					} else {
+				}  else {
+					if(!this.placeInCell(bx, by, bz, this.blockID)) {
 						drop = true;
 					}
 				}

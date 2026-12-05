@@ -31,8 +31,8 @@ public class BlockMinecartTrack extends Block {
 
 	}
 
-	public int getBlockTextureFromSideAndMetadata(int var1, int var2) {
-		return var2 >= 6 ? this.blockIndexInTexture - 16 : this.blockIndexInTexture;
+	public int getBlockTextureFromSideAndMetadata(int side, int metadata) {
+		return metadata >= 6 ? this.blockIndexInTexture - 16 : this.blockIndexInTexture;
 	}
 
 	public boolean renderAsNormalBlock() {

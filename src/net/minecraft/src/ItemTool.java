@@ -6,23 +6,28 @@ public class ItemTool extends Item {
 	protected int damageVsEntity;
 	protected double toolMaterial;
 
-	public ItemTool(int var1, int var2, float var3) {
-		this(var1, var2, var3, new Block[0]);
+	public ItemTool(int var1, int damageVsEntity, float material) {
+		this(var1, damageVsEntity, material, new Block[0]);
 	}
 
-	public ItemTool(int var1, int var2, float var3, Block[] var4) {
-		super(var1);
+	public ItemTool(int itemID, int damageVsEntity, float material, Block[] effectiveAgainst) {
+		super(itemID);
 		this.efficiencyOnProperMaterial = 4.0F;
-		this.toolMaterial = (double)var3;
-		this.blocksEffectiveAgainst = var4;
+		this.toolMaterial = (double)material;
+		this.blocksEffectiveAgainst = effectiveAgainst;
 		this.maxStackSize = 1;
-		this.maxDamage = 32 << (int)var3;
-		if(var3 == 3.0F) {
-			this.maxDamage *= 4;
+
+		this.maxDamage = 31;
+		if (material == 1) { // Stone
+			this.maxDamage = 49;
+		} else if (material == 2) { // Iron
+			this.maxDamage = 499;
+		} else if (material == 3) { // Diamond
+			this.maxDamage = 1560;
 		}
 
-		this.efficiencyOnProperMaterial = (var3 + 1.0F) * 4.0F;
-		this.damageVsEntity = var2 + (int)var3;
+		this.efficiencyOnProperMaterial = (material + 1.0F) * 4.0F;
+		this.damageVsEntity = damageVsEntity + (int)material;
 	}
 
 	public float getStrVsBlock(ItemStack var1, Block var2) {

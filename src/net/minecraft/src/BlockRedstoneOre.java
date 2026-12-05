@@ -4,14 +4,44 @@ import java.util.Random;
 
 public class BlockRedstoneOre extends Block {
 	private boolean glowing;
+	public final int strength;
 
-	public BlockRedstoneOre(int var1, int var2, boolean var3) {
-		super(var1, var2, Material.rock);
-		if(var3) {
+	public BlockRedstoneOre(int blockID, int textureIndex, boolean glowing, int strength) {
+		super(blockID, textureIndex + strength * BlockOre.TEXTURE_STRIDE, Material.rock);
+		if(glowing) {
 			this.setTickOnLoad(true);
 		}
 
-		this.glowing = var3;
+		this.glowing = glowing;
+		this.strength = strength;
+	}
+
+	public BlockRedstoneOre(int blockID, int textureID, boolean glowing) {
+		this(blockID, textureID, glowing, 0);
+	}
+
+	private static int unlitID(int strength) {
+		if(strength == 1) {
+			return Block.oreRedstoneDeepslate.blockID;
+		}
+		if(strength == 2) {
+			return Block.oreRedstoneBlackstone.blockID;
+		}
+		return Block.oreRedstone.blockID;
+	}
+
+	private static int litID(int strength) {
+		if(strength == 1) {
+			return Block.oreRedstoneDeepslateGlowing.blockID;
+		}
+		if(strength == 2) {
+			return Block.oreRedstoneBlackstoneGlowing.blockID;
+		}
+		return Block.oreRedstoneGlowing.blockID;
+	}
+
+	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
+		world.setBlockAndMetadata(x, y, z, BlockWeakStone.idForStrength(this.strength), BlockWeakStone.ORE_LEFTOVER_METADATA);
 	}
 
 	public int tickRate() {
@@ -35,15 +65,15 @@ public class BlockRedstoneOre extends Block {
 
 	private void glow(World var1, int var2, int var3, int var4) {
 		this.sparkle(var1, var2, var3, var4);
-		if(this.blockID == Block.oreRedstone.blockID) {
-			var1.setBlockWithNotify(var2, var3, var4, Block.oreRedstoneGlowing.blockID);
+		if(!this.glowing) {
+			var1.setBlockWithNotify(var2, var3, var4, litID(this.strength));
 		}
 
 	}
 
 	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
-		if(this.blockID == Block.oreRedstoneGlowing.blockID) {
-			var1.setBlockWithNotify(var2, var3, var4, Block.oreRedstone.blockID);
+		if(this.glowing) {
+			var1.setBlockWithNotify(var2, var3, var4, unlitID(this.strength));
 		}
 
 	}

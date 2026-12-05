@@ -25,9 +25,16 @@ public class ChunkProviderGenerate implements IChunkProvider {
 	double[] noise7;
 	int[][] unused = new int[32][32];
 
-	public ChunkProviderGenerate(World var1, long var2) {
-		this.worldObj = var1;
-		this.rand = new Random(var2);
+	// Y levels where each layer starts (everything below is the deeper type)
+	private static final int DEEPSLATE_LEVEL = 50;
+	private static final int BLACKSTONE_LEVEL = 27;
+	// the layer boundary is shifted by -JITTER - +JITTER blocks per block, like bedrock
+	private static final int LAYER_JITTER = 3;
+
+
+	public ChunkProviderGenerate(World world, long seed) {
+		this.worldObj = world;
+		this.rand = new Random(seed);
 		this.noiseGen1 = new NoiseGeneratorOctaves(this.rand, 16);
 		this.noiseGen2 = new NoiseGeneratorOctaves(this.rand, 16);
 		this.noiseGen3 = new NoiseGeneratorOctaves(this.rand, 8);
@@ -38,68 +45,69 @@ public class ChunkProviderGenerate implements IChunkProvider {
 		this.mobSpawnerNoise = new NoiseGeneratorOctaves(this.rand, 8);
 	}
 
-	public void generateTerrain(int var1, int var2, byte[] var3) {
-		byte var4 = 4;
-		byte var5 = 64;
-		int var6 = var4 + 1;
-		byte var7 = 17;
-		int var8 = var4 + 1;
-		this.noiseArray = this.initializeNoiseField(this.noiseArray, var1 * var4, 0, var2 * var4, var6, var7, var8);
+	public void generateTerrain(int chunkX, int chunkZ, byte[] blocks) {
+		byte horizontalCells = 4;
+		byte seaLevel = 64;
+		int noiseSizeX = horizontalCells + 1;
+		byte noiseSizeY = 17;
+		int noiseSizeZ = horizontalCells + 1;
+		this.noiseArray = this.initializeNoiseField(this.noiseArray, chunkX * horizontalCells, 0, chunkZ * horizontalCells, noiseSizeX, noiseSizeY, noiseSizeZ);
 
-		for(int var9 = 0; var9 < var4; ++var9) {
-			for(int var10 = 0; var10 < var4; ++var10) {
-				for(int var11 = 0; var11 < 16; ++var11) {
-					double var12 = 0.125D;
-					double var14 = this.noiseArray[((var9 + 0) * var8 + var10 + 0) * var7 + var11 + 0];
-					double var16 = this.noiseArray[((var9 + 0) * var8 + var10 + 1) * var7 + var11 + 0];
-					double var18 = this.noiseArray[((var9 + 1) * var8 + var10 + 0) * var7 + var11 + 0];
-					double var20 = this.noiseArray[((var9 + 1) * var8 + var10 + 1) * var7 + var11 + 0];
-					double var22 = (this.noiseArray[((var9 + 0) * var8 + var10 + 0) * var7 + var11 + 1] - var14) * var12;
-					double var24 = (this.noiseArray[((var9 + 0) * var8 + var10 + 1) * var7 + var11 + 1] - var16) * var12;
-					double var26 = (this.noiseArray[((var9 + 1) * var8 + var10 + 0) * var7 + var11 + 1] - var18) * var12;
-					double var28 = (this.noiseArray[((var9 + 1) * var8 + var10 + 1) * var7 + var11 + 1] - var20) * var12;
+		for(int cellX = 0; cellX < horizontalCells; ++cellX) {
+			for(int cellZ = 0; cellZ < horizontalCells; ++cellZ) {
+				for(int cellY = 0; cellY < 16; ++cellY) {
+					double yStep = 0.125D;
+					double corner00 = this.noiseArray[((cellX + 0) * noiseSizeZ + cellZ + 0) * noiseSizeY + cellY + 0];
+					double corner01 = this.noiseArray[((cellX + 0) * noiseSizeZ + cellZ + 1) * noiseSizeY + cellY + 0];
+					double corner10 = this.noiseArray[((cellX + 1) * noiseSizeZ + cellZ + 0) * noiseSizeY + cellY + 0];
+					double corner11 = this.noiseArray[((cellX + 1) * noiseSizeZ + cellZ + 1) * noiseSizeY + cellY + 0];
+					double step00 = (this.noiseArray[((cellX + 0) * noiseSizeZ + cellZ + 0) * noiseSizeY + cellY + 1] - corner00) * yStep;
+					double step01 = (this.noiseArray[((cellX + 0) * noiseSizeZ + cellZ + 1) * noiseSizeY + cellY + 1] - corner01) * yStep;
+					double step10 = (this.noiseArray[((cellX + 1) * noiseSizeZ + cellZ + 0) * noiseSizeY + cellY + 1] - corner10) * yStep;
+					double step11 = (this.noiseArray[((cellX + 1) * noiseSizeZ + cellZ + 1) * noiseSizeY + cellY + 1] - corner11) * yStep;
 
-					for(int var30 = 0; var30 < 8; ++var30) {
-						double var31 = 0.25D;
-						double var33 = var14;
-						double var35 = var16;
-						double var37 = (var18 - var14) * var31;
-						double var39 = (var20 - var16) * var31;
+					for(int subY = 0; subY < 8; ++subY) {
+						double xStep = 0.25D;
+						double lineZ0 = corner00;
+						double lineZ1 = corner01;
+						double lineZ0Step = (corner10 - corner00) * xStep;
+						double lineZ1Step = (corner11 - corner01) * xStep;
 
-						for(int var41 = 0; var41 < 4; ++var41) {
-							int var42 = var41 + var9 * 4 << 11 | 0 + var10 * 4 << 7 | var11 * 8 + var30;
-							short var43 = 128;
-							double var44 = 0.25D;
-							double var46 = var33;
-							double var48 = (var35 - var33) * var44;
+						for(int subX = 0; subX < 4; ++subX) {
+							int index = subX + cellX * 4 << 11 | 0 + cellZ * 4 << 7 | cellY * 8 + subY;
+							short columnHeight = 128;
+							double zStep = 0.25D;
+							double density = lineZ0;
+							double densityStep = (lineZ1 - lineZ0) * zStep;
 
-							for(int var50 = 0; var50 < 4; ++var50) {
-								int var51 = 0;
-								if(var11 * 8 + var30 < var5) {
-									if(this.worldObj.snowCovered && var11 * 8 + var30 >= var5 - 1) {
-										var51 = Block.ice.blockID;
+							for(int subZ = 0; subZ < 4; ++subZ) {
+								int blockId = 0;
+								if(cellY * 8 + subY < seaLevel) {
+									if(this.worldObj.snowCovered && cellY * 8 + subY >= seaLevel - 1) {
+										blockId = Block.ice.blockID;
 									} else {
-										var51 = Block.waterStill.blockID;
+										blockId = Block.waterStill.blockID;
 									}
 								}
 
-								if(var46 > 0.0D) {
-									var51 = Block.stone.blockID;
+								if(density > 0.0D) {
+									int height = cellY * 8 + subY;
+									blockId = Block.stone.blockID;
 								}
 
-								var3[var42] = (byte)var51;
-								var42 += var43;
-								var46 += var48;
+								blocks[index] = (byte)blockId;
+								index += columnHeight;
+								density += densityStep;
 							}
 
-							var33 += var37;
-							var35 += var39;
+							lineZ0 += lineZ0Step;
+							lineZ1 += lineZ1Step;
 						}
 
-						var14 += var22;
-						var16 += var24;
-						var18 += var26;
-						var20 += var28;
+						corner00 += step00;
+						corner01 += step01;
+						corner10 += step10;
+						corner11 += step11;
 					}
 				}
 			}
@@ -107,68 +115,88 @@ public class ChunkProviderGenerate implements IChunkProvider {
 
 	}
 
-	public void replaceSurfaceBlocks(int var1, int var2, byte[] var3) {
-		byte var4 = 64;
-		double var5 = 1.0D / 32.0D;
-		this.sandNoise = this.noiseGen4.generateNoiseOctaves(this.sandNoise, (double)(var1 * 16), (double)(var2 * 16), 0.0D, 16, 16, 1, var5, var5, 1.0D);
-		this.gravelNoise = this.noiseGen4.generateNoiseOctaves(this.gravelNoise, (double)(var2 * 16), 109.0134D, (double)(var1 * 16), 16, 1, 16, var5, 1.0D, var5);
-		this.stoneNoise = this.noiseGen5.generateNoiseOctaves(this.stoneNoise, (double)(var1 * 16), (double)(var2 * 16), 0.0D, 16, 16, 1, var5 * 2.0D, var5 * 2.0D, var5 * 2.0D);
+	public void replaceStoneLayers(byte[] blocks) {
+		for(int x = 0; x < 16; ++x) {
+			for(int z = 0; z < 16; ++z) {
+				for(int y = 0; y < 128; ++y) {
+					int index = (x * 16 + z) * 128 + y;
+					if((blocks[index] & 255) != Block.stone.blockID) {
+						continue;
+					}
 
-		for(int var7 = 0; var7 < 16; ++var7) {
-			for(int var8 = 0; var8 < 16; ++var8) {
-				boolean var9 = this.sandNoise[var7 + var8 * 16] + this.rand.nextDouble() * 0.2D > 0.0D;
-				boolean var10 = this.gravelNoise[var7 + var8 * 16] + this.rand.nextDouble() * 0.2D > 3.0D;
-				int var11 = (int)(this.stoneNoise[var7 + var8 * 16] / 3.0D + 3.0D + this.rand.nextDouble() * 0.25D);
-				int var12 = -1;
-				byte var13 = (byte)Block.grass.blockID;
-				byte var14 = (byte)Block.dirt.blockID;
+					int shiftedY = y + this.rand.nextInt(LAYER_JITTER * 2 + 1) - LAYER_JITTER;
+					if(shiftedY < BLACKSTONE_LEVEL) {
+						blocks[index] = (byte)Block.blackstone.blockID;
+					} else if(shiftedY < DEEPSLATE_LEVEL) {
+						blocks[index] = (byte)Block.deepslate.blockID;
+					}
+				}
+			}
+		}
+	}
 
-				for(int var15 = 127; var15 >= 0; --var15) {
-					int var16 = (var7 * 16 + var8) * 128 + var15;
-					if(var15 <= 0 + this.rand.nextInt(6) - 1) {
-						var3[var16] = (byte)Block.bedrock.blockID;
+	public void replaceSurfaceBlocks(int chunkX, int chunkZ, byte[] blocks) {
+		byte seaLevel = 64;
+		double noiseScale = 1.0D / 32.0D;
+		this.sandNoise = this.noiseGen4.generateNoiseOctaves(this.sandNoise, (double)(chunkX * 16), (double)(chunkZ * 16), 0.0D, 16, 16, 1, noiseScale, noiseScale, 1.0D);
+		this.gravelNoise = this.noiseGen4.generateNoiseOctaves(this.gravelNoise, (double)(chunkZ * 16), 109.0134D, (double)(chunkX * 16), 16, 1, 16, noiseScale, 1.0D, noiseScale);
+		this.stoneNoise = this.noiseGen5.generateNoiseOctaves(this.stoneNoise, (double)(chunkX * 16), (double)(chunkZ * 16), 0.0D, 16, 16, 1, noiseScale * 2.0D, noiseScale * 2.0D, noiseScale * 2.0D);
+
+		for(int x = 0; x < 16; ++x) {
+			for(int z = 0; z < 16; ++z) {
+				boolean hasSand = this.sandNoise[x + z * 16] + this.rand.nextDouble() * 0.2D > 0.0D;
+				boolean hasGravel = this.gravelNoise[x + z * 16] + this.rand.nextDouble() * 0.2D > 3.0D;
+				int fillerDepth = (int)(this.stoneNoise[x + z * 16] / 3.0D + 3.0D + this.rand.nextDouble() * 0.25D);
+				int depthLeft = -1;
+				byte topBlock = (byte)Block.grass.blockID;
+				byte fillerBlock = (byte)Block.dirt.blockID;
+
+				for(int y = 127; y >= 0; --y) {
+					int index = (x * 16 + z) * 128 + y;
+					if(y <= 0 + this.rand.nextInt(6) - 1) {
+						blocks[index] = (byte)Block.bedrock.blockID;
 					} else {
-						byte var17 = var3[var16];
-						if(var17 == 0) {
-							var12 = -1;
-						} else if(var17 == Block.stone.blockID) {
-							if(var12 == -1) {
-								if(var11 <= 0) {
-									var13 = 0;
-									var14 = (byte)Block.stone.blockID;
-								} else if(var15 >= var4 - 4 && var15 <= var4 + 1) {
-									var13 = (byte)Block.grass.blockID;
-									var14 = (byte)Block.dirt.blockID;
-									if(var10) {
-										var13 = 0;
+						byte currentBlock = blocks[index];
+						if(currentBlock == 0) {
+							depthLeft = -1;
+						} else if(currentBlock == Block.stone.blockID) {
+							if(depthLeft == -1) {
+								if(fillerDepth <= 0) {
+									topBlock = 0;
+									fillerBlock = (byte)Block.stone.blockID;
+								} else if(y >= seaLevel - 4 && y <= seaLevel + 1) {
+									topBlock = (byte)Block.grass.blockID;
+									fillerBlock = (byte)Block.dirt.blockID;
+									if(hasGravel) {
+										topBlock = 0;
 									}
 
-									if(var10) {
-										var14 = (byte)Block.gravel.blockID;
+									if(hasGravel) {
+										fillerBlock = (byte)Block.gravel.blockID;
 									}
 
-									if(var9) {
-										var13 = (byte)Block.sand.blockID;
+									if(hasSand) {
+										topBlock = (byte)Block.sand.blockID;
 									}
 
-									if(var9) {
-										var14 = (byte)Block.sand.blockID;
+									if(hasSand) {
+										fillerBlock = (byte)Block.sand.blockID;
 									}
 								}
 
-								if(var15 < var4 && var13 == 0) {
-									var13 = (byte)Block.waterStill.blockID;
+								if(y < seaLevel && topBlock == 0) {
+									topBlock = (byte)Block.waterStill.blockID;
 								}
 
-								var12 = var11;
-								if(var15 >= var4 - 1) {
-									var3[var16] = var13;
+								depthLeft = fillerDepth;
+								if(y >= seaLevel - 1) {
+									blocks[index] = topBlock;
 								} else {
-									var3[var16] = var14;
+									blocks[index] = fillerBlock;
 								}
-							} else if(var12 > 0) {
-								--var12;
-								var3[var16] = var14;
+							} else if(depthLeft > 0) {
+								--depthLeft;
+								blocks[index] = fillerBlock;
 							}
 						}
 					}
@@ -178,281 +206,276 @@ public class ChunkProviderGenerate implements IChunkProvider {
 
 	}
 
-	public Chunk provideChunk(int var1, int var2) {
-		this.rand.setSeed((long)var1 * 341873128712L + (long)var2 * 132897987541L);
-		byte[] var3 = new byte[-Short.MIN_VALUE];
-		Chunk var4 = new Chunk(this.worldObj, var3, var1, var2);
-		this.generateTerrain(var1, var2, var3);
-		this.replaceSurfaceBlocks(var1, var2, var3);
-		this.caveGenerator.generate(this, this.worldObj, var1, var2, var3);
-		var4.generateSkylightMap();
-		return var4;
+	public Chunk provideChunk(int cx, int cz) {
+		this.rand.setSeed((long)cx * 341873128712L + (long)cz * 132897987541L);
+		byte[] blocks = new byte[-Short.MIN_VALUE];
+		Chunk chunk = new Chunk(this.worldObj, blocks, cx, cz);
+		this.generateTerrain(cx, cz, blocks);
+		this.replaceSurfaceBlocks(cx, cz, blocks);
+		this.caveGenerator.generate(this, this.worldObj, cx, cz, blocks);
+		this.replaceStoneLayers(blocks);
+		chunk.generateSkylightMap();
+		return chunk;
 	}
 
-	private double[] initializeNoiseField(double[] var1, int var2, int var3, int var4, int var5, int var6, int var7) {
-		if(var1 == null) {
-			var1 = new double[var5 * var6 * var7];
+	private double[] initializeNoiseField(double[] noiseField, int startX, int startY, int startZ, int sizeX, int sizeY, int sizeZ) {
+		if(noiseField == null) {
+			noiseField = new double[sizeX * sizeY * sizeZ];
 		}
 
-		double var8 = 684.412D;
-		double var10 = 684.412D;
-		this.noise6 = this.noiseGen6.generateNoiseOctaves(this.noise6, (double)var2, (double)var3, (double)var4, var5, 1, var7, 1.0D, 0.0D, 1.0D);
-		this.noise7 = this.noiseGen7.generateNoiseOctaves(this.noise7, (double)var2, (double)var3, (double)var4, var5, 1, var7, 100.0D, 0.0D, 100.0D);
-		this.noise3 = this.noiseGen3.generateNoiseOctaves(this.noise3, (double)var2, (double)var3, (double)var4, var5, var6, var7, var8 / 80.0D, var10 / 160.0D, var8 / 80.0D);
-		this.noise1 = this.noiseGen1.generateNoiseOctaves(this.noise1, (double)var2, (double)var3, (double)var4, var5, var6, var7, var8, var10, var8);
-		this.noise2 = this.noiseGen2.generateNoiseOctaves(this.noise2, (double)var2, (double)var3, (double)var4, var5, var6, var7, var8, var10, var8);
-		int var12 = 0;
-		int var13 = 0;
+		double scaleXZ = 684.412D;
+		double scaleY = 684.412D;
+		this.noise6 = this.noiseGen6.generateNoiseOctaves(this.noise6, (double)startX, (double)startY, (double)startZ, sizeX, 1, sizeZ, 1.0D, 0.0D, 1.0D);
+		this.noise7 = this.noiseGen7.generateNoiseOctaves(this.noise7, (double)startX, (double)startY, (double)startZ, sizeX, 1, sizeZ, 100.0D, 0.0D, 100.0D);
+		this.noise3 = this.noiseGen3.generateNoiseOctaves(this.noise3, (double)startX, (double)startY, (double)startZ, sizeX, sizeY, sizeZ, scaleXZ / 80.0D, scaleY / 160.0D, scaleXZ / 80.0D);
+		this.noise1 = this.noiseGen1.generateNoiseOctaves(this.noise1, (double)startX, (double)startY, (double)startZ, sizeX, sizeY, sizeZ, scaleXZ, scaleY, scaleXZ);
+		this.noise2 = this.noiseGen2.generateNoiseOctaves(this.noise2, (double)startX, (double)startY, (double)startZ, sizeX, sizeY, sizeZ, scaleXZ, scaleY, scaleXZ);
+		int index = 0;
+		int columnIndex = 0;
 
-		for(int var14 = 0; var14 < var5; ++var14) {
-			for(int var15 = 0; var15 < var7; ++var15) {
-				double var16 = (this.noise6[var13] + 256.0D) / 512.0D;
-				if(var16 > 1.0D) {
-					var16 = 1.0D;
+		for(int ix = 0; ix < sizeX; ++ix) {
+			for(int iz = 0; iz < sizeZ; ++iz) {
+				double roughness = (this.noise6[columnIndex] + 256.0D) / 512.0D;
+				if(roughness > 1.0D) {
+					roughness = 1.0D;
 				}
 
-				double var18 = 0.0D;
-				double var20 = this.noise7[var13] / 8000.0D;
-				if(var20 < 0.0D) {
-					var20 = -var20;
+				double floorLevel = 0.0D;
+				double heightOffset = this.noise7[columnIndex] / 8000.0D;
+				if(heightOffset < 0.0D) {
+					heightOffset = -heightOffset;
 				}
 
-				var20 = var20 * 3.0D - 3.0D;
-				if(var20 < 0.0D) {
-					var20 /= 2.0D;
-					if(var20 < -1.0D) {
-						var20 = -1.0D;
+				heightOffset = heightOffset * 3.0D - 3.0D;
+				if(heightOffset < 0.0D) {
+					heightOffset /= 2.0D;
+					if(heightOffset < -1.0D) {
+						heightOffset = -1.0D;
 					}
 
-					var20 /= 1.4D;
-					var20 /= 2.0D;
-					var16 = 0.0D;
+					heightOffset /= 1.4D;
+					heightOffset /= 2.0D;
+					roughness = 0.0D;
 				} else {
-					if(var20 > 1.0D) {
-						var20 = 1.0D;
+					if(heightOffset > 1.0D) {
+						heightOffset = 1.0D;
 					}
 
-					var20 /= 6.0D;
+					heightOffset /= 6.0D;
 				}
 
-				var16 += 0.5D;
-				var20 = var20 * (double)var6 / 16.0D;
-				double var22 = (double)var6 / 2.0D + var20 * 4.0D;
-				++var13;
+				roughness += 0.5D;
+				heightOffset = heightOffset * (double)sizeY / 16.0D;
+				double centerY = (double)sizeY / 2.0D + heightOffset * 4.0D;
+				++columnIndex;
 
-				for(int var24 = 0; var24 < var6; ++var24) {
-					double var25 = 0.0D;
-					double var27 = ((double)var24 - var22) * 12.0D / var16;
-					if(var27 < 0.0D) {
-						var27 *= 4.0D;
+				for(int iy = 0; iy < sizeY; ++iy) {
+					double density = 0.0D;
+					double heightBias = ((double)iy - centerY) * 12.0D / roughness;
+					if(heightBias < 0.0D) {
+						heightBias *= 4.0D;
 					}
 
-					double var29 = this.noise1[var12] / 512.0D;
-					double var31 = this.noise2[var12] / 512.0D;
-					double var33 = (this.noise3[var12] / 10.0D + 1.0D) / 2.0D;
-					if(var33 < 0.0D) {
-						var25 = var29;
-					} else if(var33 > 1.0D) {
-						var25 = var31;
+					double lowNoise = this.noise1[index] / 512.0D;
+					double highNoise = this.noise2[index] / 512.0D;
+					double blend = (this.noise3[index] / 10.0D + 1.0D) / 2.0D;
+					if(blend < 0.0D) {
+						density = lowNoise;
+					} else if(blend > 1.0D) {
+						density = highNoise;
 					} else {
-						var25 = var29 + (var31 - var29) * var33;
+						density = lowNoise + (highNoise - lowNoise) * blend;
 					}
 
-					var25 -= var27;
-					double var35;
-					if(var24 > var6 - 4) {
-						var35 = (double)((float)(var24 - (var6 - 4)) / 3.0F);
-						var25 = var25 * (1.0D - var35) + -10.0D * var35;
+					density -= heightBias;
+					double fade;
+					if(iy > sizeY - 4) {
+						fade = (double)((float)(iy - (sizeY - 4)) / 3.0F);
+						density = density * (1.0D - fade) + -10.0D * fade;
 					}
 
-					if((double)var24 < var18) {
-						var35 = (var18 - (double)var24) / 4.0D;
-						if(var35 < 0.0D) {
-							var35 = 0.0D;
+					if((double)iy < floorLevel) {
+						fade = (floorLevel - (double)iy) / 4.0D;
+						if(fade < 0.0D) {
+							fade = 0.0D;
 						}
 
-						if(var35 > 1.0D) {
-							var35 = 1.0D;
+						if(fade > 1.0D) {
+							fade = 1.0D;
 						}
 
-						var25 = var25 * (1.0D - var35) + -10.0D * var35;
+						density = density * (1.0D - fade) + -10.0D * fade;
 					}
 
-					var1[var12] = var25;
-					++var12;
+					noiseField[index] = density;
+					++index;
 				}
 			}
 		}
 
-		return var1;
+		return noiseField;
 	}
 
-	public boolean chunkExists(int var1, int var2) {
+	public boolean chunkExists(int chunkX, int chunkZ) {
 		return true;
 	}
 
-	public void populate(IChunkProvider var1, int var2, int var3) {
+	public void populate(IChunkProvider chunkProvider, int chunkX, int chunkZ) {
 		BlockSand.fallInstantly = true;
-		int var4 = var2 * 16;
-		int var5 = var3 * 16;
+		int originX = chunkX * 16;
+		int originZ = chunkZ * 16;
 		this.rand.setSeed(this.worldObj.randomSeed);
-		long var6 = this.rand.nextLong() / 2L * 2L + 1L;
-		long var8 = this.rand.nextLong() / 2L * 2L + 1L;
-		this.rand.setSeed((long)var2 * var6 + (long)var3 * var8 ^ this.worldObj.randomSeed);
-		double var10 = 0.25D;
+		long seedMultX = this.rand.nextLong() / 2L * 2L + 1L;
+		long seedMultZ = this.rand.nextLong() / 2L * 2L + 1L;
+		this.rand.setSeed((long)chunkX * seedMultX + (long)chunkZ * seedMultZ ^ this.worldObj.randomSeed);
+		double noiseScale = 0.25D;
 
-		int var12;
-		int var13;
-		int var14;
-		int var15;
-		for(var12 = 0; var12 < 8; ++var12) {
-			var13 = var4 + this.rand.nextInt(16) + 8;
-			var14 = this.rand.nextInt(128);
-			var15 = var5 + this.rand.nextInt(16) + 8;
-			(new WorldGenDungeons()).generate(this.worldObj, this.rand, var13, var14, var15);
+		for(int i = 0; i < 8; ++i) {
+			int x = originX + this.rand.nextInt(16) + 8;
+			int y = this.rand.nextInt(128);
+			int z = originZ + this.rand.nextInt(16) + 8;
+			(new WorldGenDungeons()).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		for(var12 = 0; var12 < 10; ++var12) {
-			var13 = var4 + this.rand.nextInt(16);
-			var14 = this.rand.nextInt(128);
-			var15 = var5 + this.rand.nextInt(16);
-			(new WorldGenClay(32)).generate(this.worldObj, this.rand, var13, var14, var15);
+		for(int i = 0; i < 10; ++i) {
+			int x = originX + this.rand.nextInt(16);
+			int y = this.rand.nextInt(128);
+			int z = originZ + this.rand.nextInt(16);
+			(new WorldGenClay(32)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		for(var12 = 0; var12 < 20; ++var12) {
-			var13 = var4 + this.rand.nextInt(16);
-			var14 = this.rand.nextInt(128);
-			var15 = var5 + this.rand.nextInt(16);
-			(new WorldGenMinable(Block.dirt.blockID, 32)).generate(this.worldObj, this.rand, var13, var14, var15);
+		for(int i = 0; i < 20; ++i) {
+			int x = originX + this.rand.nextInt(16);
+			int y = this.rand.nextInt(128);
+			int z = originZ + this.rand.nextInt(16);
+			(new WorldGenMinable(Block.dirt.blockID, 32)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		for(var12 = 0; var12 < 10; ++var12) {
-			var13 = var4 + this.rand.nextInt(16);
-			var14 = this.rand.nextInt(128);
-			var15 = var5 + this.rand.nextInt(16);
-			(new WorldGenMinable(Block.gravel.blockID, 32)).generate(this.worldObj, this.rand, var13, var14, var15);
+		for(int i = 0; i < 10; ++i) {
+			int x = originX + this.rand.nextInt(16);
+			int y = this.rand.nextInt(128);
+			int z = originZ + this.rand.nextInt(16);
+			(new WorldGenMinable(Block.gravel.blockID, 32)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		for(var12 = 0; var12 < 20; ++var12) {
-			var13 = var4 + this.rand.nextInt(16);
-			var14 = this.rand.nextInt(128);
-			var15 = var5 + this.rand.nextInt(16);
-			(new WorldGenMinable(Block.oreCoal.blockID, 16)).generate(this.worldObj, this.rand, var13, var14, var15);
+		for(int i = 0; i < 20; ++i) {
+			int x = originX + this.rand.nextInt(16);
+			int y = this.rand.nextInt(128);
+			int z = originZ + this.rand.nextInt(16);
+			(new WorldGenStrataOre(new int[]{Block.oreCoal.blockID, Block.oreCoalDeepslate.blockID, Block.oreCoalBlackstone.blockID}, 16)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		for(var12 = 0; var12 < 20; ++var12) {
-			var13 = var4 + this.rand.nextInt(16);
-			var14 = this.rand.nextInt(64);
-			var15 = var5 + this.rand.nextInt(16);
-			(new WorldGenMinable(Block.oreIron.blockID, 8)).generate(this.worldObj, this.rand, var13, var14, var15);
+		for(int i = 0; i < 20; ++i) {
+			int x = originX + this.rand.nextInt(16);
+			int y = this.rand.nextInt(64);
+			int z = originZ + this.rand.nextInt(16);
+			(new WorldGenStrataOre(new int[]{Block.oreIron.blockID, Block.oreIronDeepslate.blockID, Block.oreIronBlackstone.blockID}, 8)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		for(var12 = 0; var12 < 2; ++var12) {
-			var13 = var4 + this.rand.nextInt(16);
-			var14 = this.rand.nextInt(32);
-			var15 = var5 + this.rand.nextInt(16);
-			(new WorldGenMinable(Block.oreGold.blockID, 8)).generate(this.worldObj, this.rand, var13, var14, var15);
+		for(int i = 0; i < 2; ++i) {
+			int x = originX + this.rand.nextInt(16);
+			int y = this.rand.nextInt(32);
+			int z = originZ + this.rand.nextInt(16);
+			(new WorldGenStrataOre(new int[]{Block.oreGold.blockID, Block.oreGoldDeepslate.blockID, Block.oreGoldBlackstone.blockID}, 8)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		for(var12 = 0; var12 < 8; ++var12) {
-			var13 = var4 + this.rand.nextInt(16);
-			var14 = this.rand.nextInt(16);
-			var15 = var5 + this.rand.nextInt(16);
-			(new WorldGenMinable(Block.oreRedstone.blockID, 7)).generate(this.worldObj, this.rand, var13, var14, var15);
+		for(int i = 0; i < 8; ++i) {
+			int x = originX + this.rand.nextInt(16);
+			int y = this.rand.nextInt(16);
+			int z = originZ + this.rand.nextInt(16);
+			(new WorldGenStrataOre(new int[]{Block.oreRedstone.blockID, Block.oreRedstoneDeepslate.blockID, Block.oreRedstoneBlackstone.blockID}, 7)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		for(var12 = 0; var12 < 1; ++var12) {
-			var13 = var4 + this.rand.nextInt(16);
-			var14 = this.rand.nextInt(16);
-			var15 = var5 + this.rand.nextInt(16);
-			(new WorldGenMinable(Block.oreDiamond.blockID, 7)).generate(this.worldObj, this.rand, var13, var14, var15);
+		for(int i = 0; i < 1; ++i) {
+			int x = originX + this.rand.nextInt(16);
+			int y = this.rand.nextInt(16);
+			int z = originZ + this.rand.nextInt(16);
+			(new WorldGenStrataOre(new int[]{Block.oreDiamond.blockID, Block.oreDiamondDeepslate.blockID, Block.oreDiamondBlackstone.blockID}, 7)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		var10 = 0.5D;
-		var12 = (int)((this.mobSpawnerNoise.generateNoiseOctaves((double)var4 * var10, (double)var5 * var10) / 8.0D + this.rand.nextDouble() * 4.0D + 4.0D) / 3.0D);
-		if(var12 < 0) {
-			var12 = 0;
+		noiseScale = 0.5D;
+		int treeCount = (int)((this.mobSpawnerNoise.generateNoiseOctaves((double)originX * noiseScale, (double)originZ * noiseScale) / 8.0D + this.rand.nextDouble() * 4.0D + 4.0D) / 3.0D);
+		if(treeCount < 0) {
+			treeCount = 0;
 		}
 
 		if(this.rand.nextInt(10) == 0) {
-			++var12;
+			++treeCount;
 		}
 
-		Object var18 = new WorldGenTrees();
+		Object treeGenerator = new WorldGenTrees();
 		if(this.rand.nextInt(10) == 0) {
-			var18 = new WorldGenBigTree();
+			treeGenerator = new WorldGenBigTree();
 		}
 
-		int var16;
-		for(var14 = 0; var14 < var12; ++var14) {
-			var15 = var4 + this.rand.nextInt(16) + 8;
-			var16 = var5 + this.rand.nextInt(16) + 8;
-			((WorldGenerator)var18).setScale(1.0D, 1.0D, 1.0D);
-			((WorldGenerator)var18).generate(this.worldObj, this.rand, var15, this.worldObj.getHeightValue(var15, var16), var16);
+		for(int i = 0; i < treeCount; ++i) {
+			int x = originX + this.rand.nextInt(16) + 8;
+			int z = originZ + this.rand.nextInt(16) + 8;
+			((WorldGenerator)treeGenerator).setScale(1.0D, 1.0D, 1.0D);
+			((WorldGenerator)treeGenerator).generate(this.worldObj, this.rand, x, this.worldObj.getHeightValue(x, z), z);
 		}
 
-		int var17;
-		for(var14 = 0; var14 < 2; ++var14) {
-			var15 = var4 + this.rand.nextInt(16) + 8;
-			var16 = this.rand.nextInt(128);
-			var17 = var5 + this.rand.nextInt(16) + 8;
-			(new WorldGenFlowers(Block.plantYellow.blockID)).generate(this.worldObj, this.rand, var15, var16, var17);
+		for(int i = 0; i < 2; ++i) {
+			int x = originX + this.rand.nextInt(16) + 8;
+			int y = this.rand.nextInt(128);
+			int z = originZ + this.rand.nextInt(16) + 8;
+			(new WorldGenFlowers(Block.plantYellow.blockID)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
 		if(this.rand.nextInt(2) == 0) {
-			var14 = var4 + this.rand.nextInt(16) + 8;
-			var15 = this.rand.nextInt(128);
-			var16 = var5 + this.rand.nextInt(16) + 8;
-			(new WorldGenFlowers(Block.plantRed.blockID)).generate(this.worldObj, this.rand, var14, var15, var16);
+			int x = originX + this.rand.nextInt(16) + 8;
+			int y = this.rand.nextInt(128);
+			int z = originZ + this.rand.nextInt(16) + 8;
+			(new WorldGenFlowers(Block.plantRed.blockID)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
 		if(this.rand.nextInt(4) == 0) {
-			var14 = var4 + this.rand.nextInt(16) + 8;
-			var15 = this.rand.nextInt(128);
-			var16 = var5 + this.rand.nextInt(16) + 8;
-			(new WorldGenFlowers(Block.mushroomBrown.blockID)).generate(this.worldObj, this.rand, var14, var15, var16);
+			int x = originX + this.rand.nextInt(16) + 8;
+			int y = this.rand.nextInt(128);
+			int z = originZ + this.rand.nextInt(16) + 8;
+			(new WorldGenFlowers(Block.mushroomBrown.blockID)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
 		if(this.rand.nextInt(8) == 0) {
-			var14 = var4 + this.rand.nextInt(16) + 8;
-			var15 = this.rand.nextInt(128);
-			var16 = var5 + this.rand.nextInt(16) + 8;
-			(new WorldGenFlowers(Block.mushroomRed.blockID)).generate(this.worldObj, this.rand, var14, var15, var16);
+			int x = originX + this.rand.nextInt(16) + 8;
+			int y = this.rand.nextInt(128);
+			int z = originZ + this.rand.nextInt(16) + 8;
+			(new WorldGenFlowers(Block.mushroomRed.blockID)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		for(var14 = 0; var14 < 10; ++var14) {
-			var15 = var4 + this.rand.nextInt(16) + 8;
-			var16 = this.rand.nextInt(128);
-			var17 = var5 + this.rand.nextInt(16) + 8;
-			(new WorldGenReed()).generate(this.worldObj, this.rand, var15, var16, var17);
+		for(int i = 0; i < 10; ++i) {
+			int x = originX + this.rand.nextInt(16) + 8;
+			int y = this.rand.nextInt(128);
+			int z = originZ + this.rand.nextInt(16) + 8;
+			(new WorldGenReed()).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		for(var14 = 0; var14 < 1; ++var14) {
-			var15 = var4 + this.rand.nextInt(16) + 8;
-			var16 = this.rand.nextInt(128);
-			var17 = var5 + this.rand.nextInt(16) + 8;
-			(new WorldGenCactus()).generate(this.worldObj, this.rand, var15, var16, var17);
+		for(int i = 0; i < 1; ++i) {
+			int x = originX + this.rand.nextInt(16) + 8;
+			int y = this.rand.nextInt(128);
+			int z = originZ + this.rand.nextInt(16) + 8;
+			(new WorldGenCactus()).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		for(var14 = 0; var14 < 50; ++var14) {
-			var15 = var4 + this.rand.nextInt(16) + 8;
-			var16 = this.rand.nextInt(this.rand.nextInt(120) + 8);
-			var17 = var5 + this.rand.nextInt(16) + 8;
-			(new WorldGenLiquids(Block.waterMoving.blockID)).generate(this.worldObj, this.rand, var15, var16, var17);
+		for(int i = 0; i < 50; ++i) {
+			int x = originX + this.rand.nextInt(16) + 8;
+			int y = this.rand.nextInt(this.rand.nextInt(120) + 8);
+			int z = originZ + this.rand.nextInt(16) + 8;
+			(new WorldGenLiquids(Block.waterMoving.blockID)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		for(var14 = 0; var14 < 20; ++var14) {
-			var15 = var4 + this.rand.nextInt(16) + 8;
-			var16 = this.rand.nextInt(this.rand.nextInt(this.rand.nextInt(112) + 8) + 8);
-			var17 = var5 + this.rand.nextInt(16) + 8;
-			(new WorldGenLiquids(Block.lavaMoving.blockID)).generate(this.worldObj, this.rand, var15, var16, var17);
+		for(int i = 0; i < 20; ++i) {
+			int x = originX + this.rand.nextInt(16) + 8;
+			int y = this.rand.nextInt(this.rand.nextInt(this.rand.nextInt(112) + 8) + 8);
+			int z = originZ + this.rand.nextInt(16) + 8;
+			(new WorldGenLiquids(Block.lavaMoving.blockID)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
-		for(var14 = var4 + 8 + 0; var14 < var4 + 8 + 16; ++var14) {
-			for(var15 = var5 + 8 + 0; var15 < var5 + 8 + 16; ++var15) {
-				var16 = this.worldObj.getTopSolidOrLiquidBlock(var14, var15);
-				if(this.worldObj.snowCovered && var16 > 0 && var16 < 128 && this.worldObj.getBlockId(var14, var16, var15) == 0 && this.worldObj.getBlockMaterial(var14, var16 - 1, var15).getIsSolid() && this.worldObj.getBlockMaterial(var14, var16 - 1, var15) != Material.ice) {
-					this.worldObj.setBlockWithNotify(var14, var16, var15, Block.snow.blockID);
+		for(int x = originX + 8 + 0; x < originX + 8 + 16; ++x) {
+			for(int z = originZ + 8 + 0; z < originZ + 8 + 16; ++z) {
+				int y = this.worldObj.getTopSolidOrLiquidBlock(x, z);
+				if(this.worldObj.snowCovered && y > 0 && y < 128 && this.worldObj.getBlockId(x, y, z) == 0 && this.worldObj.getBlockMaterial(x, y - 1, z).getIsSolid() && this.worldObj.getBlockMaterial(x, y - 1, z) != Material.ice) {
+					this.worldObj.setBlockWithNotify(x, y, z, Block.snow.blockID);
 				}
 			}
 		}
@@ -460,7 +483,7 @@ public class ChunkProviderGenerate implements IChunkProvider {
 		BlockSand.fallInstantly = false;
 	}
 
-	public boolean saveChunks(boolean var1, IProgressUpdate var2) {
+	public boolean saveChunks(boolean saveAll, IProgressUpdate progress) {
 		return true;
 	}
 

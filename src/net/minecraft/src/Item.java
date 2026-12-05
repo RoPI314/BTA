@@ -85,8 +85,8 @@ public class Item {
 	public static Item boat = (new ItemBoat(77)).setIconIndex(136);
 	public static Item leather = (new Item(78)).setIconIndex(103);
 	public static Item bucketMilk = (new ItemBucket(79, -1)).setIconIndex(77);
-	public static Item brick = (new ItemReed(80, Block.driedBrick)).setIconIndex(22);
-	public static Item clay = (new ItemReed(81, Block.clayBrick)).setIconIndex(57);
+	public static Item brick = (new ItemBlockPlacer(80, Block.driedBrick)).setIconIndex(22);
+	public static Item clay = (new ItemBlockPlacer(81, Block.clayBrick)).setIconIndex(57);
 	public static Item reed = (new ItemReed(82, Block.reed)).setIconIndex(27);
 	public static Item paper = (new Item(83)).setIconIndex(58);
 	public static Item book = (new Item(84)).setIconIndex(59);
@@ -112,9 +112,13 @@ public class Item {
 	public static Item ironDust = (new Item(104)).setIconIndex(62);
 	public static Item ironChunk = (new Item(105)).setIconIndex(89);
 	public static Item ironNugget = (new Item(106)).setIconIndex(38);
-	public static Item firePlough = (new ItemFirePlough(107, 50)).setIconIndex(90);
+
+	public static Item firePlough = (new ItemFirePlough(107, 250)).setIconIndex(90);
+	public static Item sinewExtraction = (new ItemSinewExtraction(108, 250)).setIconIndex(121);
+
 	public static Item unlitTorch = new ItemUnlitTorch(Block.unlitTorch.blockID);
 	public static Item torch = new ItemTorch(Block.torch.blockID);
+
 	public static Item record13 = (new ItemRecord(2000, "13")).setIconIndex(240);
 	public static Item recordCat = (new ItemRecord(2001, "cat")).setIconIndex(241);
 	public final int shiftedIndex;
@@ -123,13 +127,13 @@ public class Item {
 	protected int iconIndex;
 	protected boolean bFull3D = false;
 
-	protected Item(int var1) {
-		this.shiftedIndex = 256 + var1;
-		if(itemsList[256 + var1] != null) {
-			System.out.println("CONFLICT @ " + var1);
+	protected Item(int itemID) {
+		this.shiftedIndex = 256 + itemID;
+		if(itemsList[256 + itemID] != null) {
+			System.out.println("CONFLICT @ " + itemID);
 		}
 
-		itemsList[256 + var1] = this;
+		itemsList[256 + itemID] = this;
 	}
 
 	public Item setIconIndex(int var1) {

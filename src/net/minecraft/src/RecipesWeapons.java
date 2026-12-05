@@ -20,8 +20,15 @@ public class RecipesWeapons {
 			}
 		}
 
-		// Bow & Arrow
+		// Bow & Arrows
 		craftingManager.addRecipe(new ItemStack(Item.bow, 1), new Object[]{" #X", "# X", " #X", Character.valueOf('X'), Item.silk, Character.valueOf('#'), Item.stick});
-		craftingManager.addRecipe(new ItemStack(Item.arrow, 4), new Object[]{"X", "#", "Y", Character.valueOf('Y'), Item.feather, Character.valueOf('X'), Item.flint, Character.valueOf('#'), Item.stick});
+		craftingManager.addRecipe(
+				new ItemStack(Item.arrow, 2),
+                "AB", "CD",
+				Character.valueOf('A'), Item.stick,
+				Character.valueOf('B'), Item.flint,
+				Character.valueOf('C'), Item.feather,
+				Character.valueOf('D'), Item.silk
+		);
 	}
 }

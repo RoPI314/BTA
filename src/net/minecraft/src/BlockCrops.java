@@ -70,12 +70,12 @@ public class BlockCrops extends BlockFlower {
 		return var5;
 	}
 
-	public int getBlockTextureFromSideAndMetadata(int var1, int var2) {
-		if(var2 < 0) {
-			var2 = 7;
+	public int getBlockTextureFromSideAndMetadata(int side, int metadata) {
+		if(metadata < 0) {
+			metadata = 7;
 		}
 
-		return this.blockIndexInTexture + var2;
+		return this.blockIndexInTexture + metadata;
 	}
 
 	public int getRenderType() {
