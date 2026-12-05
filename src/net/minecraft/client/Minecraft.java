@@ -177,7 +177,7 @@ public abstract class Minecraft implements Runnable {
 			Display.setDisplayMode(new DisplayMode(this.displayWidth, this.displayHeight));
 		}
 
-		Display.setTitle(version);
+		Display.setTitle("Better Than Alpha v" + version);
 
 		try {
 			Display.create();
