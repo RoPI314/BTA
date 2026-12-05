@@ -30,7 +30,8 @@ public class ChunkCache implements IBlockAccess {
 		} else {
 			int var4 = (var1 >> 4) - this.chunkX;
 			int var5 = (var3 >> 4) - this.chunkZ;
-			return this.chunkArray[var4][var5].getBlockID(var1 & 15, var2, var3 & 15);
+			int var6 = this.chunkArray[var4][var5].getBlockID(var1 & 15, var2, var3 & 15);
+			return Block.blocksList[var6] == null ? 0 : var6;
 		}
 	}
 

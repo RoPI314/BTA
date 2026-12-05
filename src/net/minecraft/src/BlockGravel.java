@@ -24,9 +24,4 @@ public class BlockGravel extends BlockSand {
 	public int idDroppedWhenFallingBroken(Random random) {
 		return Item.gravelChunk.shiftedIndex;
 	}
-
-	@Override
-	public int quantityDroppedWhenFallingBroken(Random random) {
-		return 6;
-	}
 }

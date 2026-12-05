@@ -10,4 +10,9 @@ public class BlockLooseDirtStep extends BlockFallingStep {
 	public int idDropped(int var1, ItemStack held, Random random) {
 		return isItemEfficient(held) ? Block.looseDirtStep.blockID : Item.dirtChunk.shiftedIndex;
 	}
+
+	@Override
+	public int idDroppedWhenFallingBroken(Random random) {
+		return Item.dirtChunk.shiftedIndex;
+	}
 }

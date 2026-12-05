@@ -40,6 +40,48 @@ public class ChunkLoader implements IChunkLoader {
 		return !var6.exists() && !this.createIfNecessary ? null : var6;
 	}
 
+	private static void setMeta(NibbleArray array, int index, int meta) {
+		int slot = index >> 1;
+		if((index & 1) == 0) {
+			array.data[slot] = (byte)(array.data[slot] & 240 | meta & 15);
+		} else {
+			array.data[slot] = (byte)(array.data[slot] & 15 | (meta & 15) << 4);
+		}
+	}
+
+	private static void convertLegacyBlocks(Chunk chunk) {
+		int weakStoneID = Block.weakStone.blockID;
+		int strippedLogID = Block.strippedLog.blockID;
+		int stumpID = Block.stump.blockID;
+
+		for(int x = 0; x < 16; ++x) {
+			for(int z = 0; z < 16; ++z) {
+				for(int y = 0; y < 128; ++y) {
+					int index = x << 11 | z << 7 | y;
+					int id = chunk.blocks[index] & 255;
+					int newID = -1;
+					int meta = 0;
+
+					if(id >= 88 && id <= 92) {
+						newID = strippedLogID;      // strippedLog1..5
+						meta = id - 88;
+					} else if(id >= 93 && id <= 100) {
+						newID = weakStoneID;        // weakStone1..8
+						meta = id - 93;
+					} else if(id == 101 || id == 102) {
+						newID = stumpID;            // stump, stump2
+						meta = id - 101;
+					}
+
+					if(newID >= 0 && newID != id) {
+						chunk.blocks[index] = (byte)newID;
+						setMeta(chunk.data, index, meta);
+					}
+				}
+			}
+		}
+	}
+
 	public Chunk loadChunk(World var1, int var2, int var3) {
 		File var4 = this.chunkFileForXZ(var2, var3);
 		if(var4 != null && var4.exists()) {
@@ -144,55 +186,56 @@ public class ChunkLoader implements IChunkLoader {
 		var3.setTag("TileEntities", var9);
 	}
 
-	public static Chunk loadChunkIntoWorldFromCompound(World var0, NBTTagCompound var1) {
-		int var2 = var1.getInteger("xPos");
-		int var3 = var1.getInteger("zPos");
-		Chunk var4 = new Chunk(var0, var2, var3);
-		var4.blocks = var1.getByteArray("Blocks");
-		var4.data = new NibbleArray(var1.getByteArray("Data"));
-		var4.skylightMap = new NibbleArray(var1.getByteArray("SkyLight"));
-		var4.blocklightMap = new NibbleArray(var1.getByteArray("BlockLight"));
-		var4.heightMap = var1.getByteArray("HeightMap");
-		var4.isTerrainPopulated = var1.getBoolean("TerrainPopulated");
-		if(!var4.data.isValid()) {
-			var4.data = new NibbleArray(var4.blocks.length);
+	public static Chunk loadChunkIntoWorldFromCompound(World world, NBTTagCompound compound) {
+		int var2 = compound.getInteger("xPos");
+		int var3 = compound.getInteger("zPos");
+		Chunk chunk = new Chunk(world, var2, var3);
+		chunk.blocks = compound.getByteArray("Blocks");
+		chunk.data = new NibbleArray(compound.getByteArray("Data"));
+		// convertLegacyBlocks(chunk);
+		chunk.skylightMap = new NibbleArray(compound.getByteArray("SkyLight"));
+		chunk.blocklightMap = new NibbleArray(compound.getByteArray("BlockLight"));
+		chunk.heightMap = compound.getByteArray("HeightMap");
+		chunk.isTerrainPopulated = compound.getBoolean("TerrainPopulated");
+		if(!chunk.data.isValid()) {
+			chunk.data = new NibbleArray(chunk.blocks.length);
 		}
 
-		if(var4.heightMap == null || !var4.skylightMap.isValid()) {
-			var4.heightMap = new byte[256];
-			var4.skylightMap = new NibbleArray(var4.blocks.length);
-			var4.generateSkylightMap();
+		if(chunk.heightMap == null || !chunk.skylightMap.isValid()) {
+			chunk.heightMap = new byte[256];
+			chunk.skylightMap = new NibbleArray(chunk.blocks.length);
+			chunk.generateSkylightMap();
 		}
 
-		if(!var4.blocklightMap.isValid()) {
-			var4.blocklightMap = new NibbleArray(var4.blocks.length);
-			var4.doNothing();
+		if(!chunk.blocklightMap.isValid()) {
+			chunk.blocklightMap = new NibbleArray(chunk.blocks.length);
+			chunk.doNothing();
 		}
 
-		NBTTagList var5 = var1.getTagList("Entities");
+		NBTTagList var5 = compound.getTagList("Entities");
 		if(var5 != null) {
 			for(int var6 = 0; var6 < var5.tagCount(); ++var6) {
 				NBTTagCompound var7 = (NBTTagCompound)var5.tagAt(var6);
-				Entity var8 = EntityList.createEntityFromNBT(var7, var0);
-				var4.hasEntities = true;
+				Entity var8 = EntityList.createEntityFromNBT(var7, world);
+				chunk.hasEntities = true;
 				if(var8 != null) {
-					var4.addEntity(var8);
+					chunk.addEntity(var8);
 				}
 			}
 		}
 
-		NBTTagList var10 = var1.getTagList("TileEntities");
+		NBTTagList var10 = compound.getTagList("TileEntities");
 		if(var10 != null) {
 			for(int var11 = 0; var11 < var10.tagCount(); ++var11) {
 				NBTTagCompound var12 = (NBTTagCompound)var10.tagAt(var11);
 				TileEntity var9 = TileEntity.createAndLoadEntity(var12);
 				if(var9 != null) {
-					var4.addTileEntity(var9);
+					chunk.addTileEntity(var9);
 				}
 			}
 		}
 
-		return var4;
+		return chunk;
 	}
 
 	public void chunkTick() {

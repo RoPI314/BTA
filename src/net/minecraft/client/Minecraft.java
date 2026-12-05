@@ -74,6 +74,9 @@ import org.lwjgl.opengl.DisplayMode;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.util.glu.GLU;
 
+import net.minecraft.src.GuiVersionWarning;
+import net.minecraft.src.NBTTagCompound;
+
 public abstract class Minecraft implements Runnable {
 	public PlayerController playerController;
 	private boolean fullscreen = false;
@@ -127,7 +130,7 @@ public abstract class Minecraft implements Runnable {
 	long systemTime = System.currentTimeMillis();
 	private int joinPlayerCounter = 0;
 	public static Minecraft mcInstance;
-	public static String version = "Better Than Alpha v0.2.0";
+	public static String version = "0.2.1";
 
 	public Minecraft(Component var1, Canvas var2, MinecraftApplet var3, int var4, int var5, boolean var6) {
 		this.tempDisplayWidth = var4;
@@ -308,23 +311,23 @@ public abstract class Minecraft implements Runnable {
 		String var1 = System.getProperty("user.home", ".");
 		File var2;
 		switch(OSMap.osValues[getOs().ordinal()]) {
-		case 1:
-		case 2:
-			var2 = new File(var1, '.' + var0 + '/');
-			break;
-		case 3:
-			String var3 = System.getenv("APPDATA");
-			if(var3 != null) {
-				var2 = new File(var3, "." + var0 + '/');
-			} else {
+			case 1:
+			case 2:
 				var2 = new File(var1, '.' + var0 + '/');
-			}
-			break;
-		case 4:
-			var2 = new File(var1, "Library/Application Support/" + var0);
-			break;
-		default:
-			var2 = new File(var1, var0 + '/');
+				break;
+			case 3:
+				String var3 = System.getenv("APPDATA");
+				if(var3 != null) {
+					var2 = new File(var3, "." + var0 + '/');
+				} else {
+					var2 = new File(var1, '.' + var0 + '/');
+				}
+				break;
+			case 4:
+				var2 = new File(var1, "Library/Application Support/" + var0);
+				break;
+			default:
+				var2 = new File(var1, var0 + '/');
 		}
 
 		if(!var2.exists() && !var2.mkdirs()) {
@@ -340,7 +343,7 @@ public abstract class Minecraft implements Runnable {
 	}
 
 	public void displayGuiScreen(GuiScreen var1) {
-		if(!(this.currentScreen instanceof GuiErrorScreen)) {
+		if(!(var1 == null && this.currentScreen instanceof GuiVersionWarning) && !(this.currentScreen instanceof GuiErrorScreen)) {
 			if(this.currentScreen != null) {
 				this.currentScreen.onGuiClosed();
 			}
@@ -969,6 +972,26 @@ public abstract class Minecraft implements Runnable {
 	}
 
 	public void startWorld(String var1) {
+		NBTTagCompound var2 = World.getLevelData(getMinecraftDir(), var1);
+		if(var2 != null) {
+			String var3 = var2.hasKey("Version") ? var2.getString("Version") : null;
+			if(var3 == null || !var3.equals(version)) {
+				String var4 = var2.hasKey("CreatedVersion") ? var2.getString("CreatedVersion") : null;
+				this.displayGuiScreen(new GuiVersionWarning(this.currentScreen, var1, var3, var4));
+				return;
+			}
+		}
+
+		this.loadWorld(var1);
+	}
+
+	public void loadWorldAfterWarning(String var1) {
+		this.currentScreen = null;
+		this.loadWorld(var1);
+		this.displayGuiScreen((GuiScreen)null);
+	}
+
+	public void loadWorld(String var1) {
 		this.changeWorld1((World)null);
 		System.gc();
 		World var2 = new World(new File(getMinecraftDir(), "saves"), var1);
@@ -977,7 +1000,6 @@ public abstract class Minecraft implements Runnable {
 		} else {
 			this.changeWorld(var2, "Loading level");
 		}
-
 	}
 
 	public void changeWorld1(World var1) {

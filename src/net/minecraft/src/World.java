@@ -47,6 +47,10 @@ public class World implements IBlockAccess {
 	public long randomSeed;
 	private NBTTagCompound nbtCompoundPlayer;
 	public long sizeOnDisk;
+	// Game version this world was last saved with (null if it was saved before versions were recorded)
+	public String savedVersion = null;
+	// Game version this world was created in (never changes; null for worlds made before versions were recorded)
+	public String createdVersion = null;
 	public final String levelName;
 	public boolean worldChunkLoadOverride;
 	private ArrayList collidingBoundingBoxes;
@@ -196,6 +200,13 @@ public class World implements IBlockAccess {
 				this.worldTime = var7.getLong("Time");
 				this.sizeOnDisk = var7.getLong("SizeOnDisk");
 				this.snowCovered = var7.getBoolean("SnowCovered");
+				if(var7.hasKey("Version")) {
+					this.savedVersion = var7.getString("Version");
+				}
+
+				if(var7.hasKey("CreatedVersion")) {
+					this.createdVersion = var7.getString("CreatedVersion");
+				}
 				if(var7.hasKey("Player")) {
 					this.nbtCompoundPlayer = var7.getCompoundTag("Player");
 				}
@@ -204,6 +215,8 @@ public class World implements IBlockAccess {
 			}
 		} else {
 			this.snowCovered = this.rand.nextInt(4) == 0;
+			this.savedVersion = net.minecraft.client.Minecraft.version;
+			this.createdVersion = net.minecraft.client.Minecraft.version;
 		}
 
 		boolean var15 = false;
@@ -287,6 +300,10 @@ public class World implements IBlockAccess {
 
 	}
 
+	public boolean isFromDifferentVersion() {
+		return this.savedVersion == null || !this.savedVersion.equals(net.minecraft.client.Minecraft.version);
+	}
+
 	private void saveLevel() {
 		this.checkSessionLock();
 		NBTTagCompound var1 = new NBTTagCompound();
@@ -298,6 +315,10 @@ public class World implements IBlockAccess {
 		var1.setLong("SizeOnDisk", this.sizeOnDisk);
 		var1.setBoolean("SnowCovered", this.snowCovered);
 		var1.setLong("LastPlayed", System.currentTimeMillis());
+		var1.setString("Version", net.minecraft.client.Minecraft.version);
+		if(this.createdVersion != null) {
+			var1.setString("CreatedVersion", this.createdVersion);
+		}
 		EntityPlayer var2 = null;
 		if(this.playerEntities.size() > 0) {
 			var2 = (EntityPlayer)this.playerEntities.get(0);
@@ -356,7 +377,8 @@ public class World implements IBlockAccess {
 	public int getBlockId(int var1, int var2, int var3) {
 		boolean var4 = this.getInBounds(var1, var2, var3);
 		Chunk var5 = this.getChunkFromChunkCoords(var1 >> 4, var3 >> 4);
-		return var4 ? var5.getBlockID(var1 & 15, var2, var3 & 15) : 0;
+		int var6 = var4 ? var5.getBlockID(var1 & 15, var2, var3 & 15) : 0;
+		return Block.blocksList[var6] == null ? 0 : var6;
 	}
 
 	public boolean blockExists(int var1, int var2, int var3) {
@@ -1640,12 +1662,17 @@ public class World implements IBlockAccess {
 		Random var5 = new Random();
 
 		for(int var6 = 0; var6 < 1000; ++var6) {
-			int var7 = var1 + this.rand.nextInt(var4) - this.rand.nextInt(var4);
-			int var8 = var2 + this.rand.nextInt(var4) - this.rand.nextInt(var4);
-			int var9 = var3 + this.rand.nextInt(var4) - this.rand.nextInt(var4);
-			int var10 = this.getBlockId(var7, var8, var9);
-			if(var10 > 0) {
-				Block.blocksList[var10].randomDisplayTick(this, var7, var8, var9, var5);
+			int bx = var1 + this.rand.nextInt(var4) - this.rand.nextInt(var4);
+			int by = var2 + this.rand.nextInt(var4) - this.rand.nextInt(var4);
+			int bz = var3 + this.rand.nextInt(var4) - this.rand.nextInt(var4);
+			int id = this.getBlockId(bx, by, bz);
+			if(id > 0) {
+				Block block = Block.blocksList[id];
+				if(block == null) {
+					System.out.println("Unregistered block id " + id + " at " + bx + "," + by + "," + bz);
+				} else {
+					block.randomDisplayTick(this, bx, by, bz, var5);
+				}
 			}
 		}
 

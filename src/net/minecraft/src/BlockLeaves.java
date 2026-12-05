@@ -95,7 +95,7 @@ public class BlockLeaves extends BlockLeavesBase {
 	}
 
 	public int quantityDropped(Random random) {
-		return random.nextInt(20) == 0 ? 1 : 0;
+		return random.nextInt(50) == 0 ? 1 : 0;
 	}
 
 	public int idDropped(int var1, ItemStack var2, Random var3) {

@@ -7,7 +7,13 @@ public class BlockLooseDirt extends BlockSand {
 		super(var1, var2, var3);
 	}
 
+	@Override
 	public int idDropped(int var1, ItemStack held, Random random) {
 		return isItemEfficient(held) ? Block.looseDirt.blockID : Item.dirtChunk.shiftedIndex;
+	}
+
+	@Override
+	public int idDroppedWhenFallingBroken(Random random) {
+		return Item.dirtChunk.shiftedIndex;
 	}
 }

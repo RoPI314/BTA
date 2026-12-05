@@ -151,7 +151,7 @@ public class GuiIngame extends Gui {
 		if(Keyboard.isKeyDown(Keyboard.KEY_F3)) {
 			StringBuilder var10001 = new StringBuilder();
 			Minecraft var10002 = this.mc;
-			var8.drawStringWithShadow(var10001.append(Minecraft.version).append(" (").append(this.mc.debug).append(")").toString(), 2, 2, 16777215);
+			var8.drawStringWithShadow(var10001.append("Better Than Alpha v").append(Minecraft.version).append(" (").append(this.mc.debug).append(")").toString(), 2, 2, 16777215);
 			var8.drawStringWithShadow(this.mc.debugInfoRenders(), 2, 12, 16777215);
 			var8.drawStringWithShadow(this.mc.getEntityDebug(), 2, 22, 16777215);
 			var8.drawStringWithShadow(this.mc.debugInfoEntities(), 2, 32, 16777215);
@@ -165,7 +165,7 @@ public class GuiIngame extends Gui {
 			this.drawString(var8, var25, var6 - var8.getStringWidth(var25) - 2, 12, 14737632);
 		} else {
 			Minecraft var34 = this.mc;
-			var8.drawStringWithShadow(Minecraft.version, 2, 2, 16777215);
+			var8.drawStringWithShadow("Better Than Alpha v" + Minecraft.version, 2, 2, 16777215);
 		}
 
 		if(this.recordPlayingUpFor > 0) {

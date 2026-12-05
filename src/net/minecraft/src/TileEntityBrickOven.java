@@ -104,6 +104,9 @@ public class TileEntityBrickOven extends TileEntity implements IInventory {
 	public boolean consumeFuel() {
 		int itemBurnTime = this.getItemBurnTime(this.ovenItemStacks[1]);
 
+		// Return prematurely if item can't be used as fuel
+		if (itemBurnTime <= 0) return false;
+
 		// Consume fuel if it doesn't surpass the max burn time
 		if (this.ovenBurnTime + itemBurnTime <= maxBurnTime) {
 			this.ovenBurnTime += itemBurnTime;

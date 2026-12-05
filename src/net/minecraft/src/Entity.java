@@ -397,7 +397,7 @@ public abstract class Entity {
 				var38 = MathHelper.floor_double(var30);
 				var39 = MathHelper.floor_double(this.posZ);
 				var24 = this.worldObj.getBlockId(var28, var38, var39);
-				if(var24 > 0) {
+				if(var24 > 0 && Block.blocksList[var24] != null) {
 					this.distanceWalkedModified = (float)((double)this.distanceWalkedModified + (double)MathHelper.sqrt_double(var25 * var25 + var22 * var22) * 0.6D);
 					if(this.distanceWalkedModified > (float)this.nextStepDistance) {
 						++this.nextStepDistance;
@@ -411,7 +411,7 @@ public abstract class Entity {
 					}
 				}
 
-				if(var24 > 0) {
+				if(var24 > 0 && Block.blocksList[var24] != null) {
 					Block var41 = Block.blocksList[var24];
 					boolean var33 = var30 >= (double)var38 + var41.minY && var30 <= (double)var38 + var41.maxY;
 					if(this.posX + (double)(this.width / 2.0F) <= (double)var28 + var41.minX && this.posX - (double)(this.width / 2.0F) >= (double)var28 + var41.maxX) {
@@ -439,7 +439,7 @@ public abstract class Entity {
 				for(int var44 = var38; var44 <= var40; ++var44) {
 					for(int var34 = var39; var34 <= var31; ++var34) {
 						int var35 = this.worldObj.getBlockId(var42, var44, var34);
-						if(var35 > 0) {
+						if(var35 > 0 && Block.blocksList[var35] != null) {
 							Block.blocksList[var35].onEntityCollidedWithBlock(this.worldObj, var42, var44, var34, this);
 						}
 					}
@@ -493,7 +493,7 @@ public abstract class Entity {
 		int var5 = MathHelper.floor_float((float)MathHelper.floor_double(var2));
 		int var6 = MathHelper.floor_double(this.posZ);
 		int var7 = this.worldObj.getBlockId(var4, var5, var6);
-		if(var7 != 0 && Block.blocksList[var7].material == var1) {
+		if(var7 != 0 && Block.blocksList[var7] != null && Block.blocksList[var7].material == var1) {
 			float var8 = BlockFluid.getFluidHeightPercent(this.worldObj.getBlockMetadata(var4, var5, var6)) - 1.0F / 9.0F;
 			float var9 = (float)(var5 + 1) - var8;
 			return var2 < (double)var9;
