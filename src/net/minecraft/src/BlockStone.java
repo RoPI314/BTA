@@ -28,16 +28,27 @@ public class BlockStone extends Block {
 		world.setBlockAndMetadata(x, y, z, this.getWeakVariantID(), 0);
 	}
 
-	public void onBlockDestroyedByExplosion(World var1, int var2, int var3, int var4, int var5) {
-		int var6 = 2 + var1.rand.nextInt(3);
-		this.dropItems(var1, var2, var3, var4, Item.looseStone.shiftedIndex, var6);
+	@Override
+	public void dropBlockFromExplosion(World world, int x, int y, int z, int metadata) {
+	}
+
+	@Override
+	public int idDroppedByExplosion(int metadata, Random random) {
+		return Item.looseStone.shiftedIndex;
+	}
+
+	@Override
+	public int quantityDroppedByExplosion(int metadata, Random random) {
+		boolean drop = random.nextInt(2) == 0;
+		if (!drop) return 0;
+		return 2 + random.nextInt(3);
 	}
 
 	public int idDropped(int var1, ItemStack var2, Random var3) {
 		return Item.gravelChunk.shiftedIndex;
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 1;
 	}
 }

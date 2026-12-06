@@ -294,14 +294,14 @@ public class EntityLiving extends Entity {
 		return this.attackEntityFrom(var1, var2, (String)null);
 	}
 
-	public boolean attackEntityFrom(Entity var1, int var2, String var3) {
-		if(var3 == null && var1 != null) {
-			var3 = var1.getAttackMessage();
+	public boolean attackEntityFrom(Entity attacker, int damage, String deathMessage) {
+		if(deathMessage == null && attacker != null) {
+			deathMessage = attacker.getAttackMessage();
 		}
 
-		this.eventEntityHurt(var1);
+		this.eventEntityHurt(attacker);
 		if(this.worldObj.multiplayerWorld) {
-			var2 = 0;
+			damage = 0;
 		}
 
 		this.entityAge = 0;
@@ -310,37 +310,37 @@ public class EntityLiving extends Entity {
 		} else {
 			this.limbYaw = 1.5F;
 			if((float)this.heartsLife > (float)this.heartsHalvesLife / 2.0F) {
-				if(this.prevHealth - var2 >= this.health) {
+				if(this.prevHealth - damage >= this.health) {
 					return false;
 				}
 
-				this.health = this.prevHealth - var2;
+				this.health = this.prevHealth - damage;
 			} else {
 				this.prevHealth = this.health;
 				this.heartsLife = this.heartsHalvesLife;
-				this.health -= var2;
+				this.health -= damage;
 				this.hurtTime = this.maxHurtTime = 10;
 			}
 
 			this.attackedAtYaw = 0.0F;
-			if(var1 != null) {
-				double var4 = var1.posX - this.posX;
+			if(attacker != null) {
+				double var4 = attacker.posX - this.posX;
 
 				double var6;
-				for(var6 = var1.posZ - this.posZ; var4 * var4 + var6 * var6 < 1.0E-4D; var6 = (Math.random() - Math.random()) * 0.01D) {
+				for(var6 = attacker.posZ - this.posZ; var4 * var4 + var6 * var6 < 1.0E-4D; var6 = (Math.random() - Math.random()) * 0.01D) {
 					var4 = (Math.random() - Math.random()) * 0.01D;
 				}
 
 				this.attackedAtYaw = (float)(Math.atan2(var6, var4) * 180.0D / (double)((float)Math.PI)) - this.rotationYaw;
-				this.knockBackWithStrength(var1, var2, var4, var6, var2 / 4.0D);
+				this.knockBackWithStrength(attacker, damage, var4, var6, damage / 4.0D);
 			} else {
 				this.attackedAtYaw = (float)((int)(Math.random() * 2.0D) * 180);
 			}
 
 			if(this.health <= 0) {
 				this.worldObj.playSoundAtEntity(this, this.getDeathSound(), this.getSoundVolume(), (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 1.0F);
-				this.setDeathMessage(var3);
-				this.onDeath(var1);
+				this.setDeathMessage(deathMessage);
+				this.onDeath(attacker);
 			} else {
 				this.worldObj.playSoundAtEntity(this, this.getHurtSound(), this.getSoundVolume(), (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 1.0F);
 			}
@@ -737,7 +737,7 @@ public class EntityLiving extends Entity {
 	}
 
 	protected void kill() {
-		this.attackEntityFrom((Entity)null, 4);
+		this.attackEntityFrom((Entity)null, 4, "%s.kill();");
 	}
 
 	public float getSwingProgress(float var1) {

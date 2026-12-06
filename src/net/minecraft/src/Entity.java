@@ -636,7 +636,7 @@ public abstract class Entity {
 		return this.attackEntityFrom(var1, var2, (String)null);
 	}
 
-	public boolean attackEntityFrom(Entity var1, int var2, String var3) {
+	public boolean attackEntityFrom(Entity attacker, int damage, String deathMessage) {
 		return false;
 	}
 

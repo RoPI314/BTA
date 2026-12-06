@@ -19,14 +19,14 @@ public class BlockTNT extends Block {
 
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 0;
 	}
 
-	public void onBlockDestroyedByExplosion(World var1, int var2, int var3, int var4, int var5) {
-		EntityTNTPrimed var6 = new EntityTNTPrimed(var1, (float)var2 + 0.5F, (float)var3 + 0.5F, (float)var4 + 0.5F);
-		var6.fuse = var1.rand.nextInt(var6.fuse / 4) + var6.fuse / 8;
-		var1.spawnEntityInWorld(var6);
+	public void onBlockDestroyedByExplosion(World world, int x, int y, int z, int metadata) {
+		EntityTNTPrimed var6 = new EntityTNTPrimed(world, (float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F);
+		var6.fuse = world.rand.nextInt(var6.fuse / 4) + var6.fuse / 8;
+		world.spawnEntityInWorld(var6);
 	}
 
 	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {

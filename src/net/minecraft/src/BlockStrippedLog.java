@@ -29,8 +29,8 @@ public class BlockStrippedLog extends Block {
 		return super.getSelectedBoundingBoxFromPool(var1, var2, var3, var4);
 	}
 
-	public void onBlockDestroyedByExplosion(World var1, int var2, int var3, int var4, int var5) {
-		this.dropItems(var1, var2, var3, var4, Item.sawdust.shiftedIndex, 2);
+	public void onBlockDestroyedByExplosion(World world, int x, int y, int z, int metadata) {
+		this.dropItems(world, x, y, z, Item.sawdust.shiftedIndex, 2);
 	}
 
 	public int quantityDropped(int metadata, ItemStack itemStack, Random var3) {

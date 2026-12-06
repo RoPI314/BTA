@@ -3,11 +3,11 @@ package net.minecraft.src;
 import java.util.Random;
 
 public class WorldGenClay extends WorldGenerator {
-	private int clayBlockId = Block.blockClay.blockID;
-	private int numberOfBlocks;
+	protected int clayBlockId = Block.blockClay.blockID;
+	protected int numberOfBlocks;
 
-	public WorldGenClay(int var1) {
-		this.numberOfBlocks = var1;
+	public WorldGenClay(int numBlocks) {
+		this.numberOfBlocks = numBlocks;
 	}
 
 	public boolean generate(World var1, Random var2, int var3, int var4, int var5) {

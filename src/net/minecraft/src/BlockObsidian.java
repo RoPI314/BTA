@@ -10,7 +10,7 @@ public class BlockObsidian extends BlockStone {
 	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 1;
 	}
 

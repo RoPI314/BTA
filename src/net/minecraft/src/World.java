@@ -470,9 +470,9 @@ public class World implements IBlockAccess {
 		}
 	}
 
-	public boolean setBlockWithNotify(int var1, int var2, int var3, int var4) {
-		if(this.setBlock(var1, var2, var3, var4)) {
-			this.notifyBlockChange(var1, var2, var3, var4);
+	public boolean setBlockWithNotify(int x, int y, int z, int var4) {
+		if(this.setBlock(x, y, z, var4)) {
+			this.notifyBlockChange(x, y, z, var4);
 			return true;
 		} else {
 			return false;

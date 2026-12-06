@@ -56,8 +56,15 @@ public class BlockFallingStep extends BlockSand {
 	}
 
 	@Override
-	public int quantityDropped(ItemStack itemStack, Random var3) {
+	public int quantityDropped(ItemStack itemStack, Random random) {
 		return isItemEfficient(itemStack) ? 1 : 3;
+	}
+
+	@Override
+	public int quantityDroppedByExplosion(int metadata, Random random) {
+		boolean drop = random.nextInt(2) == 0;
+		if (!drop) return 0;
+		return this.quantityDropped((ItemStack)null, random);
 	}
 
 	@Override

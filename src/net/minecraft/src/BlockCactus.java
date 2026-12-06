@@ -81,6 +81,6 @@ public class BlockCactus extends Block {
 	}
 
 	public void onEntityCollidedWithBlock(World var1, int var2, int var3, int var4, Entity var5) {
-		var5.attackEntityFrom((Entity)null, 1);
+		var5.attackEntityFrom((Entity)null, 1, "%s was prickled to death by a Cactus");
 	}
 }

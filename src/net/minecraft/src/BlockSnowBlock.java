@@ -12,7 +12,7 @@ public class BlockSnowBlock extends Block {
 		return Item.snowball.shiftedIndex;
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 4;
 	}
 

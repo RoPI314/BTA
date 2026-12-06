@@ -118,7 +118,7 @@ public class EntityArrow extends Entity {
 		float var16;
 		if(var3 != null) {
 			if(var3.entityHit != null) {
-				if(var3.entityHit.attackEntityFrom(this.shootingEntity, 4)) {
+				if(var3.entityHit.attackEntityFrom(this.shootingEntity, 4, this.shootingEntity.getAttackMessage())) {
 					this.worldObj.playSoundAtEntity(this, "random.drr", 1.0F, 1.2F / (this.rand.nextFloat() * 0.2F + 0.9F));
 					this.setEntityDead();
 				} else {

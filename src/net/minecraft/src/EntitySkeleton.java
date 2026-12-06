@@ -31,14 +31,14 @@ public class EntitySkeleton extends EntityMob {
 		super.onLivingUpdate();
 	}
 
-	protected void attackEntity(Entity var1, float var2) {
+	protected void attackEntity(Entity entity, float var2) {
 		if(var2 < 10.0F) {
-			double var3 = var1.posX - this.posX;
-			double var5 = var1.posZ - this.posZ;
+			double var3 = entity.posX - this.posX;
+			double var5 = entity.posZ - this.posZ;
 			if(this.attackTime == 0) {
 				EntityArrow var7 = new EntityArrow(this.worldObj, this);
 				var7.posY += (double)1.4F;
-				double var8 = var1.posY - (double)0.2F - var7.posY;
+				double var8 = entity.posY - (double)0.2F - var7.posY;
 				float var10 = MathHelper.sqrt_double(var3 * var3 + var5 * var5) * 0.2F;
 				this.worldObj.playSoundAtEntity(this, "random.bow", 1.0F, 1.0F / (this.rand.nextFloat() * 0.4F + 0.8F));
 				this.worldObj.spawnEntityInWorld(var7);

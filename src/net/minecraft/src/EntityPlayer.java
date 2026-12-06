@@ -110,11 +110,12 @@ public class EntityPlayer extends EntityLiving {
 			}
 		}
 
-		int var7 = MathHelper.floor_double(this.posX);
-		var4 = MathHelper.floor_double(this.boundingBox.minY + 0.1D);
-		int var5 = MathHelper.floor_double(this.posZ);
-		int var6 = this.worldObj.getBlockLightValue(var7, var4, var5);
-		if(var6 == 0) {
+		int bx = MathHelper.floor_double(this.posX);
+		int by = MathHelper.floor_double(this.boundingBox.minY + 0.1D);
+		int bz = MathHelper.floor_double(this.posZ);
+
+		int lightValue = this.worldObj.getBlockLightValue(bx, by, bz);
+		if(lightValue == 0 && !this.worldObj.isBlockNormalCube(bx, by, bz)) {
 			this.handleGloom();
 		} else {
 			this.gloomTick = 0;
@@ -236,33 +237,33 @@ public class EntityPlayer extends EntityLiving {
 		return 0.12F;
 	}
 
-	public boolean attackEntityFrom(Entity var1, int var2) {
+	public boolean attackEntityFrom(Entity attacker, int damage) {
 		this.entityAge = 0;
 		if(this.health <= 0) {
 			return false;
 		} else if((float)this.heartsLife > (float)this.heartsHalvesLife / 2.0F) {
 			return false;
 		} else {
-			if(var1 instanceof EntityMob || var1 instanceof EntityArrow) {
+			if(attacker instanceof EntityMob || attacker instanceof EntityArrow) {
 				if(this.worldObj.difficultySetting == 0) {
-					var2 = 0;
+					damage = 0;
 				}
 
 				if(this.worldObj.difficultySetting == 1) {
-					var2 = var2 / 3 + 1;
+					damage = damage / 3 + 1;
 				}
 
 				if(this.worldObj.difficultySetting == 3) {
-					var2 = var2 * 3 / 2;
+					damage = damage * 3 / 2;
 				}
 			}
 
 			int var3 = 25 - this.inventory.getTotalArmorValue();
-			int var4 = var2 * var3 + this.damageRemainder;
-			this.inventory.damageArmor(var2);
-			var2 = var4 / 25;
+			int var4 = damage * var3 + this.damageRemainder;
+			this.inventory.damageArmor(damage);
+			damage = var4 / 25;
 			this.damageRemainder = var4 % 25;
-			return var2 == 0 ? false : super.attackEntityFrom(var1, var2);
+			return damage == 0 ? false : super.attackEntityFrom(attacker, damage);
 		}
 	}
 

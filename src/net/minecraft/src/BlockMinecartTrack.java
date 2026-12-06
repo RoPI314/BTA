@@ -43,7 +43,7 @@ public class BlockMinecartTrack extends Block {
 		return 9;
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 1;
 	}
 

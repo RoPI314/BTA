@@ -18,6 +18,10 @@ public class EntitySnowball extends Entity {
 		this.setSize(0.25F, 0.25F);
 	}
 
+	public String getAttackMessage() {
+		return "%s got pummeled to death by a snowball";
+	}
+
 	public boolean isInRangeToRenderDist(double var1) {
 		double var3 = this.boundingBox.getAverageEdgeLength() * 4.0D;
 		var3 *= 64.0D;
@@ -124,7 +128,8 @@ public class EntitySnowball extends Entity {
 		}
 
 		if(var3 != null) {
-			if(var3.entityHit != null && var3.entityHit.attackEntityFrom(this.thrower, 0)) {
+			if(var3.entityHit != null) {
+				var3.entityHit.attackEntityFrom(this.thrower, 1, this.getAttackMessage());
 			}
 
 			for(var8 = 0; var8 < 8; ++var8) {

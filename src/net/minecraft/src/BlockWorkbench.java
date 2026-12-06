@@ -17,7 +17,7 @@ public class BlockWorkbench extends Block {
 		return true;
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 0;
 	}
 }

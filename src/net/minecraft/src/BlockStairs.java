@@ -177,8 +177,8 @@ public class BlockStairs extends Block {
 		return this.modelBlock.idDropped(var1, var2, var3);
 	}
 
-	public int quantityDropped(Random var1) {
-		return this.modelBlock.quantityDropped(var1);
+	public int quantityDropped(Random random) {
+		return this.modelBlock.quantityDropped(random);
 	}
 
 	public int getBlockTextureFromSideAndMetadata(int side, int metadata) {
@@ -246,7 +246,7 @@ public class BlockStairs extends Block {
 		return this.modelBlock.blockActivated(var1, var2, var3, var4, var5);
 	}
 
-	public void onBlockDestroyedByExplosion(World var1, int var2, int var3, int var4, int var5) {
-		this.modelBlock.onBlockDestroyedByExplosion(var1, var2, var3, var4, var1.getBlockMetadata(var2, var3, var4));
+	public void onBlockDestroyedByExplosion(World world, int x, int y, int z, int metadata) {
+		this.modelBlock.onBlockDestroyedByExplosion(world, x, y, z, world.getBlockMetadata(x, y, z));
 	}
 }

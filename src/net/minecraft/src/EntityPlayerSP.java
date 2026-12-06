@@ -91,14 +91,14 @@ public class EntityPlayerSP extends EntityPlayer {
 		this.mc.displayGuiScreen(new GuiBrickOven(this.inventory, var1));
 	}
 
-	public void attackEntity(Entity var1) {
-		int var2 = this.inventory.getDamageVsEntity(var1);
+	public void attackEntity(Entity entity) {
+		int var2 = this.inventory.getDamageVsEntity(entity);
 		if(var2 > 0) {
-			boolean var3 = var1.attackEntityFrom(this, var2);
+			boolean var3 = entity.attackEntityFrom(this, var2, this.getAttackMessage());
 			if(var3) {
 				ItemStack var4 = this.getCurrentEquippedItem();
-				if(var4 != null && var1 instanceof EntityLiving) {
-					var4.hitEntity((EntityLiving)var1);
+				if(var4 != null && entity instanceof EntityLiving) {
+					var4.hitEntity((EntityLiving)entity);
 					if(var4.stackSize <= 0) {
 						var4.onItemDestroyedByUse(this);
 						this.destroyCurrentEquippedItem();

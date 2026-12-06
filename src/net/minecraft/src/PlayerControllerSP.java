@@ -122,27 +122,30 @@ public class PlayerControllerSP extends PlayerController {
 
 		// Debug!
 		if (Keyboard.isKeyDown(Keyboard.KEY_RSHIFT)) {
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.ironChisel));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.sharpStone));
+			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.ironChisel));
+			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.sharpStone));
 			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.pickaxeDiamond));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.pickaxeSteel));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.pickaxeStone));
-			//this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.axeSteel));
-			//this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.swordSteel));
-			//this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.shovel));
+			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.pickaxeSteel));
+			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.pickaxeStone));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.axeSteel));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.swordSteel));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.shovel));
 			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.porkCooked, 64));
 			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.torch, 64));
 
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.tnt, 64));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.striker, 64));
 			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.lavaStill, 64));
 			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.helmetDiamond));
 			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.plateDiamond));
 			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.legsDiamond));
 			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.bootsDiamond));
 
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.clayOre, 64));
 
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.brickOvenIdle));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.coal, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.ironChunk, 64));
+			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.brickOvenIdle));
+			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.coal, 64));
+			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.ironChunk, 64));
 
 			/* this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.stone, 64));
 			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.deepslate, 64));

@@ -42,9 +42,20 @@ public class BlockWeakStone extends Block {
 		return (var1 & 1) == 0 && var1 < MAX_LEVEL ? Item.looseStone.shiftedIndex : Item.gravelChunk.shiftedIndex;
 	}
 
-	public void onBlockDestroyedByExplosion(World var1, int var2, int var3, int var4, int var5) {
-		int var6 = 2 + var1.rand.nextInt(3);
-		this.dropItems(var1, var2, var3, var4, Item.looseStone.shiftedIndex, var6);
+	@Override
+	public void dropBlockFromExplosion(World world, int x, int y, int z, int metadata) {
+	}
+
+	@Override
+	public int idDroppedByExplosion(int metadata, Random random) {
+		return Item.looseStone.shiftedIndex;
+	}
+
+	@Override
+	public int quantityDroppedByExplosion(int metadata, Random random) {
+		boolean drop = random.nextInt(2) == 0;
+		if (!drop) return 0;
+		return 2 + random.nextInt(3);
 	}
 
 	public int getBlockTextureFromSideAndMetadata(int side, int metadata) {

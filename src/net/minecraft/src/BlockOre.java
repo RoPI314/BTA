@@ -24,6 +24,13 @@ public class BlockOre extends Block {
 		return this.baseOreID;
 	}
 
+	// The block ID for the base stone this ore belongs to
+	public int getBaseStoneID() {
+		if (this.strength == 1) return Block.deepslate.blockID;
+		if (this.strength == 2) return Block.blackstone.blockID;
+		return Block.stone.blockID;
+	}
+
 	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
 		int dropID = this.idDropped(metadata, player.getCurrentEquippedItem(), world.rand);
 		if(dropID > 0) {
@@ -31,10 +38,13 @@ public class BlockOre extends Block {
 		}
 		world.setBlockAndMetadata(x, y, z, BlockWeakStone.idForStrength(this.strength), BlockWeakStone.ORE_LEFTOVER_METADATA);	}
 
-	public void onBlockDestroyedByExplosion(World world, int x, int y, int z, int var5) {
-		int amount = 2 + world.rand.nextInt(3);
-		this.dropItems(world, x, y, z, Item.looseStone.shiftedIndex, amount);
-		this.dropItems(world, x, y, z, this.idDropped(var5, (ItemStack)null, world.rand), 1);
+	public void onBlockDestroyedByExplosion(World world, int x, int y, int z, int metadata) {
+		int baseStoneID = this.getBaseStoneID();
+		Block baseStone = Block.blocksList[baseStoneID];
+		if (baseStone == null) return;
+
+		baseStone.onBlockDestroyedByExplosion(world, x, y, z, 0);
+		// this.dropItems(world, x, y, z, this.idDropped(metadata, (ItemStack)null, world.rand), 1);
 	}
 
 	public int idDropped(int var1, ItemStack itemStack, Random random) {
@@ -64,7 +74,7 @@ public class BlockOre extends Block {
 		return droppedID;
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 0;
 	}
 }

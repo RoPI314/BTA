@@ -115,7 +115,7 @@ public class BlockLadder extends Block {
 		super.onNeighborBlockChange(var1, var2, var3, var4, var5);
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 1;
 	}
 }

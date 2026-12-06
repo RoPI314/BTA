@@ -40,6 +40,7 @@ public class Block {
 	public static final BlockLeaves leaves = (BlockLeaves)(new BlockLeaves(18, 52)).setHardness(0.2F).setLightOpacity(1).setStepSound(soundGrassFootstep);
 	public static final Block sponge = (new BlockSponge(19)).setHardness(0.6F).setStepSound(soundGrassFootstep);
 	public static final Block glass = (new BlockGlass(20, 49, Material.glass, false)).setHardness(0.3F).setStepSound(soundGlassFootstep);
+
 	public static final Block clothRed = null;
 	public static final Block clothOrange = null;
 	public static final Block clothYellow = null;
@@ -56,6 +57,7 @@ public class Block {
 	public static final Block clothDarkGray = null;
 	public static final Block cloth = (new Block(35, 64, Material.cloth)).setHardness(0.8F).setStepSound(soundClothFootstep);
 	public static final Block clothWhite = null;
+
 	public static final BlockFlower plantYellow = (BlockFlower)(new BlockFlower(37, 13)).setHardness(0.0F).setStepSound(soundGrassFootstep);
 	public static final BlockFlower plantRed = (BlockFlower)(new BlockFlower(38, 12)).setHardness(0.0F).setStepSound(soundGrassFootstep);
 	public static final BlockFlower mushroomBrown = (BlockFlower)(new BlockMushroom(39, 29)).setHardness(0.0F).setStepSound(soundGrassFootstep).setLightValue(2.0F / 16.0F);
@@ -106,10 +108,14 @@ public class Block {
 	public static final Block jukebox = (new BlockJukeBox(84, 74)).setHardness(2.0F).setResistance(10.0F).setStepSound(soundStoneFootstep);
 	public static final Block fence = (new BlockFence(85, 4)).setHardness(3.2F).setResistance(5.0F).setStepSound(soundWoodFootstep);
 	public static final Block strippedLog = (new BlockStrippedLog(88)).setHardness(3.2F).setStepSound(soundWoodFootstep);public static final Block stump = (new BlockStump(101, 76)).setHardness(3200000.0F).setStepSound(soundWoodFootstep);
+
+	public static final Block clayOre = (new BlockClayOre(90, 123)).setHardness(0.6F).setStepSound(soundGravelFootstep);
+
 	public static final Block looseDirt = (new BlockLooseDirt(104, 102, 105)).setHardness(1.0F).setStepSound(soundGravelFootstep);
 	public static final Block looseDirtStep = (new BlockLooseDirtStep(105, 102, looseDirt.blockID)).setHardness(1.0F).setStepSound(soundGravelFootstep);
 	public static final Block sandStep = (new BlockSandStep(106, 18, sand.blockID)).setHardness(1.0F).setStepSound(soundGravelFootstep);
 	public static final Block gravelStep = (new BlockGravelStep(107, 19, gravel.blockID)).setHardness(1.0F).setStepSound(soundGravelFootstep);
+
 	public static final Block clayBrick = (new BlockClayBrick(108, 72, false)).setHardness(0.0F).setStepSound(soundGravelFootstep);
 	public static final Block driedBrick = (new BlockClayBrick(109, 107, true)).setHardness(0.0F).setStepSound(soundStoneFootstep);
 	public static final Block looseBrick = (new BlockLooseBrick(110, 108, 111)).setHardness(3.0F).setStepSound(soundStoneFootstep);
@@ -156,21 +162,21 @@ public class Block {
 	public final Material material;
 	public float slipperiness;
 
-	protected Block(int var1, Material var2) {
+	protected Block(int blockID, Material material) {
 		this.stepSound = soundPowderFootstep;
 		this.blockParticleGravity = 1.0F;
 		this.slipperiness = 0.6F;
-		if(blocksList[var1] != null) {
-			throw new IllegalArgumentException("Slot " + var1 + " is already occupied by " + blocksList[var1] + " when adding " + this);
+		if(blocksList[blockID] != null) {
+			throw new IllegalArgumentException("Slot " + blockID + " is already occupied by " + blocksList[blockID] + " when adding " + this);
 		} else {
-			this.material = var2;
-			blocksList[var1] = this;
-			this.blockID = var1;
+			this.material = material;
+			blocksList[blockID] = this;
+			this.blockID = blockID;
 			this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
-			opaqueCubeLookup[var1] = this.isOpaqueCube();
-			lightOpacity[var1] = this.isOpaqueCube() ? 255 : 0;
-			canBlockGrass[var1] = this.getCanBlockGrass();
-			isBlockContainer[var1] = false;
+			opaqueCubeLookup[blockID] = this.isOpaqueCube();
+			lightOpacity[blockID] = this.isOpaqueCube() ? 255 : 0;
+			canBlockGrass[blockID] = this.getCanBlockGrass();
+			isBlockContainer[blockID] = false;
 		}
 	}
 
@@ -179,23 +185,23 @@ public class Block {
 		this.blockIndexInTexture = textureIndex;
 	}
 
-	protected Block setStepSound(StepSound var1) {
-		this.stepSound = var1;
+	protected Block setStepSound(StepSound stepSound) {
+		this.stepSound = stepSound;
 		return this;
 	}
 
-	protected Block setLightOpacity(int var1) {
-		lightOpacity[this.blockID] = var1;
+	protected Block setLightOpacity(int opacity) {
+		lightOpacity[this.blockID] = opacity;
 		return this;
 	}
 
-	protected Block setLightValue(float var1) {
-		lightValue[this.blockID] = (int)(15.0F * var1);
+	protected Block setLightValue(float value) {
+		lightValue[this.blockID] = (int)(15.0F * value);
 		return this;
 	}
 
-	protected Block setResistance(float var1) {
-		this.resistance = var1 * 3.0F;
+	protected Block setResistance(float resistance) {
+		this.resistance = resistance * 3.0F;
 		return this;
 	}
 
@@ -303,12 +309,12 @@ public class Block {
 	public void onBlockRemoval(World var1, int var2, int var3, int var4) {
 	}
 
-	public int quantityDropped(Random var1) {
-		return -1;
+	public int quantityDropped(Random random) {
+		return this.quantityDropped((ItemStack)null, random);
 	}
 
-	public int quantityDropped(ItemStack var1, Random var2) {
-		return -1;
+	public int quantityDropped(ItemStack itemStack, Random random) {
+		return this.quantityDropped(0, itemStack, random);
 	}
 
 	public int quantityDropped(int metadata, ItemStack stack, Random random) {
@@ -323,9 +329,9 @@ public class Block {
 		return this.hardness < 0.0F ? 0.0F : var1.getCurrentPlayerStrVsBlock(this) / this.hardness / 100.0F;
 	}
 
-	public void dropItems(World var1, int var2, int var3, int var4, int var5, int var6) {
-		for(int var7 = 0; var7 < var6; ++var7) {
-			this.dropItem(var1, var2, var3, var4, var5);
+	public void dropItems(World world, int x, int y, int z, int itemID, int quantity) {
+		for(int var7 = 0; var7 < quantity; ++var7) {
+			this.dropItem(world, x, y, z, itemID);
 		}
 
 	}
@@ -475,10 +481,24 @@ public class Block {
 		return var1 == null ? false : var1.xCoord >= this.minX && var1.xCoord <= this.maxX && var1.yCoord >= this.minY && var1.yCoord <= this.maxY;
 	}
 
-	public void onBlockDestroyedByExplosion(World var1, int var2, int var3, int var4, int var5) {
-		int var6 = this.idDropped(var5, (ItemStack)null, var1.rand);
-		int var7 = this.quantityDropped((ItemStack)null, var1.rand);
-		this.dropItems(var1, var2, var3, var4, var6, var7);
+	public void onBlockDestroyedByExplosion(World world, int x, int y, int z, int metadata) {
+		int var6 = this.idDroppedByExplosion(metadata, world.rand);
+		int var7 = this.quantityDroppedByExplosion(metadata, world.rand);
+		this.dropItems(world, x, y, z, var6, var7);
+	}
+
+	// The chance-based drop Explosion makes for every destroyed block.
+	// Blocks that drop something specific in explosions (via onBlockDestroyedByExplosion) can override this to do nothing.
+	public void dropBlockFromExplosion(World world, int x, int y, int z, int metadata) {
+		this.dropBlockAsItemWithChance(world, (ItemStack)null, x, y, z, metadata, 0.3F);
+	}
+
+	public int idDroppedByExplosion(int metadata, Random random) {
+		return this.idDropped(metadata, (ItemStack)null, random);
+	}
+
+	public int quantityDroppedByExplosion(int metadata, Random random) {
+		return this.quantityDropped((ItemStack)null, random);
 	}
 
 	public int getRenderBlockPass() {

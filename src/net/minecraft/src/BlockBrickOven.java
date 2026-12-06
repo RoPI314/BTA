@@ -21,8 +21,8 @@ public class BlockBrickOven extends BlockContainer {
 		this.breakOven(world, x, y, z);
 	}
 
-	public void onBlockDestroyedByExplosion(World var1, int var2, int var3, int var4, int var5) {
-		this.breakOven(var1, var2, var3, var4);
+	public void onBlockDestroyedByExplosion(World world, int x, int y, int z, int metadata) {
+		this.breakOven(world, x, y, z);
 	}
 
 	protected final void checkBlockCoordValid(World var1, int var2, int var3, int var4) {
@@ -144,7 +144,7 @@ public class BlockBrickOven extends BlockContainer {
 		return Item.brick.shiftedIndex;
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 0;
 	}
 }

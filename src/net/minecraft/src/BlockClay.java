@@ -11,7 +11,7 @@ public class BlockClay extends Block {
 		return Item.clay.shiftedIndex;
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 1;
 	}
 }

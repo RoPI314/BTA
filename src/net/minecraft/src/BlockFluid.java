@@ -76,7 +76,7 @@ public abstract class BlockFluid extends Block {
 		return 0;
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 0;
 	}
 

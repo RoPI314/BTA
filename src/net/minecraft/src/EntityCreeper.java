@@ -52,7 +52,7 @@ public class EntityCreeper extends EntityMob {
 
 	}
 
-	protected void attackEntity(Entity var1, float var2) {
+	protected void attackEntity(Entity entity, float var2) {
 		if(this.creeperState <= 0 && var2 < 3.0F || this.creeperState > 0 && var2 < 7.0F) {
 			if(this.timeSinceIgnited == 0) {
 				this.worldObj.playSoundAtEntity(this, "random.fuse", 1.0F, 0.5F);

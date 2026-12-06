@@ -8,19 +8,30 @@ public class BlockLog extends Block {
 		this.blockIndexInTexture = var2;
 	}
 
-	public int quantityDropped(ItemStack var1, Random var2) {
+	@Override
+	public int quantityDropped(ItemStack itemStack, Random random) {
 		return 1;
 	}
 
+	@Override
 	public int idDropped(int var1, ItemStack itemStack, Random var3) {
 		boolean isAxe = itemStack != null && (itemStack.getItem() instanceof ItemAxe);
 
 		return isAxe ? Block.wood.blockID : Item.bark.shiftedIndex;
 	}
 
-	public void onBlockDestroyedByExplosion(World var1, int var2, int var3, int var4, int var5) {
-		int var6 = 2 + var1.rand.nextInt(3);
-		this.dropItems(var1, var2, var3, var4, Item.sawdust.shiftedIndex, var6);
+	@Override
+	public void dropBlockFromExplosion(World world, int x, int y, int z, int metadata) {
+	}
+
+	@Override
+	public int idDroppedByExplosion(int metadata, Random random) {
+		return Item.sawdust.shiftedIndex;
+	}
+
+	@Override
+	public int quantityDroppedByExplosion(int metadata, Random random) {
+		return 2 + random.nextInt(3);
 	}
 
 	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {

@@ -34,10 +34,10 @@ public class EntityMob extends EntityCreature implements IMobs {
 		return this.attackEntityFrom(var1, var2, (String)null);
 	}
 
-	public boolean attackEntityFrom(Entity var1, int var2, String var3) {
-		if(super.attackEntityFrom(var1, var2, var3)) {
-			if(this.riddenByEntity != var1 && this.ridingEntity != var1 && var1 != this) {
-				this.entityToAttack = var1;
+	public boolean attackEntityFrom(Entity attacker, int damage, String deathMessage) {
+		if(super.attackEntityFrom(attacker, damage, deathMessage)) {
+			if(this.riddenByEntity != attacker && this.ridingEntity != attacker && attacker != this) {
+				this.entityToAttack = attacker;
 			}
 
 			return true;
@@ -46,10 +46,10 @@ public class EntityMob extends EntityCreature implements IMobs {
 		}
 	}
 
-	protected void attackEntity(Entity var1, float var2) {
-		if((double)var2 < 2.5D && var1.boundingBox.maxY > this.boundingBox.minY && var1.boundingBox.minY < this.boundingBox.maxY) {
+	protected void attackEntity(Entity entity, float var2) {
+		if((double)var2 < 2.5D && entity.boundingBox.maxY > this.boundingBox.minY && entity.boundingBox.minY < this.boundingBox.maxY) {
 			this.attackTime = 20;
-			var1.attackEntityFrom(this, this.attackStrength);
+			entity.attackEntityFrom(this, this.attackStrength, this.getAttackMessage());
 		}
 
 	}

@@ -48,7 +48,7 @@ public class BlockGrass extends Block {
 	}
 
 	@Override
-	public int quantityDropped(ItemStack itemStack, Random var3) {
+	public int quantityDropped(ItemStack itemStack, Random random) {
 		return isItemEfficient(itemStack) ? 1 : 6;
 	}
 }

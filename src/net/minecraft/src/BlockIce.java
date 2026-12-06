@@ -25,7 +25,7 @@ public class BlockIce extends BlockBreakable {
 
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 0;
 	}
 

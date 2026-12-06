@@ -104,7 +104,7 @@ public class BlockCrops extends BlockFlower {
 		return var1 == 7 ? Item.wheat.shiftedIndex : -1;
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 1;
 	}
 }

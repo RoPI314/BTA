@@ -5,6 +5,8 @@ import java.util.HashSet;
 import java.util.List;
 
 public class Explosion {
+	private static String deathMessage = "%s blew up";
+
 	public void doExplosion(World var1, Entity var2, double var3, double var5, double var7, float var9) {
 		var1.playSoundEffect(var3, var5, var7, "random.explode", 4.0F, (1.0F + (var1.rand.nextFloat() - var1.rand.nextFloat()) * 0.2F) * 0.7F);
 		HashSet var10 = new HashSet();
@@ -83,7 +85,7 @@ public class Explosion {
 				var20 /= var27;
 				var29 = (double)var1.getBlockDensity(var51, var54.boundingBox);
 				var52 = (1.0D - var55) * var29;
-				var54.attackEntityFrom(var2, (int)((var52 * var52 + var52) / 2.0D * 8.0D * (double)var9 + 1.0D));
+				var54.attackEntityFrom(var2, (int)((var52 * var52 + var52) / 2.0D * 8.0D * (double)var9 + 1.0D), deathMessage);
 				var54.motionX += var16 * var52;
 				var54.motionY += var18 * var52;
 				var54.motionZ += var20 * var52;
@@ -124,7 +126,7 @@ public class Explosion {
 
 			if(var39 > 0) {
 				var40 = var1.getBlockMetadata(var36, var37, var38);
-				Block.blocksList[var39].dropBlockAsItemWithChance(var1, (ItemStack)null, var36, var37, var38, var40, 0.3F);
+				Block.blocksList[var39].dropBlockFromExplosion(var1, var36, var37, var38, var40);
 				var1.setBlockWithNotify(var36, var37, var38, 0);
 				Block.blocksList[var39].onBlockDestroyedByExplosion(var1, var36, var37, var38, var40);
 			}

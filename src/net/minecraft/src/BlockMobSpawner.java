@@ -15,7 +15,7 @@ public class BlockMobSpawner extends BlockContainer {
 		return 0;
 	}
 
-	public int quantityDropped(Random var1) {
+	public int quantityDropped(Random random) {
 		return 0;
 	}
 

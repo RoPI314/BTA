@@ -341,7 +341,7 @@ public class ChunkProviderGenerate implements IChunkProvider {
 			int x = originX + this.rand.nextInt(16);
 			int y = this.rand.nextInt(128);
 			int z = originZ + this.rand.nextInt(16);
-			(new WorldGenClay(32)).generate(this.worldObj, this.rand, x, y, z);
+			(new WorldGenClayOre(32)).generate(this.worldObj, this.rand, x, y, z);
 		}
 
 		for(int i = 0; i < 20; ++i) {

@@ -15,6 +15,10 @@ public class EntitySlime extends EntityLiving implements IMobs {
 		this.setSlimeSize(this.size);
 	}
 
+	public String getAttackMessage() {
+		return "%s got slimed";
+	}
+
 	public void setSlimeSize(int var1) {
 		this.size = var1;
 		this.setSize(0.6F * (float)var1, 0.6F * (float)var1);
@@ -100,7 +104,7 @@ public class EntitySlime extends EntityLiving implements IMobs {
 	}
 
 	public void onCollideWithPlayer(EntityPlayer var1) {
-		if(this.size > 1 && this.canEntityBeSeen(var1) && (double)this.getDistanceToEntity(var1) < 0.6D * (double)this.size && var1.attackEntityFrom(this, this.size)) {
+		if(this.size > 1 && this.canEntityBeSeen(var1) && (double)this.getDistanceToEntity(var1) < 0.6D * (double)this.size && var1.attackEntityFrom(this, this.size, this.getAttackMessage())) {
 			this.worldObj.playSoundAtEntity(this, "mob.slimeattack", 1.0F, (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 1.0F);
 		}
 

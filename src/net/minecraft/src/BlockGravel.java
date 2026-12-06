@@ -16,11 +16,6 @@ public class BlockGravel extends BlockSand {
 	}
 
 	@Override
-	public int quantityDropped(ItemStack itemStack, Random var3) {
-		return isItemEfficient(itemStack) ? 1 : 6;
-	}
-
-	@Override
 	public int idDroppedWhenFallingBroken(Random random) {
 		return Item.gravelChunk.shiftedIndex;
 	}

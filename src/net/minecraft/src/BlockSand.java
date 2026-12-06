@@ -6,8 +6,8 @@ public class BlockSand extends Block {
 	public static boolean fallInstantly = false;
 	public int stepID;
 
-	public BlockSand(int var1, int var2, int stepID) {
-		super(var1, var2, Material.sand);
+	public BlockSand(int blockID, int textureID, int stepID) {
+		super(blockID, textureID, Material.sand);
 		this.stepID = stepID;
 	}
 
@@ -82,12 +82,24 @@ public class BlockSand extends Block {
 		return 6;
 	}
 
+	@Override
 	public int idDropped(int var1, ItemStack held, Random random) {
 		return isItemEfficient(held) ? Block.sand.blockID : Item.sandChunk.shiftedIndex;
 	}
 
 	@Override
-	public int quantityDropped(ItemStack itemStack, Random var3) {
+	public int quantityDropped(ItemStack itemStack, Random random) {
 		return isItemEfficient(itemStack) ? 1 : 6;
+	}
+
+	@Override
+	public void dropBlockFromExplosion(World world, int x, int y, int z, int metadata) {
+	}
+
+	@Override
+	public int quantityDroppedByExplosion(int metadata, Random random) {
+		boolean drop = random.nextInt(2) == 0;
+		if (!drop) return 0;
+		return this.quantityDropped((ItemStack)null, random);
 	}
 }

@@ -82,8 +82,8 @@ public class BlockRedstoneOre extends Block {
 		return Item.redstone.shiftedIndex;
 	}
 
-	public int quantityDropped(Random var1) {
-		return 4 + var1.nextInt(2);
+	public int quantityDropped(Random random) {
+		return 4 + random.nextInt(2);
 	}
 
 	public void randomDisplayTick(World var1, int var2, int var3, int var4, Random var5) {
