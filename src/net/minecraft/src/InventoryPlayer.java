@@ -29,10 +29,10 @@ public class InventoryPlayer implements IInventory {
 		return -1;
 	}
 
-	private int storeItemStack(int var1) {
-		for(int var2 = 0; var2 < this.mainInventory.length; ++var2) {
-			if(this.mainInventory[var2] != null && this.mainInventory[var2].itemID == var1 && this.mainInventory[var2].stackSize < this.mainInventory[var2].getMaxStackSize() && this.mainInventory[var2].stackSize < this.getInventoryStackLimit()) {
-				return var2;
+	private int storeItemStack(int itemID) {
+		for(int slot = 0; slot < this.mainInventory.length; ++slot) {
+			if(this.mainInventory[slot] != null && this.mainInventory[slot].itemID == itemID && this.mainInventory[slot].stackSize < this.mainInventory[slot].getMaxStackSize() && this.mainInventory[slot].stackSize < this.getInventoryStackLimit()) {
+				return slot;
 			}
 		}
 
@@ -49,12 +49,9 @@ public class InventoryPlayer implements IInventory {
 		return -1;
 	}
 
-	public void setCurrentSlot(int var1) {
-		if(this.getCurrentItem() != this.getStackInSlot(var1)) {
-			Minecraft.mcInstance.playerController.resetBlockRemoving();
-		}
-
-		this.currentItem = var1;
+	public void setCurrentSlot(int slot) {
+		if(this.currentItem != slot) Minecraft.mcInstance.playerController.resetBlockRemoving();
+		this.currentItem = slot;
 	}
 
 	public void setCurrentItem(int var1, boolean var2) {
@@ -62,52 +59,50 @@ public class InventoryPlayer implements IInventory {
 		if(var3 >= 0 && var3 < 9) {
 			this.setCurrentSlot(var3);
 		}
-
 	}
 
-	public void changeCurrentItem(int var1) {
-		if(var1 > 0) {
-			var1 = 1;
-		}
-
-		if(var1 < 0) {
-			var1 = -1;
-		}
-
-		this.setCurrentSlot((this.currentItem - var1 + 9) % 9);
+	public void slotChanged(int slot) {
+		// reset mining progress if the held slot changed
+		if (slot == this.currentItem) Minecraft.mcInstance.playerController.resetBlockRemoving();
 	}
 
-	private int storePartialItemStack(int var1, int var2) {
-		int var3 = this.storeItemStack(var1);
-		if(var3 < 0) {
-			var3 = this.getFirstEmptyStack();
+	public void changeCurrentItem(int direction) {
+		if(direction > 0) direction = 1;
+		if(direction < 0) direction = -1;
+
+		this.setCurrentSlot((this.currentItem - direction + 9) % 9);
+	}
+
+	private int storePartialItemStack(int itemID, int count) {
+		int slot = this.storeItemStack(itemID);
+		if(slot < 0) {
+			slot = this.getFirstEmptyStack();
 		}
 
-		if(var3 < 0) {
-			return var2;
+		if(slot < 0) {
+			return count;
 		} else {
-			if(this.mainInventory[var3] == null) {
-				this.mainInventory[var3] = new ItemStack(var1, 0);
+			if(this.mainInventory[slot] == null) {
+				this.mainInventory[slot] = new ItemStack(itemID, 0);
 			}
 
-			int var4 = var2;
-			if(var2 > this.mainInventory[var3].getMaxStackSize() - this.mainInventory[var3].stackSize) {
-				var4 = this.mainInventory[var3].getMaxStackSize() - this.mainInventory[var3].stackSize;
+            int remaining = Math.min(count, this.mainInventory[slot].getMaxStackSize() - this.mainInventory[slot].stackSize);
+
+			if(remaining > this.getInventoryStackLimit() - this.mainInventory[slot].stackSize) {
+				remaining = this.getInventoryStackLimit() - this.mainInventory[slot].stackSize;
 			}
 
-			if(var4 > this.getInventoryStackLimit() - this.mainInventory[var3].stackSize) {
-				var4 = this.getInventoryStackLimit() - this.mainInventory[var3].stackSize;
-			}
+            if (remaining != 0) {
+                count -= remaining;
 
-			if(var4 == 0) {
-				return var2;
-			} else {
-				var2 -= var4;
-				this.mainInventory[var3].stackSize += var4;
-				this.mainInventory[var3].animationsToGo = 5;
-				return var2;
-			}
-		}
+                this.mainInventory[slot].stackSize += remaining;
+                this.mainInventory[slot].animationsToGo = 5;
+				slotChanged(slot);
+            }
+
+			// leftover amount
+            return count;
+        }
 	}
 
 	public void decrementAnimations() {
@@ -119,76 +114,83 @@ public class InventoryPlayer implements IInventory {
 
 	}
 
-	public boolean consumeInventoryItem(int var1) {
-		int var2 = this.getInventorySlotContainItem(var1);
-		if(var2 < 0) {
+	public boolean consumeInventoryItem(int itemID) {
+		int slot = this.getInventorySlotContainItem(itemID);
+		if(slot < 0) {
 			return false;
 		} else {
-			if(--this.mainInventory[var2].stackSize <= 0) {
-				this.mainInventory[var2] = null;
+			if(--this.mainInventory[slot].stackSize <= 0) {
+				this.mainInventory[slot] = null;
 			}
 
+			slotChanged(slot);
 			return true;
 		}
 	}
 
-	public boolean addItemStackToInventory(ItemStack var1) {
-		if(var1.itemDmg == 0) {
-			var1.stackSize = this.storePartialItemStack(var1.itemID, var1.stackSize);
-			if(var1.stackSize == 0) {
+	public boolean addItemStackToInventory(ItemStack itemStack) {
+		if(itemStack.itemDmg == 0) {
+			itemStack.stackSize = this.storePartialItemStack(itemStack.itemID, itemStack.stackSize);
+			if(itemStack.stackSize == 0) {
 				return true;
 			}
 		}
 
-		int var2 = this.getFirstEmptyStack();
-		if(var2 >= 0) {
-			this.mainInventory[var2] = var1;
-			this.mainInventory[var2].animationsToGo = 5;
+		int slot = this.getFirstEmptyStack();
+		if(slot >= 0) {
+			this.mainInventory[slot] = itemStack;
+			this.mainInventory[slot].animationsToGo = 5;
+
+			slotChanged(slot);
 			return true;
 		} else {
 			return false;
 		}
 	}
 
-	public ItemStack decrStackSize(int var1, int var2) {
-		ItemStack[] var3 = this.mainInventory;
-		if(var1 >= this.mainInventory.length) {
-			var3 = this.armorInventory;
-			var1 -= this.mainInventory.length;
+	public ItemStack decrStackSize(int index, int count) {
+		slotChanged(index);
+
+		ItemStack[] inventory = this.mainInventory;
+		if(index >= this.mainInventory.length) {
+			inventory = this.armorInventory;
+			index -= this.mainInventory.length;
 		}
 
-		if(var3[var1] != null) {
-			ItemStack var4;
-			if(var3[var1].stackSize <= var2) {
-				var4 = var3[var1];
-				var3[var1] = null;
-				return var4;
+		if(inventory[index] != null) {
+			ItemStack itemStack;
+			if(inventory[index].stackSize <= count) {
+				itemStack = inventory[index];
+				inventory[index] = null;
+				return itemStack;
 			} else {
-				var4 = var3[var1].splitStack(var2);
-				if(var3[var1].stackSize == 0) {
-					var3[var1] = null;
+				itemStack = inventory[index].splitStack(count);
+				if(inventory[index].stackSize == 0) {
+					inventory[index] = null;
 				}
 
-				return var4;
+				return itemStack;
 			}
 		} else {
 			return null;
 		}
 	}
 
-	public void setInventorySlotContents(int var1, ItemStack var2) {
-		ItemStack[] var3 = this.mainInventory;
-		if(var1 >= var3.length) {
-			var1 -= var3.length;
-			var3 = this.armorInventory;
+	public void setInventorySlotContents(int index, ItemStack itemStack) {
+		slotChanged(index);
+
+		ItemStack[] inventory = this.mainInventory;
+		if(index >= inventory.length) {
+			index -= inventory.length;
+			inventory = this.armorInventory;
 		}
 
-		if(var1 >= var3.length) {
-			var1 -= var3.length;
-			var3 = this.craftingInventory;
+		if(index >= inventory.length) {
+			index -= inventory.length;
+			inventory = this.craftingInventory;
 		}
 
-		var3[var1] = var2;
+		inventory[index] = itemStack;
 	}
 
 	public float getStrVsBlock(Block var1) {

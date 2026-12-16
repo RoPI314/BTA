@@ -1128,7 +1128,7 @@ public class RenderBlocks {
 		return this.renderStandardBlockWithColorMultiplier(var1, var2, var3, var4, var6, var7, var8);
 	}
 
-	public boolean renderStandardBlockWithColorMultiplier(Block var1, int var2, int var3, int var4, float var5, float var6, float var7) {
+	public boolean renderStandardBlockWithColorMultiplier(Block block, int var2, int var3, int var4, float var5, float var6, float var7) {
 		Tessellator var8 = Tessellator.instance;
 		boolean var9 = false;
 		float var10 = 0.5F;
@@ -1147,67 +1147,67 @@ public class RenderBlocks {
 		float var23 = var11 * var7;
 		float var24 = var12 * var7;
 		float var25 = var13 * var7;
-		float var26 = var1.getBlockBrightness(this.blockAccess, var2, var3, var4);
+		float brightness = block.getBlockBrightness(this.blockAccess, var2, var3, var4);
 		float var27;
-		if(this.renderAllFaces || var1.shouldSideBeRendered(this.blockAccess, var2, var3 - 1, var4, 0)) {
-			var27 = var1.getBlockBrightness(this.blockAccess, var2, var3 - 1, var4);
+		if(this.renderAllFaces || block.shouldSideBeRendered(this.blockAccess, var2, var3 - 1, var4, 0)) {
+			var27 = block.getBlockBrightness(this.blockAccess, var2, var3 - 1, var4);
 			var8.setColorOpaque_F(var14 * var27, var18 * var27, var22 * var27);
-			this.renderBottomFace(var1, (double)var2, (double)var3, (double)var4, var1.getBlockTexture(this.blockAccess, var2, var3, var4, 0));
+			this.renderBottomFace(block, (double)var2, (double)var3, (double)var4, block.getBlockTexture(this.blockAccess, var2, var3, var4, 0));
 			var9 = true;
 		}
 
-		if(this.renderAllFaces || var1.shouldSideBeRendered(this.blockAccess, var2, var3 + 1, var4, 1)) {
-			var27 = var1.getBlockBrightness(this.blockAccess, var2, var3 + 1, var4);
-			if(var1.maxY != 1.0D && !var1.material.getIsLiquid()) {
-				var27 = var26;
+		if(this.renderAllFaces || block.shouldSideBeRendered(this.blockAccess, var2, var3 + 1, var4, 1)) {
+			var27 = block.getBlockBrightness(this.blockAccess, var2, var3 + 1, var4);
+			if(block.maxY != 1.0D && !block.material.getIsLiquid()) {
+				var27 = brightness;
 			}
 
 			var8.setColorOpaque_F(var15 * var27, var19 * var27, var23 * var27);
-			this.renderTopFace(var1, (double)var2, (double)var3, (double)var4, var1.getBlockTexture(this.blockAccess, var2, var3, var4, 1));
+			this.renderTopFace(block, (double)var2, (double)var3, (double)var4, block.getBlockTexture(this.blockAccess, var2, var3, var4, 1));
 			var9 = true;
 		}
 
-		if(this.renderAllFaces || var1.shouldSideBeRendered(this.blockAccess, var2, var3, var4 - 1, 2)) {
-			var27 = var1.getBlockBrightness(this.blockAccess, var2, var3, var4 - 1);
-			if(var1.minZ > 0.0D) {
-				var27 = var26;
+		if(this.renderAllFaces || block.shouldSideBeRendered(this.blockAccess, var2, var3, var4 - 1, 2)) {
+			var27 = block.getBlockBrightness(this.blockAccess, var2, var3, var4 - 1);
+			if(block.minZ > 0.0D) {
+				var27 = brightness;
 			}
 
 			var8.setColorOpaque_F(var16 * var27, var20 * var27, var24 * var27);
-			this.renderEastFace(var1, (double)var2, (double)var3, (double)var4, var1.getBlockTexture(this.blockAccess, var2, var3, var4, 2));
+			this.renderEastFace(block, (double)var2, (double)var3, (double)var4, block.getBlockTexture(this.blockAccess, var2, var3, var4, 2));
 			var9 = true;
 		}
 
-		if(this.renderAllFaces || var1.shouldSideBeRendered(this.blockAccess, var2, var3, var4 + 1, 3)) {
-			var27 = var1.getBlockBrightness(this.blockAccess, var2, var3, var4 + 1);
-			if(var1.maxZ < 1.0D) {
-				var27 = var26;
+		if(this.renderAllFaces || block.shouldSideBeRendered(this.blockAccess, var2, var3, var4 + 1, 3)) {
+			var27 = block.getBlockBrightness(this.blockAccess, var2, var3, var4 + 1);
+			if(block.maxZ < 1.0D) {
+				var27 = brightness;
 			}
 
 			var8.setColorOpaque_F(var16 * var27, var20 * var27, var24 * var27);
-			this.renderWestFace(var1, (double)var2, (double)var3, (double)var4, var1.getBlockTexture(this.blockAccess, var2, var3, var4, 3));
+			this.renderWestFace(block, (double)var2, (double)var3, (double)var4, block.getBlockTexture(this.blockAccess, var2, var3, var4, 3));
 			var9 = true;
 		}
 
-		if(this.renderAllFaces || var1.shouldSideBeRendered(this.blockAccess, var2 - 1, var3, var4, 4)) {
-			var27 = var1.getBlockBrightness(this.blockAccess, var2 - 1, var3, var4);
-			if(var1.minX > 0.0D) {
-				var27 = var26;
+		if(this.renderAllFaces || block.shouldSideBeRendered(this.blockAccess, var2 - 1, var3, var4, 4)) {
+			var27 = block.getBlockBrightness(this.blockAccess, var2 - 1, var3, var4);
+			if(block.minX > 0.0D) {
+				var27 = brightness;
 			}
 
 			var8.setColorOpaque_F(var17 * var27, var21 * var27, var25 * var27);
-			this.renderNorthFace(var1, (double)var2, (double)var3, (double)var4, var1.getBlockTexture(this.blockAccess, var2, var3, var4, 4));
+			this.renderNorthFace(block, (double)var2, (double)var3, (double)var4, block.getBlockTexture(this.blockAccess, var2, var3, var4, 4));
 			var9 = true;
 		}
 
-		if(this.renderAllFaces || var1.shouldSideBeRendered(this.blockAccess, var2 + 1, var3, var4, 5)) {
-			var27 = var1.getBlockBrightness(this.blockAccess, var2 + 1, var3, var4);
-			if(var1.maxX < 1.0D) {
-				var27 = var26;
+		if(this.renderAllFaces || block.shouldSideBeRendered(this.blockAccess, var2 + 1, var3, var4, 5)) {
+			var27 = block.getBlockBrightness(this.blockAccess, var2 + 1, var3, var4);
+			if(block.maxX < 1.0D) {
+				var27 = brightness;
 			}
 
 			var8.setColorOpaque_F(var17 * var27, var21 * var27, var25 * var27);
-			this.renderSouthFace(var1, (double)var2, (double)var3, (double)var4, var1.getBlockTexture(this.blockAccess, var2, var3, var4, 5));
+			this.renderSouthFace(block, (double)var2, (double)var3, (double)var4, block.getBlockTexture(this.blockAccess, var2, var3, var4, 5));
 			var9 = true;
 		}
 

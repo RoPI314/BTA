@@ -48,38 +48,38 @@ public class AxisAlignedBB {
 		return this;
 	}
 
-	public AxisAlignedBB addCoord(double var1, double var3, double var5) {
-		double var7 = this.minX;
-		double var9 = this.minY;
-		double var11 = this.minZ;
-		double var13 = this.maxX;
-		double var15 = this.maxY;
-		double var17 = this.maxZ;
-		if(var1 < 0.0D) {
-			var7 += var1;
+	public AxisAlignedBB addCoord(double dx, double dy, double dz) {
+		double newMinX = this.minX;
+		double newMinY = this.minY;
+		double newMinZ = this.minZ;
+		double newMaxX = this.maxX;
+		double newMaxY = this.maxY;
+		double newMaxZ = this.maxZ;
+		if(dx < 0.0D) {
+			newMinX += dx;
 		}
 
-		if(var1 > 0.0D) {
-			var13 += var1;
+		if(dx > 0.0D) {
+			newMaxX += dx;
 		}
 
-		if(var3 < 0.0D) {
-			var9 += var3;
+		if(dy < 0.0D) {
+			newMinY += dy;
 		}
 
-		if(var3 > 0.0D) {
-			var15 += var3;
+		if(dy > 0.0D) {
+			newMaxY += dy;
 		}
 
-		if(var5 < 0.0D) {
-			var11 += var5;
+		if(dz < 0.0D) {
+			newMinZ += dz;
 		}
 
-		if(var5 > 0.0D) {
-			var17 += var5;
+		if(dz > 0.0D) {
+			newMaxZ += dz;
 		}
 
-		return getBoundingBoxFromPool(var7, var9, var11, var13, var15, var17);
+		return getBoundingBoxFromPool(newMinX, newMinY, newMinZ, newMaxX, newMaxY, newMaxZ);
 	}
 
 	public AxisAlignedBB expand(double var1, double var3, double var5) {

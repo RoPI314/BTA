@@ -15,8 +15,8 @@ public class EntityCreeper extends EntityMob {
 		super.writeEntityToNBT(var1);
 	}
 
-	public void readEntityFromNBT(NBTTagCompound var1) {
-		super.readEntityFromNBT(var1);
+	public void readEntityFromNBT(NBTTagCompound NBT) {
+		super.readEntityFromNBT(NBT);
 	}
 
 	protected void updateEntityActionState() {
@@ -50,6 +50,10 @@ public class EntityCreeper extends EntityMob {
 			this.dropItem(Item.record13.shiftedIndex + this.rand.nextInt(2), 1);
 		}
 
+	}
+
+	protected boolean canAttackEntity(Entity target) {
+		return true; // oh gosh
 	}
 
 	protected void attackEntity(Entity entity, float var2) {

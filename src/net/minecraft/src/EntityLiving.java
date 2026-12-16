@@ -32,6 +32,7 @@ public class EntityLiving extends Entity {
 	public float prevCameraPitch;
 	public float cameraPitch;
 	protected boolean dead = false;
+	public int panicTime = 0;
 	public float prevLimbYaw;
 	public float limbYaw;
 	public float limbSwing;
@@ -88,6 +89,10 @@ public class EntityLiving extends Entity {
 		return 80;
 	}
 
+	public boolean isPanicking() {
+		return this.panicTime > 0;
+	}
+
 	public void onEntityUpdate() {
 		this.prevSwingProgress = this.swingProgress;
 		super.onEntityUpdate();
@@ -131,6 +136,10 @@ public class EntityLiving extends Entity {
 
 		if(this.hurtTime > 0) {
 			--this.hurtTime;
+		}
+
+		if(this.isPanicking()) {
+			--this.panicTime;
 		}
 
 		if(this.heartsLife > 0) {
@@ -541,22 +550,20 @@ public class EntityLiving extends Entity {
 		return this.worldObj.getBlockId(var1, var2, var3) == Block.ladder.blockID || this.worldObj.getBlockId(var1, var2 + 1, var3) == Block.ladder.blockID;
 	}
 
-	public void writeEntityToNBT(NBTTagCompound var1) {
-		var1.setShort("Health", (short)this.health);
-		var1.setShort("HurtTime", (short)this.hurtTime);
-		var1.setShort("DeathTime", (short)this.deathTime);
-		var1.setShort("AttackTime", (short)this.attackTime);
+	public void writeEntityToNBT(NBTTagCompound NBT) {
+		NBT.setShort("Health", (short)this.health);
+		NBT.setShort("HurtTime", (short)this.hurtTime);
+		NBT.setShort("DeathTime", (short)this.deathTime);
+		NBT.setShort("AttackTime", (short)this.attackTime);
+		NBT.setShort("PanicTime", (short)this.panicTime);
 	}
 
-	public void readEntityFromNBT(NBTTagCompound var1) {
-		this.health = var1.getShort("Health");
-		if(!var1.hasKey("Health")) {
-			this.health = 10;
-		}
-
-		this.hurtTime = var1.getShort("HurtTime");
-		this.deathTime = var1.getShort("DeathTime");
-		this.attackTime = var1.getShort("AttackTime");
+	public void readEntityFromNBT(NBTTagCompound NBT) {
+		this.health = NBT.hasKey("Health") ? NBT.getShort("Health") : 10;
+		this.panicTime = NBT.hasKey("PanicTime") ? NBT.getShort("PanicTime") : 0;
+		this.hurtTime = NBT.getShort("HurtTime");
+		this.deathTime = NBT.getShort("DeathTime");
+		this.attackTime = NBT.getShort("AttackTime");
 	}
 
 	public boolean isEntityAlive() {
@@ -682,7 +689,6 @@ public class EntityLiving extends Entity {
 		if(var3 || var11) {
 			this.isJumping = this.rand.nextFloat() < 0.8F;
 		}
-
 	}
 
 	public void faceEntity(Entity var1, float var2) {

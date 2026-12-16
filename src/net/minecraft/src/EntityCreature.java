@@ -9,6 +9,10 @@ public class EntityCreature extends EntityLiving {
 		super(var1);
 	}
 
+	protected boolean canAttackEntity(Entity target) {
+		return this.canEntityBeSeen(target); // can only attack if the target is within direct sight
+	}
+
 	protected void updateEntityActionState() {
 		this.hasAttacked = false;
 		float var1 = 16.0F;
@@ -20,14 +24,18 @@ public class EntityCreature extends EntityLiving {
 		} else if(!this.entityToAttack.isEntityAlive()) {
 			this.entityToAttack = null;
 		} else {
-			float var2 = this.entityToAttack.getDistanceToEntity(this);
-			if(this.canEntityBeSeen(this.entityToAttack)) {
-				this.attackEntity(this.entityToAttack, var2);
+			float distance = this.entityToAttack.getDistanceToEntity(this);
+			if(this.canAttackEntity(this.entityToAttack)) {
+				this.attackEntity(this.entityToAttack, distance);
 			}
 		}
 
 		if(this.hasAttacked || this.entityToAttack == null || this.pathToEntity != null && this.rand.nextInt(20) != 0) {
-			if(this.pathToEntity == null && this.rand.nextInt(80) == 0 || this.rand.nextInt(80) == 0) {
+
+			// changes move target every tick if panicking; as long as the current path has finished
+			int moveRarity = ((this.isPanicking() && this.pathToEntity == null) ? 1 : 80);
+
+			if(this.pathToEntity == null && this.rand.nextInt(moveRarity) == 0 || this.rand.nextInt(moveRarity) == 0) {
 				boolean var21 = false;
 				int var3 = -1;
 				int var4 = -1;
@@ -74,6 +82,9 @@ public class EntityCreature extends EntityLiving {
 				}
 			}
 
+			float speed = this.moveSpeed * (this.isPanicking() ? 3 : 1);
+			this.moveForward = speed;
+
 			this.isJumping = false;
 			if(var25 != null) {
 				double var27 = var25.xCoord - this.posX;
@@ -82,20 +93,11 @@ public class EntityCreature extends EntityLiving {
 				float var14 = (float)(Math.atan2(var28, var27) * 180.0D / (double)((float)Math.PI)) - 90.0F;
 				float var15 = var14 - this.rotationYaw;
 
-				for(this.moveForward = this.moveSpeed; var15 < -180.0F; var15 += 360.0F) {
-				}
+				while (var15 < -180.0F) var15 += 360.0F;
+				while(var15 >= 180.0F) var15 -= 360.0F;
+				if(var15 > 30.0F) var15 = 30.0F;
+				if(var15 < -30.0F) var15 = -30.0F;
 
-				while(var15 >= 180.0F) {
-					var15 -= 360.0F;
-				}
-
-				if(var15 > 30.0F) {
-					var15 = 30.0F;
-				}
-
-				if(var15 < -30.0F) {
-					var15 = -30.0F;
-				}
 
 				this.rotationYaw += var15;
 				if(this.hasAttacked && this.entityToAttack != null) {

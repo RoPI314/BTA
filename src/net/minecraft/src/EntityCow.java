@@ -1,7 +1,14 @@
 package net.minecraft.src;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class EntityCow extends EntityAnimal {
 	private int kickCooldown = 0;
+	private boolean isKicking = false;
+	private double kickRange = 3.5;
+
+	public static final int KICK_ANIM_TICKS = 10; // the amount of ticks the kick animation should play for
 
 	public EntityCow(World var1) {
 		super(var1);
@@ -9,12 +16,16 @@ public class EntityCow extends EntityAnimal {
 		this.setSize(0.9F, 1.3F);
 	}
 
-	public void writeEntityToNBT(NBTTagCompound var1) {
-		super.writeEntityToNBT(var1);
+	public int getKickCooldown() {
+		return this.kickCooldown;
 	}
 
-	public void readEntityFromNBT(NBTTagCompound var1) {
-		super.readEntityFromNBT(var1);
+	public void writeEntityToNBT(NBTTagCompound NBT) {
+		super.writeEntityToNBT(NBT);
+	}
+
+	public void readEntityFromNBT(NBTTagCompound NBT) {
+		super.readEntityFromNBT(NBT);
 	}
 
 	protected String getLivingSound() {
@@ -37,12 +48,32 @@ public class EntityCow extends EntityAnimal {
 		return Item.leather.shiftedIndex;
 	}
 
+	public void attackSurroundingMobs() {
+		AxisAlignedBB AABB = this.boundingBox.expand(this.kickRange, this.kickRange, this.kickRange);
+		AABB.addCoord(this.posX, this.posY, this.posZ);
+
+		List<Entity> targets = new ArrayList<Entity>(worldObj.getEntitiesWithinAABBExcludingEntity(this, AABB));
+        for (Entity target : targets) {
+            if (target instanceof EntityLiving) {
+                EntityLiving entity = (EntityLiving) target;
+
+                if (this.getDistanceSqToEntity(entity) <= kickRange * kickRange) {
+                    this.kickCooldown = 0;
+                    entity.attackEntityFrom(this, 8, "%s was pummeled to death by a Cow");
+                }
+            }
+        }
+	}
+
 	public void eventEntityHurt(Entity attacker) {
-		if(attacker != null && this.kickCooldown >= 60) {
-			if(this.getDistanceSqToEntity(attacker) <= 12.25D) {
-				this.kickCooldown = 0;
-				attacker.attackEntityFrom(this, 8, "%s was pummeled to death by a Cow");
-			}
+		super.eventEntityHurt(attacker);
+
+		if (this.kickCooldown < 50 || isKicking) return;
+		isKicking = true;
+		try {
+			attackSurroundingMobs();
+		} finally {
+			isKicking = false;
 		}
 	}
 

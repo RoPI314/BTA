@@ -10,14 +10,14 @@ public class EntityPig extends EntityAnimal {
 		this.saddled = false;
 	}
 
-	public void writeEntityToNBT(NBTTagCompound var1) {
-		super.writeEntityToNBT(var1);
-		var1.setBoolean("Saddle", this.saddled);
+	public void writeEntityToNBT(NBTTagCompound NBT) {
+		super.writeEntityToNBT(NBT);
+		NBT.setBoolean("Saddle", this.saddled);
 	}
 
-	public void readEntityFromNBT(NBTTagCompound var1) {
-		super.readEntityFromNBT(var1);
-		this.saddled = var1.getBoolean("Saddle");
+	public void readEntityFromNBT(NBTTagCompound NBT) {
+		super.readEntityFromNBT(NBT);
+		this.saddled = NBT.getBoolean("Saddle");
 	}
 
 	protected String getLivingSound() {

@@ -51,12 +51,12 @@ public class EntityChicken extends EntityAnimal {
 	protected void fall(float var1) {
 	}
 
-	public void writeEntityToNBT(NBTTagCompound var1) {
-		super.writeEntityToNBT(var1);
+	public void writeEntityToNBT(NBTTagCompound NBT) {
+		super.writeEntityToNBT(NBT);
 	}
 
-	public void readEntityFromNBT(NBTTagCompound var1) {
-		super.readEntityFromNBT(var1);
+	public void readEntityFromNBT(NBTTagCompound NBT) {
+		super.readEntityFromNBT(NBT);
 	}
 
 	protected String getLivingSound() {

@@ -4,6 +4,7 @@ import java.nio.FloatBuffer;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
+import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.Display;
 import org.lwjgl.opengl.GL11;
@@ -28,9 +29,20 @@ public class EntityRenderer {
 	private float prevFogColor;
 	private float fogColor;
 
+	private float fovScale = 1.0F;
+	private float zoomFactor = 1.0F; // current smoothed value
+	private long lastFOVNanos = System.nanoTime();
+	public float zoomLevel = 4.0F; // how much to divide the FOV by
+	public float zoomSpeed = 12.0F; // higher = snappier
+
 	public EntityRenderer(Minecraft var1) {
 		this.mc = var1;
 		this.itemRenderer = new ItemRenderer(var1);
+	}
+
+	public boolean isZooming() {
+		return mc.currentScreen == null
+				&& Keyboard.isKeyDown(mc.options.keyBindZoom.keyCode);
 	}
 
 	public void updateRenderer() {
@@ -97,18 +109,27 @@ public class EntityRenderer {
 	}
 
 	private float getFOVModifier(float var1) {
-		EntityPlayerSP var2 = this.mc.thePlayer;
-		float var3 = 70.0F;
-		if(var2.isInsideOfMaterial(Material.water)) {
-			var3 = 60.0F;
+		EntityPlayerSP player = this.mc.thePlayer;
+		float FOV = 70.0F;
+
+		if(player.isInsideOfMaterial(Material.water)) {
+			FOV = 60.0F;
 		}
 
-		if(var2.health <= 0) {
-			float var4 = (float)var2.deathTime + var1;
-			var3 /= (1.0F - 500.0F / (var4 + 500.0F)) * 2.0F + 1.0F;
+		if(player.health <= 0) {
+			float var4 = (float)player.deathTime + var1;
+			FOV /= (1.0F - 500.0F / (var4 + 500.0F)) * 2.0F + 1.0F;
 		}
 
-		return var3;
+		long now = System.nanoTime();
+		float dt = (now - lastFOVNanos) / 1.0E9F; // deltatime in seconds (holy fucking shit that notation is scary)
+		lastFOVNanos = now;
+		dt = Math.min(dt, 0.1F); // clamp so a lag spike doesn't yeet the camera
+
+		float target = isZooming() ? 1.0F / zoomLevel : 1.0F;
+		fovScale += (target - fovScale) * (1.0F - (float) Math.exp(-zoomSpeed * dt)); // smoooooooooth
+
+		return FOV * fovScale;
 	}
 
 	private void hurtCameraEffect(float var1) {
@@ -249,16 +270,19 @@ public class EntityRenderer {
 
 		if(this.mc.inGameHasFocus) {
 			this.mc.mouseHelper.mouseXYChange();
-			float var2 = this.mc.options.mouseSensitivity * 0.6F + 0.2F;
-			float var3 = var2 * var2 * var2 * 8.0F;
-			float var4 = (float)this.mc.mouseHelper.deltaX * var3;
-			float var5 = (float)this.mc.mouseHelper.deltaY * var3;
-			byte var6 = 1;
+			float sens = this.mc.options.mouseSensitivity * 0.6F + 0.2F;
+			float sensCubed = sens * sens * sens * 8.0F;
+			float deltaX = (float)this.mc.mouseHelper.deltaX * sensCubed;
+			float deltaY = (float)this.mc.mouseHelper.deltaY * sensCubed;
+
+			float scale = fovScale; // more zoom = lower sensitivity
+
+			float yFactor = 1;
 			if(this.mc.options.invertMouse) {
-				var6 = -1;
+				yFactor = -1;
 			}
 
-			this.mc.thePlayer.setAngles(var4, var5 * (float)var6);
+			this.mc.thePlayer.setAngles(deltaX * scale, deltaY * scale * yFactor);
 		}
 
 		if(!this.mc.skipRenderWorld) {

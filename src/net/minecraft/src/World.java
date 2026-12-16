@@ -27,6 +27,7 @@ public class World implements IBlockAccess {
 	private long fogColor;
 	private long cloudColor;
 	public int skylightSubtracted;
+	public boolean isBloodmoon;
 	protected int updateLCG;
 	protected int DIST_HASH_MAGIC;
 	public boolean editingBlocks;
@@ -56,7 +57,7 @@ public class World implements IBlockAccess {
 	private ArrayList collidingBoundingBoxes;
 	private Set positionsToUpdate;
 	private int soundCounter;
-	private List entitiesWithinAABBExcludingEntity;
+	private List<Entity> entitiesWithinAABBExcludingEntity;
 	public boolean multiplayerWorld;
 
 	public static NBTTagCompound getLevelData(File var0, String var1) {
@@ -118,6 +119,7 @@ public class World implements IBlockAccess {
 		this.fogColor = 12638463L;
 		this.cloudColor = 16777215L;
 		this.skylightSubtracted = 0;
+		this.isBloodmoon = false;
 		this.updateLCG = (new Random()).nextInt();
 		this.DIST_HASH_MAGIC = 1013904223;
 		this.editingBlocks = false;
@@ -132,7 +134,7 @@ public class World implements IBlockAccess {
 		this.collidingBoundingBoxes = new ArrayList();
 		this.positionsToUpdate = new HashSet();
 		this.soundCounter = this.rand.nextInt(12000);
-		this.entitiesWithinAABBExcludingEntity = new ArrayList();
+		this.entitiesWithinAABBExcludingEntity = new ArrayList<Entity>();
 		this.multiplayerWorld = false;
 		this.levelName = var1;
 		this.chunkProvider = this.getChunkProvider(this.saveDirectory);
@@ -152,6 +154,7 @@ public class World implements IBlockAccess {
 		this.fogColor = 12638463L;
 		this.cloudColor = 16777215L;
 		this.skylightSubtracted = 0;
+		this.isBloodmoon = false;
 		this.updateLCG = (new Random()).nextInt();
 		this.DIST_HASH_MAGIC = 1013904223;
 		this.editingBlocks = false;
@@ -166,7 +169,7 @@ public class World implements IBlockAccess {
 		this.collidingBoundingBoxes = new ArrayList();
 		this.positionsToUpdate = new HashSet();
 		this.soundCounter = this.rand.nextInt(12000);
-		this.entitiesWithinAABBExcludingEntity = new ArrayList();
+		this.entitiesWithinAABBExcludingEntity = new ArrayList<Entity>();
 		this.multiplayerWorld = false;
 		this.levelName = var2;
 		var1.mkdirs();
@@ -192,23 +195,24 @@ public class World implements IBlockAccess {
 		if(var5.exists()) {
 			try {
 				NBTTagCompound var14 = CompressedStreamTools.readCompressed(new FileInputStream(var5));
-				NBTTagCompound var7 = var14.getCompoundTag("Data");
-				this.randomSeed = var7.getLong("RandomSeed");
-				this.spawnX = var7.getInteger("SpawnX");
-				this.spawnY = var7.getInteger("SpawnY");
-				this.spawnZ = var7.getInteger("SpawnZ");
-				this.worldTime = var7.getLong("Time");
-				this.sizeOnDisk = var7.getLong("SizeOnDisk");
-				this.snowCovered = var7.getBoolean("SnowCovered");
-				if(var7.hasKey("Version")) {
-					this.savedVersion = var7.getString("Version");
+				NBTTagCompound NBT = var14.getCompoundTag("Data");
+				this.randomSeed = NBT.getLong("RandomSeed");
+				this.spawnX = NBT.getInteger("SpawnX");
+				this.spawnY = NBT.getInteger("SpawnY");
+				this.spawnZ = NBT.getInteger("SpawnZ");
+				this.worldTime = NBT.getLong("Time");
+				this.sizeOnDisk = NBT.getLong("SizeOnDisk");
+				this.snowCovered = NBT.getBoolean("SnowCovered");
+				this.isBloodmoon = NBT.getBoolean("BloodMoon");
+				if(NBT.hasKey("Version")) {
+					this.savedVersion = NBT.getString("Version");
 				}
 
-				if(var7.hasKey("CreatedVersion")) {
-					this.createdVersion = var7.getString("CreatedVersion");
+				if(NBT.hasKey("CreatedVersion")) {
+					this.createdVersion = NBT.getString("CreatedVersion");
 				}
-				if(var7.hasKey("Player")) {
-					this.nbtCompoundPlayer = var7.getCompoundTag("Player");
+				if(NBT.hasKey("Player")) {
+					this.nbtCompoundPlayer = NBT.getCompoundTag("Player");
 				}
 			} catch (Exception var11) {
 				var11.printStackTrace();
@@ -314,6 +318,7 @@ public class World implements IBlockAccess {
 		var1.setLong("Time", this.worldTime);
 		var1.setLong("SizeOnDisk", this.sizeOnDisk);
 		var1.setBoolean("SnowCovered", this.snowCovered);
+		var1.setBoolean("BloodMoon", this.isBloodmoon);
 		var1.setLong("LastPlayed", System.currentTimeMillis());
 		var1.setString("Version", net.minecraft.client.Minecraft.version);
 		if(this.createdVersion != null) {
@@ -948,17 +953,18 @@ public class World implements IBlockAccess {
 	}
 
 	public int calculateSkylightSubtracted(float var1) {
-		float var2 = this.getCelestialAngle(var1);
-		float var3 = 1.0F - (MathHelper.cos(var2 * (float)Math.PI * 2.0F) * 2.0F + 0.5F);
-		if(var3 < 0.0F) {
-			var3 = 0.0F;
+		float celestialAngle = this.getCelestialAngle(var1);
+		float subtracted = 1.0F - (MathHelper.cos(celestialAngle * (float)Math.PI * 2.0F) * 2.0F + 0.5F);
+		if(subtracted < 0.0F) {
+			subtracted = 0.0F;
 		}
 
-		if(var3 > 1.0F) {
-			var3 = 1.0F;
+		if(subtracted > 1.0F) {
+			subtracted = 1.0F;
 		}
 
-		return (int)(var3 * 11.0F);
+		float maxSubtracted = this.isBloodmoon ? 16.0F : 11.0F;
+		return (int)(subtracted * maxSubtracted);
 	}
 
 	public Vec3D getSkyColor(float var1) {
@@ -1531,7 +1537,7 @@ public class World implements IBlockAccess {
 			}
 		}
 
-		++this.worldTime;
+		this.worldTime++;
 		if(this.worldTime % (long)this.autosavePeriod == 0L) {
 			this.saveWorld(false, (IProgressUpdate)null);
 		}
@@ -1678,7 +1684,7 @@ public class World implements IBlockAccess {
 
 	}
 
-	public List getEntitiesWithinAABBExcludingEntity(Entity var1, AxisAlignedBB var2) {
+	public List<Entity> getEntitiesWithinAABBExcludingEntity(Entity var1, AxisAlignedBB var2) {
 		this.entitiesWithinAABBExcludingEntity.clear();
 		int var3 = MathHelper.floor_double((var2.minX - 2.0D) / 16.0D);
 		int var4 = MathHelper.floor_double((var2.maxX + 2.0D) / 16.0D);
@@ -1951,12 +1957,11 @@ public class World implements IBlockAccess {
 	}
 
 	static {
-		float var0 = 0.05F;
-
-		for(int var1 = 0; var1 <= 15; ++var1) {
-			float var2 = 1.0F - (float)var1 / 15.0F;
-			lightBrightnessTable[var1] = (1.0F - var2) / (var2 * 3.0F + 1.0F) * (1.0F - var0) + var0;
+		// loop for setting up the brightness table for light
+		float brightnessFactor = 0.02F;
+		for(int i = 0; i <= 15; ++i) {
+			float sub = 1.0F - (float)i / 15.0F;
+			lightBrightnessTable[i] = (1.0F - sub) / (sub * 3.0F + 1.0F) * (1.0F - brightnessFactor) + brightnessFactor;
 		}
-
 	}
 }

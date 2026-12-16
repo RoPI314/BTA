@@ -66,9 +66,9 @@ public class EntityPlayerSP extends EntityPlayer {
 		var1.setInteger("Score", this.score);
 	}
 
-	public void readEntityFromNBT(NBTTagCompound var1) {
-		super.readEntityFromNBT(var1);
-		this.score = var1.getInteger("Score");
+	public void readEntityFromNBT(NBTTagCompound NBT) {
+		super.readEntityFromNBT(NBT);
+		this.score = NBT.getInteger("Score");
 	}
 
 	public void displayGUIChest(IInventory var1) {

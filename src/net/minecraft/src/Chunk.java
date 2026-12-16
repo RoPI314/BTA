@@ -446,9 +446,9 @@ public class Chunk {
 		this.isModified = true;
 	}
 
-	public void getEntitiesWithinAABBForEntity(Entity var1, AxisAlignedBB var2, List var3) {
-		int var4 = MathHelper.floor_double((var2.minY - 2.0D) / 16.0D);
-		int var5 = MathHelper.floor_double((var2.maxY + 2.0D) / 16.0D);
+	public void getEntitiesWithinAABBForEntity(Entity entity, AxisAlignedBB AABB, List list) {
+		int var4 = MathHelper.floor_double((AABB.minY - 2.0D) / 16.0D);
+		int var5 = MathHelper.floor_double((AABB.maxY + 2.0D) / 16.0D);
 		if(var4 < 0) {
 			var4 = 0;
 		}
@@ -462,8 +462,8 @@ public class Chunk {
 
 			for(int var8 = 0; var8 < var7.size(); ++var8) {
 				Entity var9 = (Entity)var7.get(var8);
-				if(var9 != var1 && var9.boundingBox.intersectsWith(var2)) {
-					var3.add(var9);
+				if(var9 != entity && var9.boundingBox.intersectsWith(AABB)) {
+					list.add(var9);
 				}
 			}
 		}

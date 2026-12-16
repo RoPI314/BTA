@@ -5,6 +5,8 @@ public class ModelCow extends ModelQuadraped {
 	ModelRenderer horn1;
 	ModelRenderer horn2;
 
+	public float kickProgress = -1F;
+
 	public ModelCow() {
 		super(12, 0.0F);
 		this.head = new ModelRenderer(0, 0);
@@ -40,11 +42,16 @@ public class ModelCow extends ModelQuadraped {
 		this.udders.render(var6);
 	}
 
-	public void setRotationAngles(float var1, float var2, float var3, float var4, float var5, float var6) {
-		super.setRotationAngles(var1, var2, var3, var4, var5, var6);
+	public void setRotationAngles(float f1, float f2, float f3, float f4, float f5, float f6) {
+		super.setRotationAngles(f1, f2, f3, f4, f5, f6);
 		this.horn1.rotateAngleY = this.head.rotateAngleY;
 		this.horn1.rotateAngleX = this.head.rotateAngleX;
 		this.horn2.rotateAngleY = this.head.rotateAngleY;
 		this.horn2.rotateAngleX = this.head.rotateAngleX;
+
+		if (kickProgress >= 0F && kickProgress < 1F) {
+			float swing = MathHelper.sin(kickProgress * (float)Math.PI) * 1.5F;
+			leg1.rotateAngleX = swing; // hind legs are leg1 and leg2
+		}
 	}
 }

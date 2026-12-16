@@ -12,14 +12,20 @@ public class TexturedQuad {
 		this.nVertices = var1.length;
 	}
 
+	// 64x32 texture, the original behaviour
 	public TexturedQuad(PositionTexureVertex[] var1, int var2, int var3, int var4, int var5) {
+		this(var1, var2, var3, var4, var5, 32);
+	}
+
+	// textureHeight is the height in pixels of the texture the quad reads from (32 or 64)
+	public TexturedQuad(PositionTexureVertex[] var1, int var2, int var3, int var4, int var5, int textureHeight) {
 		this(var1);
 		float var6 = 0.0015625F;
-		float var7 = 0.003125F;
-		var1[0] = var1[0].setTexturePosition((float)var4 / 64.0F - var6, (float)var3 / 32.0F + var7);
-		var1[1] = var1[1].setTexturePosition((float)var2 / 64.0F + var6, (float)var3 / 32.0F + var7);
-		var1[2] = var1[2].setTexturePosition((float)var2 / 64.0F + var6, (float)var5 / 32.0F - var7);
-		var1[3] = var1[3].setTexturePosition((float)var4 / 64.0F - var6, (float)var5 / 32.0F - var7);
+		float var7 = 0.1F / (float)textureHeight;
+		var1[0] = var1[0].setTexturePosition((float)var4 / 64.0F - var6, (float)var3 / (float)textureHeight + var7);
+		var1[1] = var1[1].setTexturePosition((float)var2 / 64.0F + var6, (float)var3 / (float)textureHeight + var7);
+		var1[2] = var1[2].setTexturePosition((float)var2 / 64.0F + var6, (float)var5 / (float)textureHeight - var7);
+		var1[3] = var1[3].setTexturePosition((float)var4 / 64.0F - var6, (float)var5 / (float)textureHeight - var7);
 	}
 
 	public void flipFace() {

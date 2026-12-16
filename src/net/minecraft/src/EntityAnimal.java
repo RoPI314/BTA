@@ -9,12 +9,17 @@ public abstract class EntityAnimal extends EntityCreature {
 		return this.worldObj.getBlockId(var1, var2 - 1, var3) == Block.grass.blockID ? 10.0F : this.worldObj.getBrightness(var1, var2, var3) - 0.5F;
 	}
 
-	public void writeEntityToNBT(NBTTagCompound var1) {
-		super.writeEntityToNBT(var1);
+	public void writeEntityToNBT(NBTTagCompound NBT) {
+		super.writeEntityToNBT(NBT);
 	}
 
-	public void readEntityFromNBT(NBTTagCompound var1) {
-		super.readEntityFromNBT(var1);
+	public void readEntityFromNBT(NBTTagCompound NBT) {
+		super.readEntityFromNBT(NBT);
+	}
+
+	public void eventEntityHurt(Entity attacker) {
+		super.eventEntityHurt(attacker);
+		this.panicTime = 100;
 	}
 
 	public boolean getCanSpawnHere() {

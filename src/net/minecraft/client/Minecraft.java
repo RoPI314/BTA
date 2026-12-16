@@ -130,7 +130,7 @@ public abstract class Minecraft implements Runnable {
 	long systemTime = System.currentTimeMillis();
 	private int joinPlayerCounter = 0;
 	public static Minecraft mcInstance;
-	public static String version = "0.3.0";
+	public static String version = "0.3.1";
 
 	public Minecraft(Component var1, Canvas var2, MinecraftApplet var3, int var4, int var5, boolean var6) {
 		this.tempDisplayWidth = var4;
@@ -766,29 +766,29 @@ public abstract class Minecraft implements Runnable {
 
 	private void clickMiddleMouseButton() {
 		if(this.objectMouseOver != null) {
-			int var1 = this.theWorld.getBlockId(this.objectMouseOver.blockX, this.objectMouseOver.blockY, this.objectMouseOver.blockZ);
-			Block var2 = Block.blocksList[var1];
-			if(var1 == Block.grass.blockID) {
-				var1 = Block.dirt.blockID;
+			int blockID = this.theWorld.getBlockId(this.objectMouseOver.blockX, this.objectMouseOver.blockY, this.objectMouseOver.blockZ);
+			Block block = Block.blocksList[blockID];
+			if(blockID == Block.grass.blockID) {
+				blockID = Block.dirt.blockID;
 			}
 
-			if(var1 == Block.stairDouble.blockID) {
-				var1 = Block.stairSingle.blockID;
+			if(blockID == Block.stairDouble.blockID) {
+				blockID = Block.stairSingle.blockID;
 			}
 
-			if(var1 == Block.bedrock.blockID) {
-				var1 = Block.stone.blockID;
+			if(blockID == Block.bedrock.blockID) {
+				blockID = Block.stone.blockID;
 			}
 
-			if(var2 instanceof BlockStrippedLog) {
-				var1 = Block.wood.blockID;
+			if(block instanceof BlockStrippedLog) {
+				blockID = Block.wood.blockID;
 			}
 
-			if(var2 instanceof BlockWeakStone) {
-				var1 = Block.stone.blockID;
+			if(block instanceof BlockWeakStone) {
+				blockID = Block.stone.blockID;
 			}
 
-			this.thePlayer.inventory.setCurrentItem(var1, this.playerController instanceof PlayerControllerCreative);
+			this.thePlayer.inventory.setCurrentItem(blockID, this.playerController instanceof PlayerControllerCreative);
 		}
 
 	}
@@ -827,7 +827,7 @@ public abstract class Minecraft implements Runnable {
 				while(true) {
 					while(true) {
 						long var1;
-						int var3;
+						int wheel;
 						do {
 							if(!Mouse.next()) {
 								if(this.leftClickCounter > 0) {
@@ -888,9 +888,9 @@ public abstract class Minecraft implements Runnable {
 												}
 											}
 
-											for(var3 = 0; var3 < 9; ++var3) {
-												if(Keyboard.getEventKey() == Keyboard.KEY_1 + var3) {
-													this.thePlayer.inventory.setCurrentSlot(var3);
+											for(wheel = 0; wheel < 9; ++wheel) {
+												if(Keyboard.getEventKey() == Keyboard.KEY_1 + wheel) {
+													this.thePlayer.inventory.setCurrentSlot(wheel);
 												}
 											}
 
@@ -905,9 +905,16 @@ public abstract class Minecraft implements Runnable {
 							var1 = System.currentTimeMillis() - this.systemTime;
 						} while(var1 > 200L);
 
-						var3 = Mouse.getEventDWheel();
-						if(var3 != 0) {
-							this.thePlayer.inventory.changeCurrentItem(var3);
+						wheel = Mouse.getEventDWheel();
+						if(wheel != 0) {
+							// scrolling should change zoom factor if zooming; otherwise scroll through hotbar
+							if (entityRenderer.isZooming()) {
+								float delta = 1.15F;
+								entityRenderer.zoomLevel *= wheel > 0 ? delta : 1F / delta;
+								entityRenderer.zoomLevel = Math.max(1.25F, Math.min(entityRenderer.zoomLevel, 20F)); // clamp zoom factor
+							} else {
+								this.thePlayer.inventory.changeCurrentItem(wheel);
+							}
 						}
 
 						if(this.currentScreen == null) {

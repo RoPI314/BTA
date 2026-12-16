@@ -11,19 +11,24 @@ public class BlockReed extends Block {
 		this.setTickOnLoad(true);
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
-		if(var1.getBlockId(var2, var3 + 1, var4) == 0) {
-			int var6;
-			for(var6 = 1; var1.getBlockId(var2, var3 - var6, var4) == this.blockID; ++var6) {
+	public boolean isReed(World world, int x, int y, int z) {
+		int blockID = world.getBlockId(x, y, z);
+		return blockID == Block.reed.blockID || blockID == Block.reedRoots.blockID;
+	}
+
+	public void updateTick(World world, int x, int y, int z, Random random) {
+		if(world.getBlockId(x, y + 1, z) == 0) {
+			int height;
+			for(height = 1; isReed(world, x, y - height, z); ++height) {
 			}
 
-			if(var6 < 3) {
-				int var7 = var1.getBlockMetadata(var2, var3, var4);
-				if(var7 == 15) {
-					var1.setBlockWithNotify(var2, var3 + 1, var4, this.blockID);
-					var1.setBlockMetadataWithNotify(var2, var3, var4, 0);
+			if(height < 3) {
+				int metadata = world.getBlockMetadata(x, y, z);
+				if(metadata == 15) {
+					world.setBlockWithNotify(x, y + 1, z, Block.reed.blockID);
+					world.setBlockMetadataWithNotify(x, y, z, 0);
 				} else {
-					var1.setBlockMetadataWithNotify(var2, var3, var4, var7 + 1);
+					world.setBlockMetadataWithNotify(x, y, z, metadata + 1);
 				}
 			}
 		}

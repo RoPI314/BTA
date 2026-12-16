@@ -213,9 +213,9 @@ public class EntityPlayer extends EntityLiving {
 		return this.inventory.canHarvestBlock(var1);
 	}
 
-	public void readEntityFromNBT(NBTTagCompound var1) {
-		super.readEntityFromNBT(var1);
-		NBTTagList var2 = var1.getTagList("Inventory");
+	public void readEntityFromNBT(NBTTagCompound NBT) {
+		super.readEntityFromNBT(NBT);
+		NBTTagList var2 = NBT.getTagList("Inventory");
 		this.inventory.readFromNBT(var2);
 	}
 

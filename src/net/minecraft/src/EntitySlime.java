@@ -31,9 +31,9 @@ public class EntitySlime extends EntityLiving implements IMobs {
 		var1.setInteger("Size", this.size - 1);
 	}
 
-	public void readEntityFromNBT(NBTTagCompound var1) {
-		super.readEntityFromNBT(var1);
-		this.size = var1.getInteger("Size") + 1;
+	public void readEntityFromNBT(NBTTagCompound NBT) {
+		super.readEntityFromNBT(NBT);
+		this.size = NBT.getInteger("Size") + 1;
 	}
 
 	public void onUpdate() {

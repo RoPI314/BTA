@@ -9,7 +9,7 @@ public class RenderPlayer extends RenderLiving {
 	private static final String[] armorFilenamePrefix = new String[]{"cloth", "chain", "iron", "diamond", "gold"};
 
 	public RenderPlayer() {
-		super(new ModelBiped(0.0F), 0.5F);
+		super(new ModelBiped(0.0F, 0.0F, 64), 0.5F);
 	}
 
 	protected boolean setArmorModel(EntityPlayer var1, int var2) {
@@ -124,6 +124,10 @@ public class RenderPlayer extends RenderLiving {
 		this.modelBipedMain.swingProgress = 0.0F;
 		this.modelBipedMain.setRotationAngles(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 1.0F / 16.0F);
 		this.modelBipedMain.bipedRightArm.render(1.0F / 16.0F);
+		if(this.modelBipedMain.bipedRightSleeve != null) {
+			this.modelBipedMain.bipedRightSleeve.render(1.0F / 16.0F);
+		}
+
 	}
 
 	protected void preRenderCallback(EntityLiving var1, float var2) {
@@ -138,8 +142,8 @@ public class RenderPlayer extends RenderLiving {
 		this.renderSpecials((EntityPlayer)var1, var2);
 	}
 
-	public void doRenderLiving(EntityLiving var1, double var2, double var4, double var6, float var8, float var9) {
-		this.renderPlayer((EntityPlayer)var1, var2, var4, var6, var8, var9);
+	public void doRenderLiving(EntityLiving living, double x, double y, double z, float yaw, float partialTicks) {
+		this.renderPlayer((EntityPlayer) living, x, y, z, yaw, partialTicks);
 	}
 
 	public void doRender(Entity var1, double var2, double var4, double var6, float var8, float var9) {

@@ -8,6 +8,11 @@ public class ModelBiped extends ModelBase {
 	public ModelRenderer bipedLeftArm;
 	public ModelRenderer bipedRightLeg;
 	public ModelRenderer bipedLeftLeg;
+	public ModelRenderer bipedJacket;
+	public ModelRenderer bipedRightSleeve;
+	public ModelRenderer bipedLeftSleeve;
+	public ModelRenderer bipedRightPants;
+	public ModelRenderer bipedLeftPants;
 	public boolean heldItemLeft;
 	public boolean heldItemRight;
 	public boolean isSneak;
@@ -21,32 +26,57 @@ public class ModelBiped extends ModelBase {
 	}
 
 	public ModelBiped(float var1, float var2) {
+		this(var1, var2, 32);
+	}
+
+	// var3 is the texture height: 64 gives the player model the modern skin layout with its overlay layers
+	public ModelBiped(float var1, float var2, int var3) {
+		boolean var4 = var3 == 64;
 		this.heldItemLeft = false;
 		this.heldItemRight = false;
 		this.isSneak = false;
-		this.bipedHead = new ModelRenderer(0, 0);
+		this.bipedHead = new ModelRenderer(0, 0, var3);
 		this.bipedHead.addBox(-4.0F, -8.0F, -4.0F, 8, 8, 8, var1);
 		this.bipedHead.setRotationPoint(0.0F, 0.0F + var2, 0.0F);
-		this.bipedHeadwear = new ModelRenderer(32, 0);
+		this.bipedHeadwear = new ModelRenderer(32, 0, var3);
 		this.bipedHeadwear.addBox(-4.0F, -8.0F, -4.0F, 8, 8, 8, var1 + 0.5F);
 		this.bipedHeadwear.setRotationPoint(0.0F, 0.0F + var2, 0.0F);
-		this.bipedBody = new ModelRenderer(16, 16);
+		this.bipedBody = new ModelRenderer(16, 16, var3);
 		this.bipedBody.addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4, var1);
 		this.bipedBody.setRotationPoint(0.0F, 0.0F + var2, 0.0F);
-		this.bipedRightArm = new ModelRenderer(40, 16);
+		this.bipedRightArm = new ModelRenderer(40, 16, var3);
 		this.bipedRightArm.addBox(-3.0F, -2.0F, -2.0F, 4, 12, 4, var1);
 		this.bipedRightArm.setRotationPoint(-5.0F, 2.0F + var2, 0.0F);
-		this.bipedLeftArm = new ModelRenderer(40, 16);
-		this.bipedLeftArm.mirror = true;
+		this.bipedLeftArm = var4 ? new ModelRenderer(32, 48, var3) : new ModelRenderer(40, 16, var3);
+		this.bipedLeftArm.mirror = !var4;
 		this.bipedLeftArm.addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4, var1);
 		this.bipedLeftArm.setRotationPoint(5.0F, 2.0F + var2, 0.0F);
-		this.bipedRightLeg = new ModelRenderer(0, 16);
+		this.bipedRightLeg = new ModelRenderer(0, 16, var3);
 		this.bipedRightLeg.addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, var1);
 		this.bipedRightLeg.setRotationPoint(-2.0F, 12.0F + var2, 0.0F);
-		this.bipedLeftLeg = new ModelRenderer(0, 16);
-		this.bipedLeftLeg.mirror = true;
+		this.bipedLeftLeg = var4 ? new ModelRenderer(16, 48, var3) : new ModelRenderer(0, 16, var3);
+		this.bipedLeftLeg.mirror = !var4;
 		this.bipedLeftLeg.addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, var1);
 		this.bipedLeftLeg.setRotationPoint(2.0F, 12.0F + var2, 0.0F);
+		if(var4) {
+			float var5 = var1 + 0.25F;
+			this.bipedJacket = new ModelRenderer(16, 32, var3);
+			this.bipedJacket.addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4, var5);
+			this.bipedJacket.setRotationPoint(0.0F, 0.0F + var2, 0.0F);
+			this.bipedRightSleeve = new ModelRenderer(40, 32, var3);
+			this.bipedRightSleeve.addBox(-3.0F, -2.0F, -2.0F, 4, 12, 4, var5);
+			this.bipedRightSleeve.setRotationPoint(-5.0F, 2.0F + var2, 0.0F);
+			this.bipedLeftSleeve = new ModelRenderer(48, 48, var3);
+			this.bipedLeftSleeve.addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4, var5);
+			this.bipedLeftSleeve.setRotationPoint(5.0F, 2.0F + var2, 0.0F);
+			this.bipedRightPants = new ModelRenderer(0, 32, var3);
+			this.bipedRightPants.addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, var5);
+			this.bipedRightPants.setRotationPoint(-2.0F, 12.0F + var2, 0.0F);
+			this.bipedLeftPants = new ModelRenderer(0, 48, var3);
+			this.bipedLeftPants.addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, var5);
+			this.bipedLeftPants.setRotationPoint(2.0F, 12.0F + var2, 0.0F);
+		}
+
 	}
 
 	public void render(float var1, float var2, float var3, float var4, float var5, float var6) {
@@ -58,6 +88,36 @@ public class ModelBiped extends ModelBase {
 		this.bipedRightLeg.render(var6);
 		this.bipedLeftLeg.render(var6);
 		this.bipedHeadwear.render(var6);
+		if(this.bipedJacket != null) {
+			this.bipedJacket.render(var6);
+			this.bipedRightSleeve.render(var6);
+			this.bipedLeftSleeve.render(var6);
+			this.bipedRightPants.render(var6);
+			this.bipedLeftPants.render(var6);
+		}
+
+	}
+
+	private static void copyPose(ModelRenderer var0, ModelRenderer var1) {
+		var1.rotationPointX = var0.rotationPointX;
+		var1.rotationPointY = var0.rotationPointY;
+		var1.rotationPointZ = var0.rotationPointZ;
+		var1.rotateAngleX = var0.rotateAngleX;
+		var1.rotateAngleY = var0.rotateAngleY;
+		var1.rotateAngleZ = var0.rotateAngleZ;
+	}
+
+	// Keeps the hat and the body overlay layers in the same pose as the parts they cover
+	private void copyOverlayPoses() {
+		copyPose(this.bipedHead, this.bipedHeadwear);
+		if(this.bipedJacket != null) {
+			copyPose(this.bipedBody, this.bipedJacket);
+			copyPose(this.bipedRightArm, this.bipedRightSleeve);
+			copyPose(this.bipedLeftArm, this.bipedLeftSleeve);
+			copyPose(this.bipedRightLeg, this.bipedRightPants);
+			copyPose(this.bipedLeftLeg, this.bipedLeftPants);
+		}
+
 	}
 
 	public void setRotationAngles(float var1, float var2, float var3, float var4, float var5, float var6) {
@@ -137,5 +197,6 @@ public class ModelBiped extends ModelBase {
 		this.bipedLeftArm.rotateAngleZ -= MathHelper.cos(var3 * 0.09F) * 0.05F + 0.05F;
 		this.bipedRightArm.rotateAngleX += MathHelper.sin(var3 * 0.067F) * 0.05F;
 		this.bipedLeftArm.rotateAngleX -= MathHelper.sin(var3 * 0.067F) * 0.05F;
+		this.copyOverlayPoses();
 	}
 }

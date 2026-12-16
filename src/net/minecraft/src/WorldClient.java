@@ -23,7 +23,7 @@ public class WorldClient extends World {
 	}
 
 	public void tick() {
-		++this.worldTime;
+		this.worldTime++;
 		int var1 = this.calculateSkylightSubtracted(1.0F);
 		int var2;
 		if(var1 != this.skylightSubtracted) {

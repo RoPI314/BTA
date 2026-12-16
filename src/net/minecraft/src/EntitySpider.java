@@ -61,8 +61,8 @@ public class EntitySpider extends EntityMob {
 		super.writeEntityToNBT(var1);
 	}
 
-	public void readEntityFromNBT(NBTTagCompound var1) {
-		super.readEntityFromNBT(var1);
+	public void readEntityFromNBT(NBTTagCompound NBT) {
+		super.readEntityFromNBT(NBT);
 	}
 
 	protected int getDropItemId() {
