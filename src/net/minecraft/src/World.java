@@ -27,7 +27,7 @@ public class World implements IBlockAccess {
 	private long fogColor;
 	private long cloudColor;
 	public int skylightSubtracted;
-	public boolean isBloodmoon;
+	public boolean isBloodmoon; // Is it currenty a bloodmoon?
 	protected int updateLCG;
 	protected int DIST_HASH_MAGIC;
 	public boolean editingBlocks;
@@ -259,6 +259,24 @@ public class World implements IBlockAccess {
 			this.spawnZ += this.rand.nextInt(8) - this.rand.nextInt(8);
 		}
 
+	}
+
+	// Method for returning the in-game day count since creation.
+	// First day = 0, Second day = 1, etc.
+	public long getCurrentDay() {
+		return this.worldTime / 24000L;
+	}
+
+	// Same as method getCurrentDay(), but starting from noon instead.
+	// Clamped to not go into the negatives.
+	public long getCurrentDayFromNoon() {
+		return Math.max(0, (this.worldTime - 6000L) / 24000L);
+	}
+
+	// Method for updating the bloodmoon.
+	// Bloodmoon happens every fifth night.
+	public void updateBloodmoon() {
+		this.isBloodmoon = (getCurrentDayFromNoon() + 1) % 5 == 0;
 	}
 
 	private boolean findSpawn(int var1, int var2) {
@@ -1538,6 +1556,7 @@ public class World implements IBlockAccess {
 		}
 
 		this.worldTime++;
+		this.updateBloodmoon(); // Update bloodmoon!
 		if(this.worldTime % (long)this.autosavePeriod == 0L) {
 			this.saveWorld(false, (IProgressUpdate)null);
 		}
