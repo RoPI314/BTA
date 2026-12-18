@@ -34,23 +34,32 @@ public class EntityArrow extends Entity {
 		this.setArrowHeading(this.motionX, this.motionY, this.motionZ, 1.5F, 1.0F);
 	}
 
-	public void setArrowHeading(double var1, double var3, double var5, float var7, float var8) {
-		float var9 = MathHelper.sqrt_double(var1 * var1 + var3 * var3 + var5 * var5);
-		var1 /= (double)var9;
-		var3 /= (double)var9;
-		var5 /= (double)var9;
-		var1 += this.rand.nextGaussian() * (double)0.0075F * (double)var8;
-		var3 += this.rand.nextGaussian() * (double)0.0075F * (double)var8;
-		var5 += this.rand.nextGaussian() * (double)0.0075F * (double)var8;
-		var1 *= (double)var7;
-		var3 *= (double)var7;
-		var5 *= (double)var7;
-		this.motionX = var1;
-		this.motionY = var3;
-		this.motionZ = var5;
-		float var10 = MathHelper.sqrt_double(var1 * var1 + var5 * var5);
-		this.prevRotationYaw = this.rotationYaw = (float)(Math.atan2(var1, var5) * 180.0D / (double)((float)Math.PI));
-		this.prevRotationPitch = this.rotationPitch = (float)(Math.atan2(var3, (double)var10) * 180.0D / (double)((float)Math.PI));
+	public void setArrowHeading(double dx, double dy, double dz, float speed, float var8) {
+		// Normalize direction
+		float d_len = MathHelper.sqrt_double(dx * dx + dy * dy + dz * dz);
+		dx /= (double)d_len;
+		dy /= (double)d_len;
+		dz /= (double)d_len;
+
+		// Randomize the angle
+		dx += this.rand.nextGaussian() * (double)0.0075F * (double)var8;
+		dy += this.rand.nextGaussian() * (double)0.0075F * (double)var8;
+		dz += this.rand.nextGaussian() * (double)0.0075F * (double)var8;
+
+		// Apply speed
+		dx *= (double)speed;
+		dy *= (double)speed;
+		dz *= (double)speed;
+
+		// Apply motion
+		this.motionX = dx;
+		this.motionY = dy;
+		this.motionZ = dz;
+
+		// Apply rotation
+		float horizontal_len = MathHelper.sqrt_double(dx * dx + dz * dz);
+		this.prevRotationYaw = this.rotationYaw = (float)(Math.atan2(dx, dz) * 180.0D / (double)((float)Math.PI));
+		this.prevRotationPitch = this.rotationPitch = (float)(Math.atan2(dy, (double)horizontal_len) * 180.0D / (double)((float)Math.PI));
 		this.ticksInGround = 0;
 	}
 
@@ -94,12 +103,12 @@ public class EntityArrow extends Entity {
 		List var5 = this.worldObj.getEntitiesWithinAABBExcludingEntity(this, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0D, 1.0D, 1.0D));
 		double var6 = 0.0D;
 
-		float var10;
+		float gravity;
 		for(int var8 = 0; var8 < var5.size(); ++var8) {
 			Entity var9 = (Entity)var5.get(var8);
 			if(var9.canBeCollidedWith() && (var9 != this.shootingEntity || this.ticksInAir >= 5)) {
-				var10 = 0.3F;
-				AxisAlignedBB var11 = var9.boundingBox.expand((double)var10, (double)var10, (double)var10);
+				gravity = 0.3F;
+				AxisAlignedBB var11 = var9.boundingBox.expand((double)gravity, (double)gravity, (double)gravity);
 				MovingObjectPosition var12 = var11.calculateIntercept(var15, var2);
 				if(var12 != null) {
 					double var13 = var15.distanceTo(var12.hitVec);
@@ -122,6 +131,7 @@ public class EntityArrow extends Entity {
 					this.worldObj.playSoundAtEntity(this, "random.drr", 1.0F, 1.2F / (this.rand.nextFloat() * 0.2F + 0.9F));
 					this.setEntityDead();
 				} else {
+					// Deflect if unable to hurt entity
 					this.motionX *= (double)-0.1F;
 					this.motionY *= (double)-0.1F;
 					this.motionZ *= (double)-0.1F;
@@ -130,13 +140,17 @@ public class EntityArrow extends Entity {
 					this.ticksInAir = 0;
 				}
 			} else {
+				// Update tile position
 				this.xTile = var3.blockX;
 				this.yTile = var3.blockY;
 				this.zTile = var3.blockZ;
+
 				this.inTile = this.worldObj.getBlockId(this.xTile, this.yTile, this.zTile);
+
 				this.motionX = (double)((float)(var3.hitVec.xCoord - this.posX));
 				this.motionY = (double)((float)(var3.hitVec.yCoord - this.posY));
 				this.motionZ = (double)((float)(var3.hitVec.zCoord - this.posZ));
+
 				var16 = MathHelper.sqrt_double(this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ);
 				this.posX -= this.motionX / (double)var16 * (double)0.05F;
 				this.posY -= this.motionY / (double)var16 * (double)0.05F;
@@ -147,9 +161,11 @@ public class EntityArrow extends Entity {
 			}
 		}
 
+		// Apply motion
 		this.posX += this.motionX;
 		this.posY += this.motionY;
 		this.posZ += this.motionZ;
+
 		var16 = MathHelper.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
 		this.rotationYaw = (float)(Math.atan2(this.motionX, this.motionZ) * 180.0D / (double)((float)Math.PI));
 
@@ -170,21 +186,22 @@ public class EntityArrow extends Entity {
 
 		this.rotationPitch = this.prevRotationPitch + (this.rotationPitch - this.prevRotationPitch) * 0.2F;
 		this.rotationYaw = this.prevRotationYaw + (this.rotationYaw - this.prevRotationYaw) * 0.2F;
-		float var17 = 0.99F;
-		var10 = 0.03F;
+		float airDrag = 0.99F;
+		gravity = 0.03F;
 		if(this.handleWaterMovement()) {
 			for(int var18 = 0; var18 < 4; ++var18) {
 				float var19 = 0.25F;
 				this.worldObj.spawnParticle("bubble", this.posX - this.motionX * (double)var19, this.posY - this.motionY * (double)var19, this.posZ - this.motionZ * (double)var19, this.motionX, this.motionY, this.motionZ);
 			}
 
-			var17 = 0.8F;
+			airDrag = 0.8F;
 		}
 
-		this.motionX *= (double)var17;
-		this.motionY *= (double)var17;
-		this.motionZ *= (double)var17;
-		this.motionY -= (double)var10;
+		this.motionX *= (double)airDrag;
+		this.motionY *= (double)airDrag;
+		this.motionZ *= (double)airDrag;
+		this.motionY -= (double)gravity;
+
 		this.setPosition(this.posX, this.posY, this.posZ);
 	}
 

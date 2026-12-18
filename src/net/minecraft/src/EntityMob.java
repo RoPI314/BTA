@@ -2,6 +2,7 @@ package net.minecraft.src;
 
 public class EntityMob extends EntityCreature implements IMobs {
 	protected int attackStrength = 2;
+	protected double viewRange = 16.0D;
 
 	public EntityMob(World var1) {
 		super(var1);
@@ -9,10 +10,13 @@ public class EntityMob extends EntityCreature implements IMobs {
 	}
 
 	public void onLivingUpdate() {
-		float var1 = this.getBrightness(1.0F);
-		if(var1 > 0.5F) {
+		float brightness = this.getBrightness(1.0F);
+		if(brightness > 0.5F) {
 			this.entityAge += 2;
 		}
+
+		// view range doubles during bloodmoons
+		this.viewRange = this.shouldGetBloodmoonBuffs() ? 32.0D : 16.0D;
 
 		super.onLivingUpdate();
 	}
@@ -22,16 +26,15 @@ public class EntityMob extends EntityCreature implements IMobs {
 		if(this.worldObj.difficultySetting == 0) {
 			this.setEntityDead();
 		}
-
 	}
 
 	protected Entity findPlayerToAttack() {
-		EntityPlayer var1 = this.worldObj.getClosestPlayerToEntity(this, 16.0D);
+		EntityPlayer var1 = this.worldObj.getClosestPlayerToEntity(this, viewRange, true);
 		return var1 != null && this.canEntityBeSeen(var1) ? var1 : null;
 	}
 
-	public boolean attackEntityFrom(Entity var1, int var2) {
-		return this.attackEntityFrom(var1, var2, (String)null);
+	public boolean attackEntityFrom(Entity attacker, int damage) {
+		return this.attackEntityFrom(attacker, damage, (String)null);
 	}
 
 	public boolean attackEntityFrom(Entity attacker, int damage, String deathMessage) {
@@ -46,10 +49,23 @@ public class EntityMob extends EntityCreature implements IMobs {
 		}
 	}
 
+	// should i get the bloodmoon buffs?
+	protected boolean shouldGetBloodmoonBuffs() {
+		boolean isNight = !this.worldObj.isDaytime();
+		return this.worldObj.isBloodmoon && isNight;
+	}
+
+	protected float damageFactor() {
+		boolean shouldBuff = this.shouldGetBloodmoonBuffs(); // only buff during bloodmoons!
+		return shouldBuff ? 1.5F : 1.0F; // 50% damage buff
+	}
+
 	protected void attackEntity(Entity entity, float var2) {
 		if((double)var2 < 2.5D && entity.boundingBox.maxY > this.boundingBox.minY && entity.boundingBox.minY < this.boundingBox.maxY) {
 			this.attackTime = 20;
-			entity.attackEntityFrom(this, this.attackStrength, this.getAttackMessage());
+
+			int damage = MathHelper.floor_float(this.attackStrength * this.damageFactor());
+			entity.attackEntityFrom(this, damage, this.getAttackMessage());
 		}
 
 	}

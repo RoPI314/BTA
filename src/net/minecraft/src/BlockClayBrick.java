@@ -4,7 +4,7 @@ import java.util.Random;
 
 public class BlockClayBrick extends Block {
 	private boolean dried;
-	public int dryingTime = 15;
+	public int dryingTime = 15; // max 15!
 
 	protected BlockClayBrick(int var1, int var2, boolean dried) {
 		super(var1, var2, Material.clay);
@@ -62,7 +62,6 @@ public class BlockClayBrick extends Block {
 		int below = world.getBlockId(x, y - 1, z);
 		Block block = Block.blocksList[below];
 		boolean ok = block != null && block.isOpaqueCube();
-		System.out.println("canPlaceBlockAt " + x + "," + y + "," + z + " below=" + below + " -> " + ok);
 		return ok;
 	}
 
@@ -108,4 +107,6 @@ public class BlockClayBrick extends Block {
 	public boolean renderAsNormalBlock() {
 		return false;
 	}
+
+	public int getRenderType() { return 100; }
 }

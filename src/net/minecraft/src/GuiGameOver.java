@@ -7,9 +7,9 @@ import org.lwjgl.opengl.GL11;
 public class GuiGameOver extends GuiScreen {
 	public void initGui() {
 		this.controlList.clear();
-		this.controlList.add(new GuiButton(1, this.width / 2 - 100, this.height / 4 + 72, "Respawn"));
+		this.controlList.add(new GuiButton(1, this.width / 2 - 100, this.height / 4 + 72, "Respawn Randomly"));
 		this.controlList.add(new GuiButton(2, this.width / 2 - 100, this.height / 4 + 96, "Give Up"));
-		((GuiButton)this.controlList.get(0)).enabled = false;
+		// ((GuiButton)this.controlList.get(0)).enabled = false;
 		if(this.mc.session == null) {
 			((GuiButton)this.controlList.get(1)).enabled = false;
 		}

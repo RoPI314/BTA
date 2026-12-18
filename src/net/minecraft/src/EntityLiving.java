@@ -138,7 +138,7 @@ public class EntityLiving extends Entity {
 			--this.hurtTime;
 		}
 
-		if(this.isPanicking()) {
+		if (this.isPanicking()) {
 			--this.panicTime;
 		}
 
@@ -438,8 +438,8 @@ public class EntityLiving extends Entity {
 
 		int var3 = this.worldObj.getBlockId(MathHelper.floor_double(this.posX), MathHelper.floor_double(this.posY - (double)0.2F - (double)this.yOffset), MathHelper.floor_double(this.posZ));
 		if(var3 > 0) {
-			StepSound var4 = Block.blocksList[var3].stepSound;
-			this.worldObj.playSoundAtEntity(this, var4.getStepSound(), var4.getVolume() * 0.15F, var4.getPitch());
+			StepSound stepSound = Block.blocksList[var3].stepSound;
+			this.worldObj.playSoundAtEntity(this, stepSound.getStepSound(), stepSound.getVolume() * 0.15F, stepSound.getPitch());
 		}
 
 	}
@@ -743,7 +743,7 @@ public class EntityLiving extends Entity {
 	}
 
 	protected void kill() {
-		this.attackEntityFrom((Entity)null, 4, "%s.kill();");
+		this.attackEntityFrom((Entity)null, (int) 1e6, "%s.kill();");
 	}
 
 	public float getSwingProgress(float var1) {

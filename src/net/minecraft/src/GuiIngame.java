@@ -155,6 +155,7 @@ public class GuiIngame extends Gui {
 			var8.drawStringWithShadow(this.mc.debugInfoRenders(), 2, 12, 16777215);
 			var8.drawStringWithShadow(this.mc.getEntityDebug(), 2, 22, 16777215);
 			var8.drawStringWithShadow(this.mc.debugInfoEntities(), 2, 32, 16777215);
+			var8.drawStringWithShadow(this.mc.debugInfoWorld(), 2, 42, 16777215);
 			long var28 = Runtime.getRuntime().maxMemory();
 			long var19 = Runtime.getRuntime().totalMemory();
 			long var21 = Runtime.getRuntime().freeMemory();
@@ -187,6 +188,7 @@ public class GuiIngame extends Gui {
 			}
 		}
 
+		// chat //
 		var17 = 10;
 		boolean var30 = false;
 		if(this.mc.currentScreen instanceof GuiChat) {

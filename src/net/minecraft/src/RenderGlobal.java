@@ -271,7 +271,7 @@ public class RenderGlobal implements IWorldAccess {
 			int var6;
 			for(var6 = 0; var6 < var5.size(); ++var6) {
 				Entity var7 = (Entity)var5.get(var6);
-				if(var7.isInRangeToRenderVec3D(var1) && var2.isBoundingBoxInFrustum(var7.boundingBox) && (var7 != this.mc.thePlayer || this.mc.options.thirdPersonView)) {
+				if(var7.isInRangeToRenderVec3D(var1) && var2.isBoundingBoxInFrustum(var7.boundingBox) && (var7 != this.mc.thePlayer || this.mc.options.thirdPersonView > 0)) {
 					++this.countEntitiesRendered;
 					RenderManager.instance.renderEntity(var7, var3);
 				}
@@ -589,11 +589,14 @@ public class RenderGlobal implements IWorldAccess {
 		GL11.glPushMatrix();
 		var6 = 0.0F;
 		var7 = 0.0F;
+
 		float var9 = 0.0F;
 		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 		GL11.glTranslatef(var6, var7, var9);
 		GL11.glRotatef(0.0F, 0.0F, 0.0F, 1.0F);
 		GL11.glRotatef(this.theWorld.getCelestialAngle(var1) * 360.0F, 1.0F, 0.0F, 0.0F);
+
+		String moonPath = this.theWorld.isBloodmoon ? "/terrain/bloodmoon.png" : "/terrain/moon.png";
 		float var10 = 30.0F;
 		GL11.glBindTexture(GL11.GL_TEXTURE_2D, this.renderEngine.getTexture("/terrain/sun.png"));
 		var12.startDrawingQuads();
@@ -603,7 +606,8 @@ public class RenderGlobal implements IWorldAccess {
 		var12.addVertexWithUV((double)(-var10), 100.0D, (double)var10, 0.0D, 1.0D);
 		var12.draw();
 		var10 = 20.0F;
-		GL11.glBindTexture(GL11.GL_TEXTURE_2D, this.renderEngine.getTexture("/terrain/moon.png"));
+		GL11.glBindTexture(GL11.GL_TEXTURE_2D, this.renderEngine.getTexture(moonPath));
+
 		var12.startDrawingQuads();
 		var12.addVertexWithUV((double)(-var10), -100.0D, (double)var10, 1.0D, 1.0D);
 		var12.addVertexWithUV((double)var10, -100.0D, (double)var10, 0.0D, 1.0D);
@@ -1041,14 +1045,14 @@ public class RenderGlobal implements IWorldAccess {
 		this.mc.sndManager.playStreaming(var1, (float)var2, (float)var3, (float)var4, 1.0F, 1.0F);
 	}
 
-	public void playSound(String var1, double var2, double var4, double var6, float var8, float var9) {
-		float var10 = 16.0F;
-		if(var8 > 1.0F) {
-			var10 *= var8;
+	public void playSound(String path, double x, double y, double z, float volume, float pitch) {
+		float range = 16.0F;
+		if(volume > 1.0F) {
+			range *= volume;
 		}
 
-		if(this.mc.thePlayer.getDistanceSq(var2, var4, var6) < (double)(var10 * var10)) {
-			this.mc.sndManager.playSound(var1, (float)var2, (float)var4, (float)var6, var8, var9);
+		if(this.mc.thePlayer.getDistanceSq(x, y, z) < (double)(range * range)) {
+			this.mc.sndManager.playSound(path, (float) x, (float) y, (float) z, volume, pitch);
 		}
 
 	}

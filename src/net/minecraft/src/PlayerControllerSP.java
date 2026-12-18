@@ -1,6 +1,7 @@
 package net.minecraft.src;
 
 import net.minecraft.client.Minecraft;
+import org.lwjgl.Sys;
 import org.lwjgl.input.Keyboard;
 
 public class PlayerControllerSP extends PlayerController {
@@ -122,52 +123,17 @@ public class PlayerControllerSP extends PlayerController {
 
 		// Debug!
 		if (Keyboard.isKeyDown(Keyboard.KEY_RSHIFT)) {
-			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.ironChisel));
-			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.sharpStone));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.pickaxeDiamond));
-			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.pickaxeSteel));
-			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.pickaxeStone));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.axeSteel));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.swordSteel));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.shovel));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.porkCooked, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.torch, 64));
+			// this.mc.theWorld.setWorldTime(24000L * 4 + 12000L);
+			// System.out.println(this.mc.theWorld.getCurrentDayFromNoon());
 
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.tnt, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.striker, 64));
-			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.lavaStill, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.helmetDiamond));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.plateDiamond));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.legsDiamond));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.bootsDiamond));
+			// EntitySkeleton skeleton = new EntitySkeleton(this.mc.theWorld);
+			// skeleton.setPosition(this.mc.thePlayer.posX, this.mc.thePlayer.posY, this.mc.thePlayer.posZ);
+			// this.mc.theWorld.spawnEntityInWorld(skeleton);
 
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.clayOre, 64));
+			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.torch, 64));
 
-			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.brickOvenIdle));
-			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.coal, 64));
-			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.ironChunk, 64));
-
-			/* this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.stone, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.deepslate, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.blackstone, 64));
-
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreRedstone, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreDiamond, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreGold, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreIron, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreCoal, 64));
-
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreRedstoneDeepslate, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreDiamondDeepslate, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreGoldDeepslate, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreIronDeepslate, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreCoalDeepslate, 64));
-
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreRedstoneBlackstone, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreDiamondBlackstone, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreGoldBlackstone, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreIronBlackstone, 64));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.oreCoalBlackstone, 64)); */
+			// System.out.println("Pos: " + this.mc.thePlayer.posX + ", " + this.mc.thePlayer.posY + ", " + this.mc.thePlayer.posZ);
+			// this.mc.thePlayer.kill();
 		}
 	}
 }

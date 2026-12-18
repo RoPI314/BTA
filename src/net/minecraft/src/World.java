@@ -249,6 +249,13 @@ public class World implements IBlockAccess {
 		return new ChunkProviderLoadOrGenerate(this, new ChunkLoader(var1, true), new ChunkProviderGenerate(this, this.randomSeed));
 	}
 
+	// Randomizes the spawn location in a square radius of `r` blocks (inclusive)
+	public void randomizeSpawnLocation(int r) {
+		this.spawnX = this.rand.nextInt(r*2+1) - r;
+		this.spawnZ = this.rand.nextInt(r*2+1) - r;
+		this.setSpawnLocation();
+	}
+
 	public void setSpawnLocation() {
 		if(this.spawnY <= 0) {
 			this.spawnY = 64;
@@ -258,7 +265,6 @@ public class World implements IBlockAccess {
 			this.spawnX += this.rand.nextInt(8) - this.rand.nextInt(8);
 			this.spawnZ += this.rand.nextInt(8) - this.rand.nextInt(8);
 		}
-
 	}
 
 	// Method for returning the in-game day count since creation.
@@ -706,6 +712,10 @@ public class World implements IBlockAccess {
 		return this.skylightSubtracted < 4;
 	}
 
+	public boolean isNighttime() {
+		return !this.isDaytime();
+	}
+
 	public MovingObjectPosition rayTraceBlocks(Vec3D var1, Vec3D var2) {
 		return this.rayTraceBlocks_do(var1, var2, false);
 	}
@@ -830,9 +840,9 @@ public class World implements IBlockAccess {
 
 					int var32 = this.getBlockId(var7, var8, var9);
 					int var33 = this.getBlockMetadata(var7, var8, var9);
-					Block var34 = Block.blocksList[var32];
-					if(var32 > 0 && var34.canCollideCheck(var33, var3)) {
-						MovingObjectPosition var35 = var34.collisionRayTrace(this, var7, var8, var9, var1, var2);
+					Block block = Block.blocksList[var32];
+					if(var32 > 0 && block.canCollideCheck(var33, var3)) {
+						MovingObjectPosition var35 = block.collisionRayTrace(this, var7, var8, var9, var1, var2);
 						if(var35 != null) {
 							return var35;
 						}
@@ -855,9 +865,9 @@ public class World implements IBlockAccess {
 
 	}
 
-	public void playSoundEffect(double var1, double var3, double var5, String var7, float var8, float var9) {
-		for(int var10 = 0; var10 < this.worldAccesses.size(); ++var10) {
-			((IWorldAccess)this.worldAccesses.get(var10)).playSound(var7, var1, var3, var5, var8, var9);
+	public void playSoundEffect(double x, double y, double z, String path, float volume, float pitch) {
+		for(int index = 0; index < this.worldAccesses.size(); ++index) {
+			((IWorldAccess)this.worldAccesses.get(index)).playSound(path, x, y, z, volume, pitch);
 		}
 
 	}
@@ -987,22 +997,29 @@ public class World implements IBlockAccess {
 
 	public Vec3D getSkyColor(float var1) {
 		float var2 = this.getCelestialAngle(var1);
-		float var3 = MathHelper.cos(var2 * (float)Math.PI * 2.0F) * 2.0F + 0.5F;
-		if(var3 < 0.0F) {
-			var3 = 0.0F;
+		float brightness = MathHelper.cos(var2 * (float)Math.PI * 2.0F) * 2.0F + 0.5F;
+		if(brightness < 0.0F) {
+			brightness = 0.0F;
 		}
 
-		if(var3 > 1.0F) {
-			var3 = 1.0F;
+		if(brightness > 1.0F) {
+			brightness = 1.0F;
 		}
 
-		float var4 = (float)(this.skyColor >> 16 & 255L) / 255.0F;
-		float var5 = (float)(this.skyColor >> 8 & 255L) / 255.0F;
-		float var6 = (float)(this.skyColor & 255L) / 255.0F;
-		var4 *= var3;
-		var5 *= var3;
-		var6 *= var3;
-		return Vec3D.createVector((double)var4, (double)var5, (double)var6);
+		float r = (float)(this.skyColor >> 16 & 255L) / 255.0F;
+		float g = (float)(this.skyColor >> 8 & 255L) / 255.0F;
+		float b = (float)(this.skyColor & 255L) / 255.0F;
+
+		g *= brightness;
+		b *= brightness;
+		if (!isBloodmoon) {
+			r *= brightness;
+		} else {
+			r *= brightness * 0.75F + 0.25F;
+		}
+
+
+		return Vec3D.createVector((double)r, (double)g, (double)b);
 	}
 
 	public float getCelestialAngle(float var1) {
@@ -1024,42 +1041,54 @@ public class World implements IBlockAccess {
 
 	public Vec3D getCloudColor(float var1) {
 		float var2 = this.getCelestialAngle(var1);
-		float var3 = MathHelper.cos(var2 * (float)Math.PI * 2.0F) * 2.0F + 0.5F;
-		if(var3 < 0.0F) {
-			var3 = 0.0F;
+		float brightness = MathHelper.cos(var2 * (float)Math.PI * 2.0F) * 2.0F + 0.5F;
+		if(brightness < 0.0F) {
+			brightness = 0.0F;
 		}
 
-		if(var3 > 1.0F) {
-			var3 = 1.0F;
+		if(brightness > 1.0F) {
+			brightness = 1.0F;
 		}
 
-		float var4 = (float)(this.cloudColor >> 16 & 255L) / 255.0F;
-		float var5 = (float)(this.cloudColor >> 8 & 255L) / 255.0F;
-		float var6 = (float)(this.cloudColor & 255L) / 255.0F;
-		var4 *= var3 * 0.9F + 0.1F;
-		var5 *= var3 * 0.9F + 0.1F;
-		var6 *= var3 * 0.85F + 0.15F;
-		return Vec3D.createVector((double)var4, (double)var5, (double)var6);
+		float r = (float)(this.cloudColor >> 16 & 255L) / 255.0F;
+		float g = (float)(this.cloudColor >> 8 & 255L) / 255.0F;
+		float b = (float)(this.cloudColor & 255L) / 255.0F;
+
+		g *= brightness;
+		b *= brightness;
+		if (!isBloodmoon) {
+			r *= brightness;
+		} else {
+			r *= brightness * 0.75F + 0.25F;
+		}
+
+		return Vec3D.createVector((double)r, (double)g, (double)b);
 	}
 
 	public Vec3D getFogColor(float var1) {
 		float var2 = this.getCelestialAngle(var1);
-		float var3 = MathHelper.cos(var2 * (float)Math.PI * 2.0F) * 2.0F + 0.5F;
-		if(var3 < 0.0F) {
-			var3 = 0.0F;
+		float brightness = MathHelper.cos(var2 * (float)Math.PI * 2.0F) * 2.0F + 0.5F;
+		if(brightness < 0.0F) {
+			brightness = 0.0F;
 		}
 
-		if(var3 > 1.0F) {
-			var3 = 1.0F;
+		if(brightness > 1.0F) {
+			brightness = 1.0F;
 		}
 
-		float var4 = (float)(this.fogColor >> 16 & 255L) / 255.0F;
-		float var5 = (float)(this.fogColor >> 8 & 255L) / 255.0F;
-		float var6 = (float)(this.fogColor & 255L) / 255.0F;
-		var4 *= var3 * 0.94F + 0.06F;
-		var5 *= var3 * 0.94F + 0.06F;
-		var6 *= var3 * 0.91F + 0.09F;
-		return Vec3D.createVector((double)var4, (double)var5, (double)var6);
+		float r = (float)(this.fogColor >> 16 & 255L) / 255.0F;
+		float g = (float)(this.fogColor >> 8 & 255L) / 255.0F;
+		float b = (float)(this.fogColor & 255L) / 255.0F;
+
+		g *= brightness * 0.94F;
+		b *= brightness * 0.94F;
+		if (!isBloodmoon) {
+			r *= brightness * 0.94F;
+		} else {
+			r *= brightness * 0.69F + 0.25F;
+		}
+
+		return Vec3D.createVector((double)r, (double)g, (double)b);
 	}
 
 	public int getTopSolidOrLiquidBlock(int var1, int var2) {
@@ -1571,7 +1600,7 @@ public class World implements IBlockAccess {
 		int var1;
 		int var2;
 		int var3;
-		int var4;
+		int bx;
 		for(int var5 = 0; var5 < this.playerEntities.size(); ++var5) {
 			EntityPlayer var6 = (EntityPlayer)this.playerEntities.get(var5);
 			var1 = MathHelper.floor_double(var6.posX / 16.0D);
@@ -1579,8 +1608,8 @@ public class World implements IBlockAccess {
 			byte var7 = 9;
 
 			for(var3 = -var7; var3 <= var7; ++var3) {
-				for(var4 = -var7; var4 <= var7; ++var4) {
-					this.positionsToUpdate.add(new ChunkCoordIntPair(var3 + var1, var4 + var2));
+				for(bx = -var7; bx <= var7; ++bx) {
+					this.positionsToUpdate.add(new ChunkCoordIntPair(var3 + var1, bx + var2));
 				}
 			}
 		}
@@ -1595,23 +1624,23 @@ public class World implements IBlockAccess {
 			ChunkCoordIntPair var13 = (ChunkCoordIntPair)var12.next();
 			var1 = var13.chunkXPos * 16;
 			var2 = var13.chunkZPos * 16;
-			Chunk var14 = this.getChunkFromChunkCoords(var13.chunkXPos, var13.chunkZPos);
-			int var8;
-			int var9;
-			int var10;
+			Chunk chunk = this.getChunkFromChunkCoords(var13.chunkXPos, var13.chunkZPos);
+			int bz;
+			int by;
+			int blockID;
 			if(this.soundCounter == 0) {
 				this.updateLCG = this.updateLCG * 3 + this.DIST_HASH_MAGIC;
 				var3 = this.updateLCG >> 2;
-				var4 = var3 & 15;
-				var8 = var3 >> 8 & 15;
-				var9 = var3 >> 16 & 127;
-				var10 = var14.getBlockID(var4, var9, var8);
-				var4 += var1;
-				var8 += var2;
-				if(var10 == 0 && this.getBlockLightValue(var4, var9, var8) <= this.rand.nextInt(8) && this.getSavedLightValue(EnumSkyBlock.Sky, var4, var9, var8) <= 0) {
-					EntityPlayer var11 = this.getClosestPlayer((double)var4 + 0.5D, (double)var9 + 0.5D, (double)var8 + 0.5D, 8.0D);
-					if(var11 != null && var11.getDistanceSq((double)var4 + 0.5D, (double)var9 + 0.5D, (double)var8 + 0.5D) > 4.0D) {
-						this.playSoundEffect((double)var4 + 0.5D, (double)var9 + 0.5D, (double)var8 + 0.5D, "ambient.cave.cave", 0.7F, 0.8F + this.rand.nextFloat() * 0.2F);
+				bx = var3 & 15;
+				bz = var3 >> 8 & 15;
+				by = var3 >> 16 & 127;
+				blockID = chunk.getBlockID(bx, by, bz);
+				bx += var1;
+				bz += var2;
+				if(blockID == 0 && this.getBlockLightValue(bx, by, bz) <= this.rand.nextInt(8) && this.getSavedLightValue(EnumSkyBlock.Sky, bx, by, bz) <= 0) {
+					EntityPlayer var11 = this.getClosestPlayer((double)bx + 0.5D, (double)by + 0.5D, (double)bz + 0.5D, 8.0D);
+					if(var11 != null && var11.getDistanceSq((double)bx + 0.5D, (double)by + 0.5D, (double)bz + 0.5D) > 4.0D) {
+						this.playSoundEffect((double)bx + 0.5D, (double)by + 0.5D, (double)bz + 0.5D, "ambient.cave.cave", 0.7F, 0.8F + this.rand.nextFloat() * 0.2F);
 						this.soundCounter = this.rand.nextInt(12000) + 6000;
 					}
 				}
@@ -1620,32 +1649,32 @@ public class World implements IBlockAccess {
 			if(this.snowCovered && this.rand.nextInt(4) == 0) {
 				this.updateLCG = this.updateLCG * 3 + this.DIST_HASH_MAGIC;
 				var3 = this.updateLCG >> 2;
-				var4 = var3 & 15;
-				var8 = var3 >> 8 & 15;
-				var9 = this.getTopSolidOrLiquidBlock(var4 + var1, var8 + var2);
-				if(var9 >= 0 && var9 < 128 && var14.getSavedLightValue(EnumSkyBlock.Block, var4, var9, var8) < 10) {
-					var10 = var14.getBlockID(var4, var9 - 1, var8);
-					if(var14.getBlockID(var4, var9, var8) == 0 && Block.snow.canPlaceBlockAt(this, var4 + var1, var9, var8 + var2)) {
-						this.setBlockWithNotify(var4 + var1, var9, var8 + var2, Block.snow.blockID);
+				bx = var3 & 15;
+				bz = var3 >> 8 & 15;
+				by = this.getTopSolidOrLiquidBlock(bx + var1, bz + var2);
+				if(by >= 0 && by < 128 && chunk.getSavedLightValue(EnumSkyBlock.Block, bx, by, bz) < 10) {
+					blockID = chunk.getBlockID(bx, by - 1, bz);
+					if(chunk.getBlockID(bx, by, bz) == 0 && Block.snow.canPlaceBlockAt(this, bx + var1, by, bz + var2)) {
+						this.setBlockWithNotify(bx + var1, by, bz + var2, Block.snow.blockID);
 					}
 
-					if(var10 == Block.waterStill.blockID && var14.getBlockMetadata(var4, var9 - 1, var8) == 0) {
-						this.setBlockWithNotify(var4 + var1, var9 - 1, var8 + var2, Block.ice.blockID);
+					if(blockID == Block.waterStill.blockID && chunk.getBlockMetadata(bx, by - 1, bz) == 0) {
+						this.setBlockWithNotify(bx + var1, by - 1, bz + var2, Block.ice.blockID);
 					}
 				}
 			}
 
 			for(var3 = 0; var3 < 80; ++var3) {
 				this.updateLCG = this.updateLCG * 3 + this.DIST_HASH_MAGIC;
-				var4 = this.updateLCG >> 2;
-				var8 = var4 & 15;
-				var9 = var4 >> 8 & 15;
-				var10 = var4 >> 16 & 127;
+				bx = this.updateLCG >> 2;
+				bz = bx & 15;
+				by = bx >> 8 & 15;
+				blockID = bx >> 16 & 127;
 
 
-				int var15 = var14.blocks[var8 << 11 | var9 << 7 | var10] & 255;
+				int var15 = chunk.blocks[bz << 11 | by << 7 | blockID] & 255;
 				if(Block.tickOnLoad[var15]) {
-					Block.blocksList[var15].updateTick(this, var8 + var1, var10, var9 + var2, this.rand);
+					Block.blocksList[var15].updateTick(this, bz + var1, blockID, by + var2, this.rand);
 				}
 			}
 		}
@@ -1867,24 +1896,34 @@ public class World implements IBlockAccess {
 		return this.isBlockIndirectlyProvidingPowerTo(var1, var2 - 1, var3, 0) ? true : (this.isBlockIndirectlyProvidingPowerTo(var1, var2 + 1, var3, 1) ? true : (this.isBlockIndirectlyProvidingPowerTo(var1, var2, var3 - 1, 2) ? true : (this.isBlockIndirectlyProvidingPowerTo(var1, var2, var3 + 1, 3) ? true : (this.isBlockIndirectlyProvidingPowerTo(var1 - 1, var2, var3, 4) ? true : this.isBlockIndirectlyProvidingPowerTo(var1 + 1, var2, var3, 5)))));
 	}
 
-	public EntityPlayer getClosestPlayerToEntity(Entity var1, double var2) {
-		return this.getClosestPlayer(var1.posX, var1.posY, var1.posZ, var2);
+	public EntityPlayer getClosestPlayerToEntity(Entity entity, double range) {
+		return this.getClosestPlayerToEntity(entity, range, false);
 	}
 
-	public EntityPlayer getClosestPlayer(double var1, double var3, double var5, double var7) {
-		double var9 = -1.0D;
-		EntityPlayer var11 = null;
+	public EntityPlayer getClosestPlayerToEntity(Entity entity, double range, boolean alive) {
+		return this.getClosestPlayer(entity.posX, entity.posY, entity.posZ, range, alive);
+	}
 
-		for(int var12 = 0; var12 < this.playerEntities.size(); ++var12) {
-			EntityPlayer var13 = (EntityPlayer)this.playerEntities.get(var12);
-			double var14 = var13.getDistanceSq(var1, var3, var5);
-			if((var7 < 0.0D || var14 < var7 * var7) && (var9 == -1.0D || var14 < var9)) {
-				var9 = var14;
-				var11 = var13;
+	public EntityPlayer getClosestPlayer(double x, double y, double z, double range) {
+		return this.getClosestPlayer(x, y, z, range, false);
+	}
+
+	public EntityPlayer getClosestPlayer(double x, double y, double z, double range, boolean alive) {
+		double closest = -1.0D;
+		EntityPlayer closestPlayer = null;
+
+		for(int index = 0; index < this.playerEntities.size(); ++index) {
+			EntityPlayer player = (EntityPlayer)this.playerEntities.get(index);
+			if (alive && player.isDead) continue; // skip player if dead
+
+			double dist = player.getDistanceSq(x, y, z);
+			if((range < 0.0D || dist < range * range) && (closest == -1.0D || dist < closest)) {
+				closest = dist;
+				closestPlayer = player;
 			}
 		}
 
-		return var11;
+		return closestPlayer;
 	}
 
 	public void setChunkData(int var1, int var2, int var3, int var4, int var5, int var6, byte[] var7) {
@@ -1969,10 +2008,8 @@ public class World implements IBlockAccess {
 		}
 
 		if(!this.loadedEntityList.contains(var1)) {
-			System.out.println("REINSERTING PLAYER!");
 			this.loadedEntityList.add(var1);
 		}
-
 	}
 
 	static {

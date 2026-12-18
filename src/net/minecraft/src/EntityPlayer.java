@@ -31,8 +31,8 @@ public class EntityPlayer extends EntityLiving {
 		if(this.gloomTick == 20) {
 			this.gloomTick = 0;
 			this.attackEntityFrom((Entity)null, 2, "%s succumbed to the darkness");
+			if (this.dead && !this.worldObj.multiplayerWorld) this.worldObj.playSoundEffect(this.posX, this.posY, this.posZ, "ambient.cave.cave", 0.7F, 0.8F + this.rand.nextFloat() * 0.2F);
 		}
-
 	}
 
 	private void handleMovementModifiers() {
@@ -215,13 +215,16 @@ public class EntityPlayer extends EntityLiving {
 
 	public void readEntityFromNBT(NBTTagCompound NBT) {
 		super.readEntityFromNBT(NBT);
+		this.deathMessage = NBT.hasKey("DeathMessage") ? NBT.getString("DeathMessage") : "Placeholder death message!";
+
 		NBTTagList var2 = NBT.getTagList("Inventory");
 		this.inventory.readFromNBT(var2);
 	}
 
-	public void writeEntityToNBT(NBTTagCompound var1) {
-		super.writeEntityToNBT(var1);
-		var1.setTag("Inventory", this.inventory.writeToNBT(new NBTTagList()));
+	public void writeEntityToNBT(NBTTagCompound NBT) {
+		super.writeEntityToNBT(NBT);
+		NBT.setString("DeathMessage", this.deathMessage != null ? this.deathMessage : "Placeholder death message!");
+		NBT.setTag("Inventory", this.inventory.writeToNBT(new NBTTagList()));
 	}
 
 	public void displayGUIChest(IInventory var1) {

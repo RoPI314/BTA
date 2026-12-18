@@ -61,9 +61,9 @@ public class EntityPlayerSP extends EntityPlayer {
 		this.movementInput.checkKeyForMovementInput(var1, var2);
 	}
 
-	public void writeEntityToNBT(NBTTagCompound var1) {
-		super.writeEntityToNBT(var1);
-		var1.setInteger("Score", this.score);
+	public void writeEntityToNBT(NBTTagCompound NBT) {
+		super.writeEntityToNBT(NBT);
+		NBT.setInteger("Score", this.score);
 	}
 
 	public void readEntityFromNBT(NBTTagCompound NBT) {

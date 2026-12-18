@@ -150,9 +150,11 @@ public abstract class Entity {
 
 		++this.ticksExisted;
 		this.prevDistanceWalkedModified = this.distanceWalkedModified;
+
 		this.prevPosX = this.posX;
 		this.prevPosY = this.posY;
 		this.prevPosZ = this.posZ;
+
 		this.prevRotationPitch = this.rotationPitch;
 		this.prevRotationYaw = this.rotationYaw;
 		if(this.handleWaterMovement()) {
@@ -226,132 +228,132 @@ public abstract class Entity {
 		return var8.size() > 0 ? false : !this.worldObj.getIsAnyLiquid(var7);
 	}
 
-	public void moveEntity(double var1, double var3, double var5) {
+	public void moveEntity(double dx, double dy, double dz) {
 		if(this.noClip) {
-			this.boundingBox.offset(var1, var3, var5);
+			this.boundingBox.offset(dx, dy, dz);
 			this.posX = (this.boundingBox.minX + this.boundingBox.maxX) / 2.0D;
 			this.posY = this.boundingBox.minY + (double)this.yOffset - (double)this.ySize;
 			this.posZ = (this.boundingBox.minZ + this.boundingBox.maxZ) / 2.0D;
 		} else {
 			double var7 = this.posX;
 			double var9 = this.posZ;
-			double var11 = var1;
-			double var13 = var3;
-			double var15 = var5;
+			double cx = dx;
+			double cy = dy;
+			double cz = dz;
 			AxisAlignedBB var17 = this.boundingBox.copy();
 			boolean var18 = this.onGround && this.isSneaking();
 			if(var18) {
 				double var19;
-				for(var19 = 0.05D; var1 != 0.0D && this.worldObj.getCollidingBoundingBoxes(this, this.boundingBox.getOffsetBoundingBox(var1, -1.0D, 0.0D)).size() == 0; var11 = var1) {
-					if(var1 < var19 && var1 >= -var19) {
-						var1 = 0.0D;
-					} else if(var1 > 0.0D) {
-						var1 -= var19;
+				for(var19 = 0.05D; dx != 0.0D && this.worldObj.getCollidingBoundingBoxes(this, this.boundingBox.getOffsetBoundingBox(dx, -1.0D, 0.0D)).size() == 0; cx = dx) {
+					if(dx < var19 && dx >= -var19) {
+						dx = 0.0D;
+					} else if(dx > 0.0D) {
+						dx -= var19;
 					} else {
-						var1 += var19;
+						dx += var19;
 					}
 				}
 
-				for(; var5 != 0.0D && this.worldObj.getCollidingBoundingBoxes(this, this.boundingBox.getOffsetBoundingBox(0.0D, -1.0D, var5)).size() == 0; var15 = var5) {
-					if(var5 < var19 && var5 >= -var19) {
-						var5 = 0.0D;
-					} else if(var5 > 0.0D) {
-						var5 -= var19;
+				for(; dz != 0.0D && this.worldObj.getCollidingBoundingBoxes(this, this.boundingBox.getOffsetBoundingBox(0.0D, -1.0D, dz)).size() == 0; cz = dz) {
+					if(dz < var19 && dz >= -var19) {
+						dz = 0.0D;
+					} else if(dz > 0.0D) {
+						dz -= var19;
 					} else {
-						var5 += var19;
+						dz += var19;
 					}
 				}
 			}
 
-			List var36 = this.worldObj.getCollidingBoundingBoxes(this, this.boundingBox.addCoord(var1, var3, var5));
+			List var36 = this.worldObj.getCollidingBoundingBoxes(this, this.boundingBox.addCoord(dx, dy, dz));
 
 			for(int var20 = 0; var20 < var36.size(); ++var20) {
-				var3 = ((AxisAlignedBB)var36.get(var20)).calculateYOffset(this.boundingBox, var3);
+				dy = ((AxisAlignedBB)var36.get(var20)).calculateYOffset(this.boundingBox, dy);
 			}
 
-			this.boundingBox.offset(0.0D, var3, 0.0D);
-			if(!this.surfaceCollision && var13 != var3) {
-				var5 = 0.0D;
-				var3 = 0.0D;
-				var1 = 0.0D;
+			this.boundingBox.offset(0.0D, dy, 0.0D);
+			if(!this.surfaceCollision && cy != dy) {
+				dz = 0.0D;
+				dy = 0.0D;
+				dx = 0.0D;
 			}
 
-			boolean var37 = this.onGround || var13 != var3 && var13 < 0.0D;
+			boolean var37 = this.onGround || cy != dy && cy < 0.0D;
 
 			int var21;
 			for(var21 = 0; var21 < var36.size(); ++var21) {
-				var1 = ((AxisAlignedBB)var36.get(var21)).calculateXOffset(this.boundingBox, var1);
+				dx = ((AxisAlignedBB)var36.get(var21)).calculateXOffset(this.boundingBox, dx);
 			}
 
-			this.boundingBox.offset(var1, 0.0D, 0.0D);
-			if(!this.surfaceCollision && var11 != var1) {
-				var5 = 0.0D;
-				var3 = 0.0D;
-				var1 = 0.0D;
+			this.boundingBox.offset(dx, 0.0D, 0.0D);
+			if(!this.surfaceCollision && cx != dx) {
+				dz = 0.0D;
+				dy = 0.0D;
+				dx = 0.0D;
 			}
 
 			for(var21 = 0; var21 < var36.size(); ++var21) {
-				var5 = ((AxisAlignedBB)var36.get(var21)).calculateZOffset(this.boundingBox, var5);
+				dz = ((AxisAlignedBB)var36.get(var21)).calculateZOffset(this.boundingBox, dz);
 			}
 
-			this.boundingBox.offset(0.0D, 0.0D, var5);
-			if(!this.surfaceCollision && var15 != var5) {
-				var5 = 0.0D;
-				var3 = 0.0D;
-				var1 = 0.0D;
+			this.boundingBox.offset(0.0D, 0.0D, dz);
+			if(!this.surfaceCollision && cz != dz) {
+				dz = 0.0D;
+				dy = 0.0D;
+				dx = 0.0D;
 			}
 
 			double var22;
-			int var24;
+			int blockID;
 			double var25;
-			if(this.stepHeight > 0.0F && var37 && this.ySize < 0.05F && (var11 != var1 || var15 != var5)) {
-				var25 = var1;
-				var22 = var3;
-				double var27 = var5;
-				var1 = var11;
-				var3 = (double)this.stepHeight;
-				var5 = var15;
+			if(this.stepHeight > 0.0F && var37 && this.ySize < 0.05F && (cx != dx || cz != dz)) {
+				var25 = dx;
+				var22 = dy;
+				double var27 = dz;
+				dx = cx;
+				dy = (double)this.stepHeight;
+				dz = cz;
 				AxisAlignedBB var29 = this.boundingBox.copy();
 				this.boundingBox.setBB(var17);
-				var36 = this.worldObj.getCollidingBoundingBoxes(this, this.boundingBox.addCoord(var11, var3, var15));
+				var36 = this.worldObj.getCollidingBoundingBoxes(this, this.boundingBox.addCoord(cx, dy, cz));
 
-				for(var24 = 0; var24 < var36.size(); ++var24) {
-					var3 = ((AxisAlignedBB)var36.get(var24)).calculateYOffset(this.boundingBox, var3);
+				for(blockID = 0; blockID < var36.size(); ++blockID) {
+					dy = ((AxisAlignedBB)var36.get(blockID)).calculateYOffset(this.boundingBox, dy);
 				}
 
-				this.boundingBox.offset(0.0D, var3, 0.0D);
-				if(!this.surfaceCollision && var13 != var3) {
-					var5 = 0.0D;
-					var3 = var5;
-					var1 = var5;
+				this.boundingBox.offset(0.0D, dy, 0.0D);
+				if(!this.surfaceCollision && cy != dy) {
+					dz = 0.0D;
+					dy = dz;
+					dx = dz;
 				}
 
-				for(var24 = 0; var24 < var36.size(); ++var24) {
-					var1 = ((AxisAlignedBB)var36.get(var24)).calculateXOffset(this.boundingBox, var1);
+				for(blockID = 0; blockID < var36.size(); ++blockID) {
+					dx = ((AxisAlignedBB)var36.get(blockID)).calculateXOffset(this.boundingBox, dx);
 				}
 
-				this.boundingBox.offset(var1, 0.0D, 0.0D);
-				if(!this.surfaceCollision && var11 != var1) {
-					var5 = 0.0D;
-					var3 = var5;
-					var1 = var5;
+				this.boundingBox.offset(dx, 0.0D, 0.0D);
+				if(!this.surfaceCollision && cx != dx) {
+					dz = 0.0D;
+					dy = dz;
+					dx = dz;
 				}
 
-				for(var24 = 0; var24 < var36.size(); ++var24) {
-					var5 = ((AxisAlignedBB)var36.get(var24)).calculateZOffset(this.boundingBox, var5);
+				for(blockID = 0; blockID < var36.size(); ++blockID) {
+					dz = ((AxisAlignedBB)var36.get(blockID)).calculateZOffset(this.boundingBox, dz);
 				}
 
-				this.boundingBox.offset(0.0D, 0.0D, var5);
-				if(!this.surfaceCollision && var15 != var5) {
-					var5 = 0.0D;
-					var3 = var5;
-					var1 = var5;
+				this.boundingBox.offset(0.0D, 0.0D, dz);
+				if(!this.surfaceCollision && cz != dz) {
+					dz = 0.0D;
+					dy = dz;
+					dx = dz;
 				}
 
-				if(var25 * var25 + var27 * var27 >= var1 * var1 + var5 * var5) {
-					var1 = var25;
-					var3 = var22;
-					var5 = var27;
+				if(var25 * var25 + var27 * var27 >= dx * dx + dz * dz) {
+					dx = var25;
+					dy = var22;
+					dz = var27;
 					this.boundingBox.setBB(var29);
 				} else {
 					this.ySize = (float)((double)this.ySize + 0.5D);
@@ -361,83 +363,84 @@ public abstract class Entity {
 			this.posX = (this.boundingBox.minX + this.boundingBox.maxX) / 2.0D;
 			this.posY = this.boundingBox.minY + (double)this.yOffset - (double)this.ySize;
 			this.posZ = (this.boundingBox.minZ + this.boundingBox.maxZ) / 2.0D;
-			this.isCollidedHorizontally = var11 != var1 || var15 != var5;
-			this.isCollidedVertically = var13 != var3;
-			this.onGround = var13 != var3 && var13 < 0.0D;
+			this.isCollidedHorizontally = cx != dx || cz != dz;
+			this.isCollidedVertically = cy != dy;
+			this.onGround = cy != dy && cy < 0.0D;
 			this.isCollided = this.isCollidedHorizontally || this.isCollidedVertically;
 			if(this.onGround) {
 				if(this.fallDistance > 0.0F) {
 					this.fall(this.fallDistance);
 					this.fallDistance = 0.0F;
 				}
-			} else if(var3 < 0.0D) {
-				this.fallDistance = (float)((double)this.fallDistance - var3);
+			} else if(dy < 0.0D) {
+				this.fallDistance = (float)((double)this.fallDistance - dy);
 			}
 
-			if(var11 != var1) {
+			if(cx != dx) {
 				this.motionX = 0.0D;
 			}
 
-			if(var13 != var3) {
+			if(cy != dy) {
 				this.motionY = 0.0D;
 			}
 
-			if(var15 != var5) {
+			if(cz != dz) {
 				this.motionZ = 0.0D;
 			}
 
 			var25 = this.posX - var7;
 			var22 = this.posZ - var9;
-			int var28;
-			int var38;
-			int var39;
+			int bx;
+			int by;
+			int bz;
 			if(this.canTriggerWalking && !var18) {
 				double var30 = this.posY - (double)0.1F - (double)this.yOffset;
-				var28 = MathHelper.floor_double(this.posX);
-				var38 = MathHelper.floor_double(var30);
-				var39 = MathHelper.floor_double(this.posZ);
-				var24 = this.worldObj.getBlockId(var28, var38, var39);
-				if(var24 > 0 && Block.blocksList[var24] != null) {
+				bx = MathHelper.floor_double(this.posX);
+				by = MathHelper.floor_double(var30);
+				bz = MathHelper.floor_double(this.posZ);
+				blockID = this.worldObj.getBlockId(bx, by, bz);
+				//if(blockID > 0 && Block.blocksList[blockID] != null) {
+				if(this.onGround) {
 					this.distanceWalkedModified = (float)((double)this.distanceWalkedModified + (double)MathHelper.sqrt_double(var25 * var25 + var22 * var22) * 0.6D);
-					if(this.distanceWalkedModified > (float)this.nextStepDistance) {
+					if(this.distanceWalkedModified > (float)this.nextStepDistance && blockID > 0 && Block.blocksList[blockID] != null) {
 						++this.nextStepDistance;
-						StepSound var32 = Block.blocksList[var24].stepSound;
-						if(this.worldObj.getBlockId(var28, var38 + 1, var39) == Block.snow.blockID) {
+						StepSound var32 = Block.blocksList[blockID].stepSound;
+						if(this.worldObj.getBlockId(bx, by + 1, bz) == Block.snow.blockID) {
 							var32 = Block.snow.stepSound;
 							this.worldObj.playSoundAtEntity(this, var32.getStepSound(), var32.getVolume() * 0.15F, var32.getPitch());
-						} else if(!Block.blocksList[var24].material.getIsLiquid()) {
+						} else if(!Block.blocksList[blockID].material.getIsLiquid()) {
 							this.worldObj.playSoundAtEntity(this, var32.getStepSound(), var32.getVolume() * 0.15F, var32.getPitch());
 						}
 					}
 				}
 
-				if(var24 > 0 && Block.blocksList[var24] != null) {
-					Block var41 = Block.blocksList[var24];
-					boolean var33 = var30 >= (double)var38 + var41.minY && var30 <= (double)var38 + var41.maxY;
-					if(this.posX + (double)(this.width / 2.0F) <= (double)var28 + var41.minX && this.posX - (double)(this.width / 2.0F) >= (double)var28 + var41.maxX) {
+				if(blockID > 0 && Block.blocksList[blockID] != null) {
+					Block block = Block.blocksList[blockID];
+					boolean var33 = var30 >= (double)by + block.minY && var30 <= (double)by + block.maxY;
+					if(this.posX + (double)(this.width / 2.0F) <= (double)bx + block.minX && this.posX - (double)(this.width / 2.0F) >= (double)bx + block.maxX) {
 						var33 = false;
 					}
 
-					if(this.posZ + (double)(this.width / 2.0F) <= (double)var39 + var41.minZ && this.posZ - (double)(this.width / 2.0F) >= (double)var39 + var41.maxZ) {
+					if(this.posZ + (double)(this.width / 2.0F) <= (double)bz + block.minZ && this.posZ - (double)(this.width / 2.0F) >= (double)bz + block.maxZ) {
 						var33 = false;
 					}
 
 					if(var33) {
-						var41.onEntityWalking(this.worldObj, var28, var38, var39, this);
+						block.onEntityWalking(this.worldObj, bx, by, bz, this);
 					}
 				}
 			}
 
-			var28 = MathHelper.floor_double(this.boundingBox.minX);
-			var38 = MathHelper.floor_double(this.boundingBox.minY);
-			var39 = MathHelper.floor_double(this.boundingBox.minZ);
-			var24 = MathHelper.floor_double(this.boundingBox.maxX);
+			bx = MathHelper.floor_double(this.boundingBox.minX);
+			by = MathHelper.floor_double(this.boundingBox.minY);
+			bz = MathHelper.floor_double(this.boundingBox.minZ);
+			blockID = MathHelper.floor_double(this.boundingBox.maxX);
 			int var40 = MathHelper.floor_double(this.boundingBox.maxY);
 			int var31 = MathHelper.floor_double(this.boundingBox.maxZ);
 
-			for(int var42 = var28; var42 <= var24; ++var42) {
-				for(int var44 = var38; var44 <= var40; ++var44) {
-					for(int var34 = var39; var34 <= var31; ++var34) {
+			for(int var42 = bx; var42 <= blockID; ++var42) {
+				for(int var44 = by; var44 <= var40; ++var44) {
+					for(int var34 = bz; var34 <= var31; ++var34) {
 						int var35 = this.worldObj.getBlockId(var42, var44, var34);
 						if(var35 > 0 && Block.blocksList[var35] != null) {
 							Block.blocksList[var35].onEntityCollidedWithBlock(this.worldObj, var42, var44, var34, this);
@@ -529,11 +532,11 @@ public abstract class Entity {
 	}
 
 	public float getBrightness(float var1) {
-		int var2 = MathHelper.floor_double(this.posX);
+		int bx = MathHelper.floor_double(this.posX);
 		double var3 = (this.boundingBox.maxY - this.boundingBox.minY) * 0.66D;
-		int var5 = MathHelper.floor_double(this.posY - (double)this.yOffset + var3);
-		int var6 = MathHelper.floor_double(this.posZ);
-		return this.worldObj.getBrightness(var2, var5, var6);
+		int by = MathHelper.floor_double(this.posY - (double)this.yOffset + var3);
+		int bz = MathHelper.floor_double(this.posZ);
+		return this.worldObj.getBrightness(bx, by, bz);
 	}
 
 	public void setWorld(World var1) {

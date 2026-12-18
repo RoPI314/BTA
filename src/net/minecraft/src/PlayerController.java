@@ -1,9 +1,11 @@
 package net.minecraft.src;
 
 import net.minecraft.client.Minecraft;
+import org.lwjgl.input.Keyboard;
 
 public class PlayerController {
 	protected final Minecraft mc;
+	protected boolean hideHUD = false;
 	public boolean isInTestMode = false;
 
 	public PlayerController(Minecraft var1) {
@@ -52,6 +54,10 @@ public class PlayerController {
 
 	public boolean shouldDrawHUD() {
 		return true;
+	}
+
+	public boolean shouldDrawGameOverlay() {
+		return !(this.mc.options.hideHUD && this.mc.currentScreen == null); // hide overlay when F1 is pressed down
 	}
 
 	public void onRespawn(EntityPlayer var1) {

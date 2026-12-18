@@ -24,7 +24,8 @@ public class GameSettings {
 	private File optionsFile;
 	public int numberOfOptions = 10;
 	public int difficulty = 2;
-	public boolean thirdPersonView = false;
+	public short thirdPersonView = 0;
+	public boolean hideHUD = false;
 
 	public KeyBinding keyBindForward = new KeyBinding("Forward", Keyboard.KEY_W);
 	public KeyBinding keyBindLeft = new KeyBinding("Left", Keyboard.KEY_A);

@@ -151,13 +151,13 @@ public class EntityRenderer {
 		}
 	}
 
-	private void setupViewBobbing(float var1) {
-		if(!this.mc.options.thirdPersonView) {
-			EntityPlayerSP var2 = this.mc.thePlayer;
-			float var3 = var2.distanceWalkedModified - var2.prevDistanceWalkedModified;
-			float var4 = var2.distanceWalkedModified + var3 * var1;
-			float var5 = var2.prevCameraYaw + (var2.cameraYaw - var2.prevCameraYaw) * var1;
-			float var6 = var2.prevCameraPitch + (var2.cameraPitch - var2.prevCameraPitch) * var1;
+	private void setupViewBobbing(float lerp) {
+		if(this.mc.options.thirdPersonView == 0) {
+			EntityPlayerSP player = this.mc.thePlayer;
+			float walkedDelta = player.distanceWalkedModified - player.prevDistanceWalkedModified;
+			float var4 = player.distanceWalkedModified + walkedDelta * lerp;
+			float var5 = player.prevCameraYaw + (player.cameraYaw - player.prevCameraYaw) * lerp;
+			float var6 = player.prevCameraPitch + (player.cameraPitch - player.prevCameraPitch) * lerp;
 			GL11.glTranslatef(MathHelper.sin(var4 * (float)Math.PI) * var5 * 0.5F, -Math.abs(MathHelper.cos(var4 * (float)Math.PI) * var5), 0.0F);
 			GL11.glRotatef(MathHelper.sin(var4 * (float)Math.PI) * var5 * 3.0F, 0.0F, 0.0F, 1.0F);
 			GL11.glRotatef(Math.abs(MathHelper.cos(var4 * (float)Math.PI + 0.2F) * var5) * 5.0F, 1.0F, 0.0F, 0.0F);
@@ -165,46 +165,55 @@ public class EntityRenderer {
 		}
 	}
 
-	private void orientCamera(float var1) {
-		EntityPlayerSP var2 = this.mc.thePlayer;
-		double var3 = var2.prevPosX + (var2.posX - var2.prevPosX) * (double)var1;
-		double var5 = var2.prevPosY + (var2.posY - var2.prevPosY) * (double)var1;
-		double var7 = var2.prevPosZ + (var2.posZ - var2.prevPosZ) * (double)var1;
-		if(this.mc.options.thirdPersonView) {
-			double var9 = 4.0D;
-			float var11 = var2.rotationYaw;
-			float var12 = var2.rotationPitch;
-			double var13 = (double)(-MathHelper.sin(var11 / 180.0F * (float)Math.PI) * MathHelper.cos(var12 / 180.0F * (float)Math.PI)) * var9;
-			double var15 = (double)(MathHelper.cos(var11 / 180.0F * (float)Math.PI) * MathHelper.cos(var12 / 180.0F * (float)Math.PI)) * var9;
-			double var17 = (double)(-MathHelper.sin(var12 / 180.0F * (float)Math.PI)) * var9;
+	private void orientCamera(float lerp) {
+		EntityPlayerSP player = this.mc.thePlayer;
+		double posX = player.prevPosX + (player.posX - player.prevPosX) * (double)lerp;
+		double posY = player.prevPosY + (player.posY - player.prevPosY) * (double)lerp;
+		double posZ = player.prevPosZ + (player.posZ - player.prevPosZ) * (double)lerp;
+		if(this.mc.options.thirdPersonView > 0) {
+			double dist = 4.0D * (this.mc.options.thirdPersonView == 2 ? -1.0F : 1.0F);
+			float yaw = player.rotationYaw;
+			float pitch = player.rotationPitch;
+			double dx = (double)(-MathHelper.sin(yaw / 180.0F * (float)Math.PI) * MathHelper.cos(pitch / 180.0F * (float)Math.PI)) * dist;
+			double dy = (double)(MathHelper.cos(yaw / 180.0F * (float)Math.PI) * MathHelper.cos(pitch / 180.0F * (float)Math.PI)) * dist;
+			double dz = (double)(-MathHelper.sin(pitch / 180.0F * (float)Math.PI)) * dist;
 
-			for(int var19 = 0; var19 < 8; ++var19) {
-				float var20 = (float)((var19 & 1) * 2 - 1);
-				float var21 = (float)((var19 >> 1 & 1) * 2 - 1);
-				float var22 = (float)((var19 >> 2 & 1) * 2 - 1);
+			for(int step = 0; step < 8; ++step) {
+				float var20 = (float)((step & 1) * 2 - 1);
+				float var21 = (float)((step >> 1 & 1) * 2 - 1);
+				float var22 = (float)((step >> 2 & 1) * 2 - 1);
 				var20 *= 0.1F;
 				var21 *= 0.1F;
 				var22 *= 0.1F;
-				MovingObjectPosition var23 = this.mc.theWorld.rayTraceBlocks(Vec3D.createVector(var3 + (double)var20, var5 + (double)var21, var7 + (double)var22), Vec3D.createVector(var3 - var13 + (double)var20 + (double)var22, var5 - var17 + (double)var21, var7 - var15 + (double)var22));
+				MovingObjectPosition var23 = this.mc.theWorld.rayTraceBlocks(Vec3D.createVector(
+						posX + (double)var20,
+						posY + (double)var21,
+						posZ + (double)var22),
+						Vec3D.createVector(
+								posX - dx + (double)var20 + (double)var22,
+								posY - dz + (double)var21,
+								posZ - dy + (double)var22
+						)
+				);
 				if(var23 != null) {
-					double var24 = var23.hitVec.distanceTo(Vec3D.createVector(var3, var5, var7));
-					if(var24 < var9) {
-						var9 = var24;
-					}
+					double hitDist = var23.hitVec.distanceTo(Vec3D.createVector(posX, posY, posZ));
+					double delta = Math.min(hitDist / Math.abs(dist), 1.0D); // how much to scale down dist by
+					dist *= delta;
 				}
 			}
 
-			GL11.glRotatef(var2.rotationPitch - var12, 1.0F, 0.0F, 0.0F);
-			GL11.glRotatef(var2.rotationYaw - var11, 0.0F, 1.0F, 0.0F);
-			GL11.glTranslatef(0.0F, 0.0F, (float)(-var9));
-			GL11.glRotatef(var11 - var2.rotationYaw, 0.0F, 1.0F, 0.0F);
-			GL11.glRotatef(var12 - var2.rotationPitch, 1.0F, 0.0F, 0.0F);
+			GL11.glRotatef(player.rotationPitch - pitch, 1.0F, 0.0F, 0.0F);
+			GL11.glRotatef(player.rotationYaw - yaw, 0.0F, 1.0F, 0.0F);
+			if (this.mc.options.thirdPersonView == 2) GL11.glRotatef(180.0F, 0.0F, 1.0F, 0.0F);
+			GL11.glTranslatef(0.0F, 0.0F, (float)(-dist));
+			GL11.glRotatef(yaw - player.rotationYaw, 0.0F, 1.0F, 0.0F);
+			GL11.glRotatef(pitch - player.rotationPitch, 1.0F, 0.0F, 0.0F);
 		} else {
 			GL11.glTranslatef(0.0F, 0.0F, -0.1F);
 		}
 
-		GL11.glRotatef(var2.prevRotationPitch + (var2.rotationPitch - var2.prevRotationPitch) * var1, 1.0F, 0.0F, 0.0F);
-		GL11.glRotatef(var2.prevRotationYaw + (var2.rotationYaw - var2.prevRotationYaw) * var1 + 180.0F, 0.0F, 1.0F, 0.0F);
+		GL11.glRotatef(player.prevRotationPitch + (player.rotationPitch - player.prevRotationPitch) * lerp, 1.0F, 0.0F, 0.0F);
+		GL11.glRotatef(player.prevRotationYaw + (player.rotationYaw - player.prevRotationYaw) * lerp + 180.0F, 0.0F, 1.0F, 0.0F);
 	}
 
 	private void setupCameraTransform(float var1, int var2) {
@@ -243,12 +252,12 @@ public class EntityRenderer {
 			this.setupViewBobbing(var1);
 		}
 
-		if(!this.mc.options.thirdPersonView) {
+		if(this.mc.options.thirdPersonView == 0) {
 			this.itemRenderer.renderItemInFirstPerson(var1);
 		}
 
 		GL11.glPopMatrix();
-		if(!this.mc.options.thirdPersonView) {
+		if(this.mc.options.thirdPersonView == 0) {
 			this.itemRenderer.renderOverlays(var1);
 			this.hurtCameraEffect(var1);
 		}
@@ -293,7 +302,9 @@ public class EntityRenderer {
 			int var11 = var9 - Mouse.getY() * var9 / this.mc.displayHeight - 1;
 			if(this.mc.theWorld != null) {
 				this.renderWorld(var1);
-				this.mc.ingameGUI.renderGameOverlay(var1, this.mc.currentScreen != null, var10, var11);
+				if (this.mc.playerController.shouldDrawGameOverlay()) {
+					this.mc.ingameGUI.renderGameOverlay(var1, this.mc.currentScreen != null, var10, var11);
+				}
 			} else {
 				GL11.glViewport(0, 0, this.mc.displayWidth, this.mc.displayHeight);
 				GL11.glClearColor(0.0F, 0.0F, 0.0F, 0.0F);
@@ -414,7 +425,9 @@ public class EntityRenderer {
 			GL11.glDisable(GL11.GL_FOG);
 			this.setupFog(1);
 			GL11.glClear(GL11.GL_DEPTH_BUFFER_BIT);
-			this.renderHand(var1, var11);
+			if(this.mc.playerController.shouldDrawGameOverlay()) {
+				this.renderHand(var1, var11);
+			}
 			if(!this.mc.options.anaglyph) {
 				return;
 			}
@@ -532,21 +545,27 @@ public class EntityRenderer {
 	}
 
 	private void updateFogColor(float var1) {
-		World var2 = this.mc.theWorld;
+		World world = this.mc.theWorld;
 		EntityPlayerSP var3 = this.mc.thePlayer;
 		float var4 = 1.0F / (float)(4 - this.mc.options.renderDistance);
 		var4 = 1.0F - (float)Math.pow((double)var4, 0.25D);
-		Vec3D var5 = var2.getSkyColor(var1);
+
+		Vec3D var5 = world.getSkyColor(var1);
+
 		float var6 = (float)var5.xCoord;
 		float var7 = (float)var5.yCoord;
 		float var8 = (float)var5.zCoord;
-		Vec3D var9 = var2.getFogColor(var1);
+
+		Vec3D var9 = world.getFogColor(var1);
+
 		this.fogColorRed = (float)var9.xCoord;
 		this.fogColorGreen = (float)var9.yCoord;
 		this.fogColorBlue = (float)var9.zCoord;
+
 		this.fogColorRed += (var6 - this.fogColorRed) * var4;
 		this.fogColorGreen += (var7 - this.fogColorGreen) * var4;
 		this.fogColorBlue += (var8 - this.fogColorBlue) * var4;
+
 		if(var3.isInsideOfMaterial(Material.water)) {
 			this.fogColorRed = 0.02F;
 			this.fogColorGreen = 0.02F;

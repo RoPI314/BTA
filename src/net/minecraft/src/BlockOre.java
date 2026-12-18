@@ -70,7 +70,6 @@ public class BlockOre extends Block {
 			droppedID = Item.diamond.shiftedIndex;
 		}
 
-		System.out.println("ore " + this.blockID + " base=" + this.baseOreID + " -> " + droppedID);
 		return droppedID;
 	}
 

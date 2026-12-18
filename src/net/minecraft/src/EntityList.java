@@ -84,6 +84,11 @@ public class EntityList {
 		addMapping(EntitySnowball.class, "Snowball", 11);
 		addMapping(EntityItem.class, "Item", 1);
 		addMapping(EntityPainting.class, "Painting", 9);
+		addMapping(EntityTNTPrimed.class, "PrimedTnt", 20);
+		addMapping(EntityFallingSand.class, "FallingSand", 21);
+		addMapping(EntityFallingStep.class, "FallingStep", 22);
+		addMapping(EntityMinecart.class, "Minecart", 40);
+		addMapping(EntityBoat.class, "Boat", 41);
 		addMapping(EntityLiving.class, "Mob", 48);
 		addMapping(EntityMob.class, "Monster", 49);
 		addMapping(EntityCreeper.class, "Creeper", 50);
@@ -91,15 +96,11 @@ public class EntityList {
 		addMapping(EntitySpider.class, "Spider", 52);
 		addMapping(EntityGiantZombie.class, "Giant", 53);
 		addMapping(EntityZombie.class, "Zombie", 54);
+		addMapping(EntityZombie.class, "FastZombie", 54);
 		addMapping(EntitySlime.class, "Slime", 55);
 		addMapping(EntityPig.class, "Pig", 90);
 		addMapping(EntitySheep.class, "Sheep", 91);
 		addMapping(EntityCow.class, "Cow", 91);
 		addMapping(EntityChicken.class, "Chicken", 91);
-		addMapping(EntityTNTPrimed.class, "PrimedTnt", 20);
-		addMapping(EntityFallingSand.class, "FallingSand", 21);
-		addMapping(EntityFallingStep.class, "FallingStep", 22);
-		addMapping(EntityMinecart.class, "Minecart", 40);
-		addMapping(EntityBoat.class, "Boat", 41);
 	}
 }

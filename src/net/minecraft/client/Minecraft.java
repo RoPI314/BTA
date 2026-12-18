@@ -130,7 +130,9 @@ public abstract class Minecraft implements Runnable {
 	long systemTime = System.currentTimeMillis();
 	private int joinPlayerCounter = 0;
 	public static Minecraft mcInstance;
-	public static String version = "0.3.1";
+
+	public static String version = "0.4.0";
+	public static String githubURL = "https://github.com/RoPI314/BTA";
 
 	public Minecraft(Component var1, Canvas var2, MinecraftApplet var3, int var4, int var5, boolean var6) {
 		this.tempDisplayWidth = var4;
@@ -871,8 +873,13 @@ public abstract class Minecraft implements Runnable {
 													this.forceReload();
 												}
 
+												if(Keyboard.getEventKey() == Keyboard.KEY_F1) {
+													this.options.hideHUD = !this.options.hideHUD;
+												}
+
 												if(Keyboard.getEventKey() == Keyboard.KEY_F5) {
-													this.options.thirdPersonView = !this.options.thirdPersonView;
+													this.options.thirdPersonView++;
+													if (this.options.thirdPersonView > 2) this.options.thirdPersonView = 0;
 												}
 
 												if(Keyboard.getEventKey() == this.options.keyBindInventory.keyCode) {
@@ -1128,8 +1135,12 @@ public abstract class Minecraft implements Runnable {
 		return "P: " + this.effectRenderer.getStatistics() + ". T: " + this.theWorld.getDebugLoadedEntities();
 	}
 
+	public String debugInfoWorld() {
+		return "Days Survived: " + this.theWorld.getCurrentDay();
+	}
+
 	public void respawn() {
-		this.theWorld.setSpawnLocation();
+		this.theWorld.randomizeSpawnLocation(2500);
 		if(this.thePlayer != null) {
 			this.theWorld.setEntityDead(this.thePlayer);
 		}

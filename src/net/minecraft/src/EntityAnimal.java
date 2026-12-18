@@ -22,6 +22,15 @@ public abstract class EntityAnimal extends EntityCreature {
 		this.panicTime = 100;
 	}
 
+	public void onEntityUpdate() {
+		super.onEntityUpdate();
+
+		// constantly panic during bloodmoons!
+		boolean isNight = !this.worldObj.isDaytime();
+		boolean shouldPanic = isNight && this.worldObj.isBloodmoon;
+		if (shouldPanic) this.panicTime = 100;
+	}
+
 	public boolean getCanSpawnHere() {
 		int var1 = MathHelper.floor_double(this.posX);
 		int var2 = MathHelper.floor_double(this.boundingBox.minY);

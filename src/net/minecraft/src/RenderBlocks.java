@@ -68,6 +68,9 @@ public class RenderBlocks {
 		case 13:
 			var6 = this.renderBlockCactus(var1, var2, var3, var4);
 			break;
+		case 100:
+			var6 = this.renderCrackedBlock(var1, var2, var3, var4);
+			break;
 		default:
 			var6 = false;
 		}
@@ -1126,6 +1129,34 @@ public class RenderBlocks {
 		float var7 = (float)(var5 >> 8 & 255) / 255.0F;
 		float var8 = (float)(var5 & 255) / 255.0F;
 		return this.renderStandardBlockWithColorMultiplier(var1, var2, var3, var4, var6, var7, var8);
+	}
+
+	// renders a block with a crack overlay based on its metadata
+	public boolean renderCrackedBlock(Block block, int x, int y, int z) {
+		int meta = blockAccess.getBlockMetadata(x, y, z);
+		boolean result = renderStandardBlock(block, x, y, z);
+
+		/* FIX THIS!!!
+		if (meta > 0) {
+			int stage = (meta - 1) * 9 / 14; // meta 1 -> frame 0, meta 15 -> frame 9
+			float e = 0.002F;
+
+			// save the block's current bounds
+			float x0 = (float) block.minX, y0 = (float) block.minY, z0 = (float) block.minZ;
+			float x1 = (float) block.maxX, y1 = (float) block.maxY, z1 = (float) block.maxZ;
+
+			// render the crack overlay
+			block.setBlockBounds(x0 - e, y0 - e, z0 - e, x1 + e, y1 + e, z1 + e);
+			this.overrideBlockTexture = 240 + stage;
+			renderStandardBlock(block, x, y, z);
+
+			// reset the block bound & texture
+			this.overrideBlockTexture = -1;
+			block.setBlockBounds(x0, y0, z0, x1, y1, z1);
+		}
+		 */
+
+		return result;
 	}
 
 	public boolean renderStandardBlockWithColorMultiplier(Block block, int var2, int var3, int var4, float var5, float var6, float var7) {

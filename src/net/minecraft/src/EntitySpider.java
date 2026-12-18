@@ -13,10 +13,9 @@ public class EntitySpider extends EntityMob {
 	}
 
 	protected Entity findPlayerToAttack() {
-		float var1 = this.getBrightness(1.0F);
-		if(var1 < 0.5F) {
-			double var2 = 16.0D;
-			return this.worldObj.getClosestPlayerToEntity(this, var2);
+		float brightness = this.getBrightness(1.0F);
+		if(brightness < 0.5F || this.shouldGetBloodmoonBuffs()) {
+			return this.worldObj.getClosestPlayerToEntity(this, this.viewRange, true);
 		} else {
 			return null;
 		}
@@ -35,8 +34,8 @@ public class EntitySpider extends EntityMob {
 	}
 
 	protected void attackEntity(Entity entity, float var2) {
-		float var3 = this.getBrightness(1.0F);
-		if(var3 > 0.5F && this.rand.nextInt(100) == 0) {
+		float brightness = this.getBrightness(1.0F);
+		if(brightness > 0.5F && !this.shouldGetBloodmoonBuffs() && this.rand.nextInt(100) == 0) {
 			this.entityToAttack = null;
 		} else if(var2 > 2.0F && var2 < 6.0F && this.rand.nextInt(10) == 0) {
 			if(this.onGround) {
