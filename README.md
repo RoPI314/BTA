@@ -1,4 +1,4 @@
-<h1 align="center">Better Than Alpha</h1>
+![Better Than Alpha Banner](images/banner.png)
 <p align="center">
   <a href="https://github.com/RoPI314/BTA/releases"><img src="https://img.shields.io/github/v/release/RoPI314/BTA?include_prereleases" alt="Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/RoPI314/BTA" alt="License" /></a>
