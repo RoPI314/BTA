@@ -30,7 +30,7 @@ public class InventoryCrafting implements IInventory {
 	}
 
 	public String getInvName() {
-		return "Crafting";
+		return Localization.get("gui.crafting");
 	}
 
 	public ItemStack decrStackSize(int var1, int var2) {

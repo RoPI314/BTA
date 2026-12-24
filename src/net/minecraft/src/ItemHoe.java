@@ -3,6 +3,7 @@ package net.minecraft.src;
 public class ItemHoe extends Item {
 	public ItemHoe(int var1, int var2) {
 		super(var1);
+		this.addTag("minecraft:hoe");
 		this.maxStackSize = 1;
 		this.maxDamage = 32 << var2;
 	}

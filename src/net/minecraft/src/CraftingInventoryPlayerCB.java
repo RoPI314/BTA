@@ -50,8 +50,8 @@ public class CraftingInventoryPlayerCB extends CraftingInventoryCB {
 	public void onCraftGuiClosed(EntityPlayer var1) {
 		super.onCraftGuiClosed(var1);
 
-		for(int var2 = 0; var2 < 9; ++var2) {
-			ItemStack var3 = this.craftMatrix.getStackInSlot(var2);
+		for(int i = 0; i < 9; ++i) {
+			ItemStack var3 = this.craftMatrix.getStackInSlot(i);
 			if(var3 != null) {
 				var1.dropPlayerItem(var3);
 			}

@@ -7,6 +7,7 @@ public class ItemChisel extends ItemTool {
 
 	public ItemChisel(int var1, int var2, float var3, Block[] var4) {
 		super(var1, var2, var3, mergeBlocks(var4));
+		this.addTag("bta:chisel");
 		this.effectiveBlocks = mergeBlocks(var4);
 		this.damageVsEntity = var2 + (int)var3;
 		this.efficiencyOnProperMaterial = var3 + 1.0F;

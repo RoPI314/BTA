@@ -24,9 +24,18 @@ public class GuiBrickOven extends GuiContainer {
 
 	}
 
+	@Override
+	protected boolean isShiftClickTarget(SlotInventory slot, ItemStack stack) {
+		if(slot.inventory != this.furnaceInventory) return false;
+
+		if(this.furnaceInventory.isSmeltable(stack)) return slot.slotIndex == 0;
+		if(this.furnaceInventory.isFuel(stack))      return slot.slotIndex == 1;
+		return false;
+	}
+
 	protected void drawGuiContainerForegroundLayer() {
-		this.fontRenderer.drawString("Brick Oven", 60, 6, 4210752);
-		this.fontRenderer.drawString("Inventory", 8, this.ySize - 96 + 2, 4210752);
+		this.fontRenderer.drawString(Localization.get("gui.brick_oven"), 60, 6, 4210752);
+		this.fontRenderer.drawString(Localization.get("gui.inventory"), 8, this.ySize - 96 + 2, 4210752);
 	}
 
 	public boolean blockActivated(World var1, int var2, int var3, int var4, EntityPlayer var5) {

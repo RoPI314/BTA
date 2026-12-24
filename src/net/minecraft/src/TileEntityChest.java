@@ -43,7 +43,7 @@ public class TileEntityChest extends TileEntity implements IInventory {
 	}
 
 	public String getInvName() {
-		return "Chest";
+		return Localization.get("gui.chest");
 	}
 
 	public void readFromNBT(NBTTagCompound var1) {

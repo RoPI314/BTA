@@ -347,15 +347,19 @@ public class EntityLiving extends Entity {
 			}
 
 			if(this.health <= 0) {
-				this.worldObj.playSoundAtEntity(this, this.getDeathSound(), this.getSoundVolume(), (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 1.0F);
+				this.worldObj.playSoundAtEntity(this, this.getDeathSound(), this.getSoundVolume(), this.getSoundPitch());
 				this.setDeathMessage(deathMessage);
 				this.onDeath(attacker);
 			} else {
-				this.worldObj.playSoundAtEntity(this, this.getHurtSound(), this.getSoundVolume(), (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 1.0F);
+				this.worldObj.playSoundAtEntity(this, this.getHurtSound(), this.getSoundVolume(), this.getSoundPitch());
 			}
 
 			return true;
 		}
+	}
+
+	protected float getSoundPitch() {
+		return (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 1.0F;
 	}
 
 	protected float getSoundVolume() {
@@ -374,20 +378,25 @@ public class EntityLiving extends Entity {
 		return "random.hurt";
 	}
 
+	protected boolean isWeapon(int itemID) {
+		Item item = Item.itemsList[itemID];
+		return (item instanceof ItemSword || item instanceof ItemTool)
+                && !(item instanceof ItemKnitting);
+	}
+
 	public void knockBack(Entity attacker, int damage, double x, double z) {
 		this.knockBackWithStrength(attacker, damage, x, z, 1);
 	}
 
 	public void knockBackWithStrength(Entity attacker, int damage, double x, double z, double strength) {
-
 		if (attacker instanceof EntityPlayer) {
 			strength = 1;
 			EntityPlayer player = (EntityPlayer)attacker;
 			ItemStack held = player.getCurrentEquippedItem();
-			boolean isWeapon = held != null
-					&& (held.getItem() instanceof ItemSword || held.getItem() instanceof ItemTool)
-					&& !(held.getItem() instanceof ItemKnitting);
-			if (!isWeapon) return;
+			if (held != null) {
+				Item item = held.getItem();
+				if (item != null && !isWeapon(item.shiftedIndex)) return;
+			}
 		}
 
 		float var7 = MathHelper.sqrt_double(x * x + z * z);
@@ -413,7 +422,7 @@ public class EntityLiving extends Entity {
 		this.dead = true;
 		int var2 = this.getDropItemId();
 		if(var2 > 0) {
-			int var3 = this.rand.nextInt(3);
+			int var3 = this.getDropItemCount();
 
 			for(int var4 = 0; var4 < var3; ++var4) {
 				this.dropItem(var2, 1);
@@ -426,8 +435,16 @@ public class EntityLiving extends Entity {
 		return this.getDropItemId(this.rand);
 	}
 
-	protected int getDropItemId(Random var1) {
+	protected int getDropItemCount() {
+		return this.getDropItemCount(this.rand);
+	}
+
+	protected int getDropItemId(Random random) {
 		return 0;
+	}
+
+	protected int getDropItemCount(Random random) {
+		return random.nextInt(3);
 	}
 
 	protected void fall(float var1) {

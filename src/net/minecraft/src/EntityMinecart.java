@@ -632,7 +632,7 @@ public class EntityMinecart extends Entity implements IInventory {
 	}
 
 	public String getInvName() {
-		return "Minecart";
+		return Localization.get("gui.minecart");
 	}
 
 	public int getInventoryStackLimit() {

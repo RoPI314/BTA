@@ -11,11 +11,12 @@ public class RecipesWeapons {
 		// Bone Club
 		craftingManager.addRecipe(new ItemStack(Item.boneClub, 1), new Object[]{"A", "A", Character.valueOf('A'), Item.bone});
 
-		for(int var2 = 0; var2 < this.recipeItems[0].length; ++var2) {
-			Object var3 = this.recipeItems[0][var2];
+		// Swords
+		for(int index = 0; index < this.recipeItems[0].length; ++index) {
+			Object var3 = this.recipeItems[0][index];
 
 			for(int var4 = 0; var4 < this.recipeItems.length - 1; ++var4) {
-				Item var5 = (Item)this.recipeItems[var4 + 1][var2];
+				Item var5 = (Item)this.recipeItems[var4 + 1][index];
 				craftingManager.addRecipe(new ItemStack(var5), new Object[]{this.recipePatterns[var4], Character.valueOf('#'), Item.stick, Character.valueOf('X'), var3});
 			}
 		}

@@ -20,6 +20,7 @@ public class ItemPickaxe extends ItemTool {
 
 	public ItemPickaxe(int itemID, int material) {
 		super(itemID, 2, (float)material, blocksEffectiveAgainst);
+		this.addTag("minecraft:pickaxe");
 		this.harvestLevel = material;
 	}
 

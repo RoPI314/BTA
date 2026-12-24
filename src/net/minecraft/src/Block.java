@@ -13,6 +13,7 @@ public class Block {
 	public static final StepSound soundGlassFootstep = new StepSoundGlass("stone", 1.0F, 1.0F);
 	public static final StepSound soundClothFootstep = new StepSound("cloth", 1.0F, 1.0F);
 	public static final StepSound soundSandFootstep = new StepSoundSand("sand", 1.0F, 1.0F);
+
 	public static final Block[] blocksList = new Block[256];
 	public static final boolean[] tickOnLoad = new boolean[256];
 	public static final boolean[] opaqueCubeLookup = new boolean[256];
@@ -20,26 +21,31 @@ public class Block {
 	public static final int[] lightOpacity = new int[256];
 	public static final boolean[] canBlockGrass = new boolean[256];
 	public static final int[] lightValue = new int[256];
-	public static final Block stone = (new BlockStone(1, 1, 0)).setHardness(8.0F).setResistance(10.0F).setStepSound(soundStoneFootstep);
-	public static final BlockGrass grass = (BlockGrass)(new BlockGrass(2)).setHardness(1.2F).setStepSound(soundGrassFootstep);
-	public static final Block dirt = (new BlockDirt(3, 2)).setHardness(1.0F).setStepSound(soundGravelFootstep);
-	public static final Block cobblestone = (new Block(4, 16, Material.rock)).setHardness(7.0F).setResistance(10.0F).setStepSound(soundStoneFootstep);
-	public static final Block planks = (new Block(5, 4, Material.wood)).setHardness(3.2F).setResistance(5.0F).setStepSound(soundWoodFootstep);
-	public static final Block sapling = (new BlockSapling(6, 15)).setHardness(0.0F).setStepSound(soundGrassFootstep);
-	public static final Block bedrock = (new Block(7, 17, Material.rock)).setHardness(-1.0F).setResistance(6000000.0F).setStepSound(soundStoneFootstep);
-	public static final Block waterMoving = (new BlockFlowing(8, Material.water)).setHardness(100.0F).setLightOpacity(3);
-	public static final Block waterStill = (new BlockStationary(9, Material.water)).setHardness(100.0F).setLightOpacity(3);
-	public static final Block lavaMoving = (new BlockFlowing(10, Material.lava)).setHardness(0.0F).setLightValue(1.0F).setLightOpacity(255);
-	public static final Block lavaStill = (new BlockStationary(11, Material.lava)).setHardness(100.0F).setLightValue(1.0F).setLightOpacity(255);
-	public static final Block sand = (new BlockSand(12, 18, 106)).setHardness(1.0F).setStepSound(soundSandFootstep);
-	public static final Block gravel = (new BlockGravel(13, 19, 107)).setHardness(1.2F).setStepSound(soundGravelFootstep);
-	public static final Block oreGold = (new BlockOre(14, 202)).setHardness(3.0F).setResistance(5.0F).setStepSound(soundStoneFootstep);
-	public static final Block oreIron = (new BlockChiseledOre(15, 186)).setHardness(10.0F).setResistance(6.0F).setStepSound(soundStoneFootstep);
-	public static final Block oreCoal = (new BlockChiseledOre(16, 170)).setHardness(9.0F).setResistance(5.0F).setStepSound(soundStoneFootstep);
-	public static final Block wood = (new BlockLog(17, 20)).setHardness(3.2F).setStepSound(soundWoodFootstep);
-	public static final BlockLeaves leaves = (BlockLeaves)(new BlockLeaves(18, 52)).setHardness(0.2F).setLightOpacity(1).setStepSound(soundGrassFootstep);
-	public static final Block sponge = (new BlockSponge(19)).setHardness(0.6F).setStepSound(soundGrassFootstep);
-	public static final Block glass = (new BlockGlass(20, 49, Material.glass, false)).setHardness(0.3F).setStepSound(soundGlassFootstep);
+
+	public static final Block stone = (new BlockStone(1, 1, 0)).setHardness(8.0F).setResistance(10.0F).setStepSound(soundStoneFootstep).setBlockName("stone");
+	public static final BlockGrass grass = (BlockGrass)(new BlockGrass(2)).setHardness(1.2F).setStepSound(soundGrassFootstep).setBlockName("grass");
+	public static final Block dirt = (new BlockDirt(3, 2)).setHardness(1.0F).setStepSound(soundGravelFootstep).setBlockName("dirt");
+	public static final Block cobblestone = (new Block(4, 16, Material.rock)).setHardness(7.0F).setResistance(10.0F).setStepSound(soundStoneFootstep).setBlockName("cobblestone");
+	public static final Block planks = (new Block(5, 4, Material.wood)).setHardness(3.2F).setResistance(5.0F).setStepSound(soundWoodFootstep).setBlockName("planks");
+	public static final Block sapling = (new BlockSapling(6, 15)).setHardness(0.0F).setStepSound(soundGrassFootstep).setBlockName("sapling");
+	public static final Block bedrock = (new Block(7, 17, Material.rock)).setHardness(-1.0F).setResistance(6000000.0F).setStepSound(soundStoneFootstep).setBlockName("bedrock");
+
+	public static final Block waterMoving = (new BlockFlowing(8, Material.water)).setHardness(100.0F).setLightOpacity(3).setBlockName("water_moving");
+	public static final Block waterStill = (new BlockStationary(9, Material.water)).setHardness(100.0F).setLightOpacity(3).setBlockName("water_still");
+	public static final Block lavaMoving = (new BlockFlowing(10, Material.lava)).setHardness(0.0F).setLightValue(1.0F).setLightOpacity(255).setBlockName("lava_moving");
+	public static final Block lavaStill = (new BlockStationary(11, Material.lava)).setHardness(100.0F).setLightValue(1.0F).setLightOpacity(255).setBlockName("lava_still");
+
+	public static final Block sand = (new BlockSand(12, 18, 106)).setHardness(1.0F).setStepSound(soundSandFootstep).setBlockName("sand");
+	public static final Block gravel = (new BlockGravel(13, 19, 107)).setHardness(1.2F).setStepSound(soundGravelFootstep).setBlockName("gravel");
+
+	public static final Block oreGold = (new BlockOre(14, 202)).setHardness(3.0F).setResistance(5.0F).setStepSound(soundStoneFootstep).setBlockName("ore_gold");
+	public static final Block oreIron = (new BlockChiseledOre(15, 186)).setHardness(10.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setBlockName("ore_iron");
+	public static final Block oreCoal = (new BlockChiseledOre(16, 170)).setHardness(9.0F).setResistance(5.0F).setStepSound(soundStoneFootstep).setBlockName("ore_coal");
+
+	public static final Block wood = (new BlockLog(17, 20)).setHardness(3.2F).setStepSound(soundWoodFootstep).setBlockName("wood");
+	public static final BlockLeaves leaves = (BlockLeaves)(new BlockLeaves(18, 52)).setHardness(0.2F).setLightOpacity(1).setStepSound(soundGrassFootstep).setBlockName("leaves");
+	public static final Block sponge = (new BlockSponge(19)).setHardness(0.6F).setStepSound(soundGrassFootstep).setBlockName("sponge");
+	public static final Block glass = (new BlockGlass(20, 49, Material.glass, false)).setHardness(0.3F).setStepSound(soundGlassFootstep).setBlockName("glass");
 
 	public static final Block clothRed = null;
 	public static final Block clothOrange = null;
@@ -55,97 +61,98 @@ public class Block {
 	public static final Block clothMagenta = null;
 	public static final Block clothRose = null;
 	public static final Block clothDarkGray = null;
-	public static final Block cloth = (new Block(35, 64, Material.cloth)).setHardness(0.8F).setStepSound(soundClothFootstep);
+	public static final Block cloth = (new Block(35, 64, Material.cloth)).setHardness(0.8F).setStepSound(soundClothFootstep).setBlockName("cloth");
 	public static final Block clothWhite = null;
 
-	public static final BlockFlower plantYellow = (BlockFlower)(new BlockFlower(37, 13)).setHardness(0.0F).setStepSound(soundGrassFootstep);
-	public static final BlockFlower plantRed = (BlockFlower)(new BlockFlower(38, 12)).setHardness(0.0F).setStepSound(soundGrassFootstep);
-	public static final BlockFlower mushroomBrown = (BlockFlower)(new BlockMushroom(39, 29)).setHardness(0.0F).setStepSound(soundGrassFootstep).setLightValue(2.0F / 16.0F);
-	public static final BlockFlower mushroomRed = (BlockFlower)(new BlockMushroom(40, 28)).setHardness(0.0F).setStepSound(soundGrassFootstep);
-	public static final Block blockGold = (new BlockOreBlock(41, 39)).setHardness(3.0F).setResistance(10.0F).setStepSound(soundMetalFootstep);
-	public static final Block blockSteel = (new BlockOreBlock(42, 38)).setHardness(5.0F).setResistance(10.0F).setStepSound(soundMetalFootstep);
-	public static final Block stairDouble = (new BlockStep(43, true)).setHardness(2.0F).setResistance(10.0F).setStepSound(soundStoneFootstep);
-	public static final Block stairSingle = (new BlockStep(44, false)).setHardness(2.0F).setResistance(10.0F).setStepSound(soundStoneFootstep);
-	public static final Block brick = (new Block(45, 7, Material.rock)).setHardness(2.0F).setResistance(10.0F).setStepSound(soundStoneFootstep);
-	public static final Block tnt = (new BlockTNT(46, 8)).setHardness(0.0F).setStepSound(soundGrassFootstep);
-	public static final Block bookshelf = (new BlockBookshelf(47, 35)).setHardness(1.5F).setStepSound(soundWoodFootstep);
-	public static final Block cobblestoneMossy = (new Block(48, 36, Material.rock)).setHardness(2.0F).setResistance(10.0F).setStepSound(soundStoneFootstep);
-	public static final Block obsidian = (new BlockObsidian(49, 37)).setHardness(10.0F).setResistance(2000.0F).setStepSound(soundStoneFootstep);
-	public static final Block torch = (new BlockTorch(50, 80, true)).setHardness(0.0F).setLightValue(15.0F / 16.0F).setStepSound(soundWoodFootstep);
-	public static final BlockFire fire = (BlockFire)(new BlockFire(51, 31, true)).setHardness(0.0F).setLightValue(1.0F).setStepSound(soundWoodFootstep);
-	public static final Block mobSpawner = (new BlockMobSpawner(52, 65)).setHardness(5.0F).setStepSound(soundMetalFootstep);
-	public static final Block stairCompactWood = new BlockStairs(53, planks);
-	public static final Block chest = (new BlockChest(54)).setHardness(2.5F).setStepSound(soundWoodFootstep);
-	public static final Block redstoneWire = (new BlockRedstoneWire(55, 84)).setHardness(0.0F).setStepSound(soundPowderFootstep);
-	public static final Block oreDiamond = (new BlockOre(56, 218)).setHardness(3.0F).setResistance(5.0F).setStepSound(soundStoneFootstep);
-	public static final Block blockDiamond = (new BlockOreBlock(57, 218)).setHardness(5.0F).setResistance(10.0F).setStepSound(soundMetalFootstep);
-	public static final Block workbench = (new BlockWorkbench(58)).setHardness(3200000.0F).setStepSound(soundWoodFootstep);
-	public static final Block crops = (new BlockCrops(59, 88)).setHardness(0.0F).setStepSound(soundGrassFootstep);
-	public static final Block tilledField = (new BlockFarmland(60)).setHardness(0.6F).setStepSound(soundGravelFootstep);
-	public static final Block stoneOvenIdle = (new BlockFurnace(61, false)).setHardness(3.5F).setStepSound(soundStoneFootstep);
-	public static final Block stoneOvenActive = (new BlockFurnace(62, true)).setHardness(3.5F).setStepSound(soundStoneFootstep).setLightValue(14.0F / 16.0F);
-	public static final Block signStanding = (new BlockSign(63, TileEntitySign.class, true)).setHardness(1.0F).setStepSound(soundWoodFootstep);
-	public static final Block doorWood = (new BlockDoor(64, Material.wood)).setHardness(3.2F).setStepSound(soundWoodFootstep);
-	public static final Block ladder = (new BlockLadder(65, 83)).setHardness(1.5F).setStepSound(soundWoodFootstep);
-	public static final Block minecartTrack = (new BlockMinecartTrack(66, 128)).setHardness(0.7F).setStepSound(soundMetalFootstep);
-	public static final Block stairCompactStone = new BlockStairs(67, cobblestone);
-	public static final Block signWall = (new BlockSign(68, TileEntitySign.class, false)).setHardness(1.0F).setStepSound(soundWoodFootstep);
-	public static final Block lever = (new BlockLever(69, 113)).setHardness(0.5F).setStepSound(soundWoodFootstep);
-	public static final Block pressurePlateStone = (new BlockPressurePlate(70, stone.blockIndexInTexture, EnumMobType.mobs)).setHardness(0.5F).setStepSound(soundStoneFootstep);
-	public static final Block doorSteel = (new BlockDoor(71, Material.iron)).setHardness(5.0F).setStepSound(soundMetalFootstep);
-	public static final Block pressurePlateWood = (new BlockPressurePlate(72, planks.blockIndexInTexture, EnumMobType.everything)).setHardness(3.2F).setStepSound(soundWoodFootstep);
-	public static final Block oreRedstone = (new BlockRedstoneOre(73, 234, false)).setHardness(3.0F).setResistance(5.0F).setStepSound(soundStoneFootstep);
-	public static final Block oreRedstoneGlowing = (new BlockRedstoneOre(74, 234, true)).setLightValue(10.0F / 16.0F).setHardness(3.0F).setResistance(5.0F).setStepSound(soundStoneFootstep);
-	public static final Block torchRedstoneIdle = (new BlockRedstoneTorch(75, 115, false)).setHardness(0.0F).setStepSound(soundWoodFootstep);
-	public static final Block torchRedstoneActive = (new BlockRedstoneTorch(76, 99, true)).setHardness(0.0F).setLightValue(0.5F).setStepSound(soundWoodFootstep);
-	public static final Block button = (new BlockButton(77, stone.blockIndexInTexture)).setHardness(1.0F).setStepSound(soundStoneFootstep);
-	public static final Block snow = (new BlockSnow(78, 66)).setHardness(0.1F).setStepSound(soundClothFootstep);
-	public static final Block ice = (new BlockIce(79, 67)).setHardness(0.5F).setLightOpacity(3).setStepSound(soundGlassFootstep);
-	public static final Block blockSnow = (new BlockSnowBlock(80, 66)).setHardness(0.2F).setStepSound(soundClothFootstep);
-	public static final Block cactus = (new BlockCactus(81, 70)).setHardness(0.4F).setStepSound(soundClothFootstep);
-	public static final Block blockClay = (new BlockClay(82, 72)).setHardness(0.6F).setStepSound(soundGravelFootstep);
-	public static final Block reed = (new BlockReed(83, 73)).setHardness(0.0F).setStepSound(soundGrassFootstep);
-	public static final Block jukebox = (new BlockJukeBox(84, 74)).setHardness(2.0F).setResistance(10.0F).setStepSound(soundStoneFootstep);
-	public static final Block fence = (new BlockFence(85, 4)).setHardness(3.2F).setResistance(5.0F).setStepSound(soundWoodFootstep);
-	public static final Block strippedLog = (new BlockStrippedLog(88)).setHardness(3.2F).setStepSound(soundWoodFootstep);public static final Block stump = (new BlockStump(101, 76)).setHardness(3200000.0F).setStepSound(soundWoodFootstep);
+	public static final BlockFlower plantYellow = (BlockFlower)(new BlockFlower(37, 13)).setHardness(0.0F).setStepSound(soundGrassFootstep).setBlockName("plant_yellow");
+	public static final BlockFlower plantRed = (BlockFlower)(new BlockFlower(38, 12)).setHardness(0.0F).setStepSound(soundGrassFootstep).setBlockName("plant_red");
+	public static final BlockFlower mushroomBrown = (BlockFlower)(new BlockMushroom(39, 29)).setHardness(0.0F).setStepSound(soundGrassFootstep).setLightValue(2.0F / 16.0F).setBlockName("mushroom_brown");
+	public static final BlockFlower mushroomRed = (BlockFlower)(new BlockMushroom(40, 28)).setHardness(0.0F).setStepSound(soundGrassFootstep).setBlockName("mushroom_red");
+	public static final Block blockGold = (new BlockOreBlock(41, 39)).setHardness(3.0F).setResistance(10.0F).setStepSound(soundMetalFootstep).setBlockName("block_gold");
+	public static final Block blockSteel = (new BlockOreBlock(42, 38)).setHardness(5.0F).setResistance(10.0F).setStepSound(soundMetalFootstep).setBlockName("block_steel");
+	public static final Block stairDouble = (new BlockStep(43, true)).setHardness(2.0F).setResistance(10.0F).setStepSound(soundStoneFootstep).setBlockName("stair_double");
+	public static final Block stairSingle = (new BlockStep(44, false)).setHardness(2.0F).setResistance(10.0F).setStepSound(soundStoneFootstep).setBlockName("stair_single");
+	public static final Block brick = (new Block(45, 7, Material.rock)).setHardness(2.0F).setResistance(10.0F).setStepSound(soundStoneFootstep).setBlockName("brick");
+	public static final Block tnt = (new BlockTNT(46, 8)).setHardness(0.0F).setStepSound(soundGrassFootstep).setBlockName("tnt");
+	public static final Block bookshelf = (new BlockBookshelf(47, 35)).setHardness(1.5F).setStepSound(soundWoodFootstep).setBlockName("bookshelf");
+	public static final Block cobblestoneMossy = (new Block(48, 36, Material.rock)).setHardness(2.0F).setResistance(10.0F).setStepSound(soundStoneFootstep).setBlockName("cobblestone_mossy");
+	public static final Block obsidian = (new BlockObsidian(49, 37)).setHardness(10.0F).setResistance(2000.0F).setStepSound(soundStoneFootstep).setBlockName("obsidian");
+	public static final Block torch = (new BlockTorch(50, 80, true)).setHardness(0.0F).setLightValue(15.0F / 16.0F).setStepSound(soundWoodFootstep).setBlockName("torch");
+	public static final BlockFire fire = (BlockFire)(new BlockFire(51, 31, true)).setHardness(0.0F).setLightValue(1.0F).setStepSound(soundWoodFootstep).setBlockName("fire");
+	public static final Block mobSpawner = (new BlockMobSpawner(52, 65)).setHardness(5.0F).setStepSound(soundMetalFootstep).setBlockName("mob_spawner");
+	public static final Block stairCompactWood = new BlockStairs(53, planks).setBlockName("stair_compact_wood");
+	public static final Block chest = (new BlockChest(54)).setHardness(2.5F).setStepSound(soundWoodFootstep).setBlockName("chest");
+	public static final Block redstoneWire = (new BlockRedstoneWire(55, 84)).setHardness(0.0F).setStepSound(soundPowderFootstep).setBlockName("redstone_wire");
+	public static final Block oreDiamond = (new BlockOre(56, 218)).setHardness(3.0F).setResistance(5.0F).setStepSound(soundStoneFootstep).setBlockName("ore_diamond");
+	public static final Block blockDiamond = (new BlockOreBlock(57, 40)).setHardness(5.0F).setResistance(10.0F).setStepSound(soundMetalFootstep).setBlockName("block_diamond");
+	public static final Block workbench = (new BlockWorkbench(58)).setHardness(3200000.0F).setStepSound(soundWoodFootstep).setBlockName("workbench");
+	public static final Block crops = (new BlockCrops(59, 88)).setHardness(0.0F).setStepSound(soundGrassFootstep).setBlockName("crops");
+	public static final Block tilledField = (new BlockFarmland(60)).setHardness(0.6F).setStepSound(soundGravelFootstep).setBlockName("tilled_field");
+	public static final Block stoneOvenIdle = (new BlockFurnace(61, false)).setHardness(3.5F).setStepSound(soundStoneFootstep).setBlockName("stone_oven_idle");
+	public static final Block stoneOvenActive = (new BlockFurnace(62, true)).setHardness(3.5F).setStepSound(soundStoneFootstep).setLightValue(14.0F / 16.0F).setBlockName("stone_oven_active");
+	public static final Block signStanding = (new BlockSign(63, TileEntitySign.class, true)).setHardness(1.0F).setStepSound(soundWoodFootstep).setBlockName("sign_standing");
+	public static final Block doorWood = (new BlockDoor(64, Material.wood)).setHardness(3.2F).setStepSound(soundWoodFootstep).setBlockName("door_wood");
+	public static final Block ladder = (new BlockLadder(65, 83)).setHardness(1.5F).setStepSound(soundWoodFootstep).setBlockName("ladder");
+	public static final Block minecartTrack = (new BlockMinecartTrack(66, 128)).setHardness(0.7F).setStepSound(soundMetalFootstep).setBlockName("minecart_track");
+	public static final Block stairCompactStone = new BlockStairs(67, cobblestone).setBlockName("stair_compact_stone");
+	public static final Block signWall = (new BlockSign(68, TileEntitySign.class, false)).setHardness(1.0F).setStepSound(soundWoodFootstep).setBlockName("sign_wall");
+	public static final Block lever = (new BlockLever(69, 113)).setHardness(0.5F).setStepSound(soundWoodFootstep).setBlockName("lever");
+	public static final Block pressurePlateStone = (new BlockPressurePlate(70, stone.blockIndexInTexture, EnumMobType.mobs)).setHardness(0.5F).setStepSound(soundStoneFootstep).setBlockName("pressure_plate_stone");
+	public static final Block doorSteel = (new BlockDoor(71, Material.iron)).setHardness(5.0F).setStepSound(soundMetalFootstep).setBlockName("door_steel");
+	public static final Block pressurePlateWood = (new BlockPressurePlate(72, planks.blockIndexInTexture, EnumMobType.everything)).setHardness(3.2F).setStepSound(soundWoodFootstep).setBlockName("pressure_plate_wood");
+	public static final Block oreRedstone = (new BlockRedstoneOre(73, 234, false)).setHardness(3.0F).setResistance(5.0F).setStepSound(soundStoneFootstep).setBlockName("ore_redstone");
+	public static final Block oreRedstoneGlowing = (new BlockRedstoneOre(74, 234, true)).setLightValue(10.0F / 16.0F).setHardness(3.0F).setResistance(5.0F).setStepSound(soundStoneFootstep).setBlockName("ore_redstone_glowing");
+	public static final Block torchRedstoneIdle = (new BlockRedstoneTorch(75, 115, false)).setHardness(0.0F).setStepSound(soundWoodFootstep).setBlockName("torch_redstone_idle");
+	public static final Block torchRedstoneActive = (new BlockRedstoneTorch(76, 99, true)).setHardness(0.0F).setLightValue(0.5F).setStepSound(soundWoodFootstep).setBlockName("torch_redstone_active");
+	public static final Block button = (new BlockButton(77, stone.blockIndexInTexture)).setHardness(1.0F).setStepSound(soundStoneFootstep).setBlockName("button");
+	public static final Block snow = (new BlockSnow(78, 66)).setHardness(0.1F).setStepSound(soundClothFootstep).setBlockName("snow");
+	public static final Block ice = (new BlockIce(79, 67)).setHardness(0.5F).setLightOpacity(3).setStepSound(soundGlassFootstep).setBlockName("ice");
+	public static final Block blockSnow = (new BlockSnowBlock(80, 66)).setHardness(0.2F).setStepSound(soundClothFootstep).setBlockName("block_snow");
+	public static final Block cactus = (new BlockCactus(81, 70)).setHardness(0.4F).setStepSound(soundClothFootstep).setBlockName("cactus");
+	public static final Block blockClay = (new BlockClay(82, 72)).setHardness(0.6F).setStepSound(soundGravelFootstep).setBlockName("block_clay");
+	public static final Block reed = (new BlockReed(83, 73)).setHardness(0.0F).setStepSound(soundGrassFootstep).setBlockName("reed");
+	public static final Block jukebox = (new BlockJukeBox(84, 74)).setHardness(2.0F).setResistance(10.0F).setStepSound(soundStoneFootstep).setBlockName("jukebox");
+	public static final Block fence = (new BlockFence(85, 4)).setHardness(3.2F).setResistance(5.0F).setStepSound(soundWoodFootstep).setBlockName("fence");
+	public static final Block strippedLog = (new BlockStrippedLog(88)).setHardness(3.2F).setStepSound(soundWoodFootstep).setBlockName("stripped_log");
+	public static final Block stump = (new BlockStump(101, 76)).setHardness(3200000.0F).setStepSound(soundWoodFootstep).setBlockName("stump");
 
-	public static final Block clayOre = (new BlockClayOre(90, 123)).setHardness(0.6F).setStepSound(soundGravelFootstep);
+	public static final Block clayOre = (new BlockClayOre(90, 123)).setHardness(0.6F).setStepSound(soundGravelFootstep).setBlockName("clay_ore");
 
-	public static final Block looseDirt = (new BlockLooseDirt(104, 102, 105)).setHardness(1.0F).setStepSound(soundGravelFootstep);
-	public static final Block looseDirtStep = (new BlockLooseDirtStep(105, 102, looseDirt.blockID)).setHardness(1.0F).setStepSound(soundGravelFootstep);
-	public static final Block sandStep = (new BlockSandStep(106, 18, sand.blockID)).setHardness(1.0F).setStepSound(soundGravelFootstep);
-	public static final Block gravelStep = (new BlockGravelStep(107, 19, gravel.blockID)).setHardness(1.0F).setStepSound(soundGravelFootstep);
+	public static final Block looseDirt = (new BlockLooseDirt(104, 102, 105)).setHardness(1.0F).setStepSound(soundGravelFootstep).setBlockName("loose_dirt");
+	public static final Block looseDirtStep = (new BlockLooseDirtStep(105, 102, looseDirt.blockID)).setHardness(1.0F).setStepSound(soundGravelFootstep).setBlockName("loose_dirt_step");
+	public static final Block sandStep = (new BlockSandStep(106, 18, sand.blockID)).setHardness(1.0F).setStepSound(soundGravelFootstep).setBlockName("sand_step");
+	public static final Block gravelStep = (new BlockGravelStep(107, 19, gravel.blockID)).setHardness(1.0F).setStepSound(soundGravelFootstep).setBlockName("gravel_step");
 
-	public static final Block clayBrick = (new BlockClayBrick(108, 72, false)).setHardness(0.0F).setStepSound(soundGravelFootstep);
-	public static final Block driedBrick = (new BlockClayBrick(109, 107, true)).setHardness(0.0F).setStepSound(soundStoneFootstep);
-	public static final Block looseBrick = (new BlockLooseBrick(110, 108, 111)).setHardness(3.0F).setStepSound(soundStoneFootstep);
-	public static final Block looseBrickStep = (new BlockLooseBrickStep(111, 108, looseBrick.blockID)).setHardness(3.0F).setStepSound(soundStoneFootstep);
-	public static final Block brickOvenIdle = (new BlockBrickOven(112, false)).setHardness(5.0F).setStepSound(soundStoneFootstep);
-	public static final Block brickOvenActive = (new BlockBrickOven(113, true)).setHardness(5.0F).setStepSound(soundStoneFootstep).setLightValue(14.0F / 16.0F);
-	public static final Block unlitTorch = (new BlockTorch(114, 80, false)).setHardness(0.0F).setStepSound(soundWoodFootstep);
-	public static final BlockFire permanentFire = (BlockFire)(new BlockFire(115, 31, false)).setHardness(0.0F).setLightValue(1.0F).setStepSound(soundWoodFootstep);
-	public static final Block reedRoots = (new BlockReed(120, 111)).setHardness(0.2F).setStepSound(soundGrassFootstep);
+	public static final Block clayBrick = (new BlockClayBrick(108, 72, false)).setHardness(0.0F).setStepSound(soundGravelFootstep).setBlockName("clay_brick");
+	public static final Block driedBrick = (new BlockClayBrick(109, 107, true)).setHardness(0.0F).setStepSound(soundStoneFootstep).setBlockName("dried_brick");
+	public static final Block looseBrick = (new BlockLooseBrick(110, 108, 111)).setHardness(3.0F).setStepSound(soundStoneFootstep).setBlockName("loose_brick");
+	public static final Block looseBrickStep = (new BlockLooseBrickStep(111, 108, looseBrick.blockID)).setHardness(3.0F).setStepSound(soundStoneFootstep).setBlockName("loose_brick_step");
+	public static final Block brickOvenIdle = (new BlockBrickOven(112, false)).setHardness(5.0F).setStepSound(soundStoneFootstep).setBlockName("brick_oven_idle");
+	public static final Block brickOvenActive = (new BlockBrickOven(113, true)).setHardness(5.0F).setStepSound(soundStoneFootstep).setLightValue(14.0F / 16.0F).setBlockName("brick_oven_active");
+	public static final Block unlitTorch = (new BlockTorch(114, 80, false)).setHardness(0.0F).setStepSound(soundWoodFootstep).setBlockName("unlit_torch");
+	public static final BlockFire permanentFire = (BlockFire)(new BlockFire(115, 31, false)).setHardness(0.0F).setLightValue(1.0F).setStepSound(soundWoodFootstep).setBlockName("permanent_fire");
+	public static final Block reedRoots = (new BlockReed(120, 111)).setHardness(0.2F).setStepSound(soundGrassFootstep).setBlockName("reed_roots");
 
-	public static final Block deepslate = (new BlockStone(201, 232, 1)).setHardness(16.0F).setResistance(20.0F).setStepSound(soundStoneFootstep);
-	public static final Block blackstone = (new BlockStone(202, 233, 2)).setHardness(32.0F).setResistance(40.0F).setStepSound(soundStoneFootstep);
+	public static final Block deepslate = (new BlockStone(201, 232, 1)).setHardness(16.0F).setResistance(20.0F).setStepSound(soundStoneFootstep).setBlockName("deepslate");
+	public static final Block blackstone = (new BlockStone(202, 233, 2)).setHardness(32.0F).setResistance(40.0F).setStepSound(soundStoneFootstep).setBlockName("blackstone");
 
-	public static final Block weakStone = (new BlockWeakStone(203, 224, 0)).setHardness(8.0F).setResistance(10.0F).setStepSound(soundStoneFootstep);
-	public static final Block weakDeepslate = (new BlockWeakStone(204, 224, 1)).setHardness(16.0F).setResistance(20.0F).setStepSound(soundStoneFootstep);
-	public static final Block weakBlackstone = (new BlockWeakStone(205, 224, 2)).setHardness(32.0F).setResistance(40.0F).setStepSound(soundStoneFootstep);
+	public static final Block weakStone = (new BlockWeakStone(203, 224, 0)).setHardness(8.0F).setResistance(10.0F).setStepSound(soundStoneFootstep).setBlockName("weak_stone");
+	public static final Block weakDeepslate = (new BlockWeakStone(204, 224, 1)).setHardness(16.0F).setResistance(20.0F).setStepSound(soundStoneFootstep).setBlockName("weak_deepslate");
+	public static final Block weakBlackstone = (new BlockWeakStone(205, 224, 2)).setHardness(32.0F).setResistance(40.0F).setStepSound(soundStoneFootstep).setBlockName("weak_blackstone");
 
-	public static final Block oreCoalDeepslate = (new BlockOre(206, 170, 1, oreCoal.blockID)).setHardness(18.0F).setResistance(20.0F).setStepSound(soundStoneFootstep);
-	public static final Block oreCoalBlackstone = (new BlockOre(207, 170, 2, oreCoal.blockID)).setHardness(36.0F).setResistance(40.0F).setStepSound(soundStoneFootstep);
-	public static final Block oreIronDeepslate = (new BlockOre(208, 186, 1, oreIron.blockID)).setHardness(20.0F).setResistance(20.0F).setStepSound(soundStoneFootstep);
-	public static final Block oreIronBlackstone = (new BlockOre(209, 186, 2, oreIron.blockID)).setHardness(40.0F).setResistance(40.0F).setStepSound(soundStoneFootstep);
-	public static final Block oreGoldDeepslate = (new BlockOre(210, 202, 1, oreGold.blockID)).setHardness(6.0F).setResistance(20.0F).setStepSound(soundStoneFootstep);
-	public static final Block oreGoldBlackstone = (new BlockOre(211, 202, 2, oreGold.blockID)).setHardness(12.0F).setResistance(40.0F).setStepSound(soundStoneFootstep);
-	public static final Block oreDiamondDeepslate = (new BlockOre(212, 218, 1, oreDiamond.blockID)).setHardness(40.0F).setResistance(20.0F).setStepSound(soundStoneFootstep);
-	public static final Block oreDiamondBlackstone = (new BlockOre(213, 218, 2, oreDiamond.blockID)).setHardness(80.0F).setResistance(40.0F).setStepSound(soundStoneFootstep);
+	public static final Block oreCoalDeepslate = (new BlockOre(206, 170, 1, oreCoal.blockID)).setHardness(18.0F).setResistance(20.0F).setStepSound(soundStoneFootstep).setBlockName("ore_coal_deepslate");
+	public static final Block oreCoalBlackstone = (new BlockOre(207, 170, 2, oreCoal.blockID)).setHardness(36.0F).setResistance(40.0F).setStepSound(soundStoneFootstep).setBlockName("ore_coal_blackstone");
+	public static final Block oreIronDeepslate = (new BlockOre(208, 186, 1, oreIron.blockID)).setHardness(20.0F).setResistance(20.0F).setStepSound(soundStoneFootstep).setBlockName("ore_iron_deepslate");
+	public static final Block oreIronBlackstone = (new BlockOre(209, 186, 2, oreIron.blockID)).setHardness(40.0F).setResistance(40.0F).setStepSound(soundStoneFootstep).setBlockName("ore_iron_blackstone");
+	public static final Block oreGoldDeepslate = (new BlockOre(210, 202, 1, oreGold.blockID)).setHardness(6.0F).setResistance(20.0F).setStepSound(soundStoneFootstep).setBlockName("ore_gold_deepslate");
+	public static final Block oreGoldBlackstone = (new BlockOre(211, 202, 2, oreGold.blockID)).setHardness(12.0F).setResistance(40.0F).setStepSound(soundStoneFootstep).setBlockName("ore_gold_blackstone");
+	public static final Block oreDiamondDeepslate = (new BlockOre(212, 218, 1, oreDiamond.blockID)).setHardness(40.0F).setResistance(20.0F).setStepSound(soundStoneFootstep).setBlockName("ore_diamond_deepslate");
+	public static final Block oreDiamondBlackstone = (new BlockOre(213, 218, 2, oreDiamond.blockID)).setHardness(80.0F).setResistance(40.0F).setStepSound(soundStoneFootstep).setBlockName("ore_diamond_blackstone");
 
-	public static final Block oreRedstoneDeepslate = (new BlockRedstoneOre(214, 234, false, 1)).setHardness(6.0F).setResistance(20.0F).setStepSound(soundStoneFootstep);
-	public static final Block oreRedstoneDeepslateGlowing = (new BlockRedstoneOre(215, 234, true, 1)).setLightValue(10.0F / 16.0F).setHardness(6.0F).setResistance(20.0F).setStepSound(soundStoneFootstep);
-	public static final Block oreRedstoneBlackstone = (new BlockRedstoneOre(216, 234, false, 2)).setHardness(12.0F).setResistance(40.0F).setStepSound(soundStoneFootstep);
-	public static final Block oreRedstoneBlackstoneGlowing = (new BlockRedstoneOre(217, 234, true, 2)).setLightValue(10.0F / 16.0F).setHardness(12.0F).setResistance(40.0F).setStepSound(soundStoneFootstep);
+	public static final Block oreRedstoneDeepslate = (new BlockRedstoneOre(214, 234, false, 1)).setHardness(6.0F).setResistance(20.0F).setStepSound(soundStoneFootstep).setBlockName("ore_redstone_deepslate");
+	public static final Block oreRedstoneDeepslateGlowing = (new BlockRedstoneOre(215, 234, true, 1)).setLightValue(10.0F / 16.0F).setHardness(6.0F).setResistance(20.0F).setStepSound(soundStoneFootstep).setBlockName("ore_redstone_deepslate_glowing");
+	public static final Block oreRedstoneBlackstone = (new BlockRedstoneOre(216, 234, false, 2)).setHardness(12.0F).setResistance(40.0F).setStepSound(soundStoneFootstep).setBlockName("ore_redstone_blackstone");
+	public static final Block oreRedstoneBlackstoneGlowing = (new BlockRedstoneOre(217, 234, true, 2)).setLightValue(10.0F / 16.0F).setHardness(12.0F).setResistance(40.0F).setStepSound(soundStoneFootstep).setBlockName("ore_redstone_blackstone_glowing");
 
 	public int blockIndexInTexture;
 	public final int blockID;
@@ -160,6 +167,7 @@ public class Block {
 	public StepSound stepSound;
 	public float blockParticleGravity;
 	public final Material material;
+	private String blockName;
 	public float slipperiness;
 
 	protected Block(int blockID, Material material) {
@@ -203,6 +211,25 @@ public class Block {
 	protected Block setResistance(float resistance) {
 		this.resistance = resistance * 3.0F;
 		return this;
+	}
+
+	public Block setBlockName(String name) {
+		this.blockName = name;
+		return this;
+	}
+
+	public String getBlockName() {
+		return this.blockName;
+	}
+
+	public String getDisplayName() {
+		if (this.blockName == null) return "Unnamed block #" + this.blockID;
+		return Localization.get("tile." + this.blockName + ".name");
+	}
+
+	public String getDescription() {
+		String key = "tile." + this.blockName + ".desc";
+		return Localization.has(key) ? Localization.get(key) : null;
 	}
 
 	private boolean getCanBlockGrass() {

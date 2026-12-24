@@ -139,8 +139,13 @@ public class EntityPlayer extends EntityLiving {
 		if(this.username.equals("Notch")) {
 			this.dropPlayerItemWithRandomChoice(new ItemStack(Item.appleRed, 1), true);
 		}
+
+		// teehee
 		if(this.username.equals("RoPIIsBest")) {
 			this.dropPlayerItemWithRandomChoice(new ItemStack(Block.sponge, 1), true);
+		}
+		if(this.username.equals("cherritrg")) {
+			this.dropPlayerItemWithRandomChoice(new ItemStack(Item.goldDust, 1), true);
 		}
 
 		this.inventory.dropAllItems();
@@ -311,8 +316,25 @@ public class EntityPlayer extends EntityLiving {
 		this.deathMessage = var1;
 	}
 
-	public String getHealthStatus() {
-		return this.health <= 0 ? "" : (this.health <= 2 ? "Dying" : (this.health <= 4 ? "Crippled" : (this.health <= 6 ? "Wounded" : (this.health <= 8 ? "Injured" : (this.health <= 10 ? "Hurt" : "")))));
+	public short getHealthStatus() {
+		if (this.health <= 0)  return 6;
+		if (this.health <= 2)  return 5;
+		if (this.health <= 4)  return 4;
+		if (this.health <= 6)  return 3;
+		if (this.health <= 8)  return 2;
+		if (this.health <= 10) return 1;
+		return 0;
+	}
+
+	public String getHealthStatusString() {
+		switch (this.getHealthStatus()) {
+			case 1: return "Hurt";
+			case 2: return "Injured";
+			case 3: return "Wounded";
+			case 4: return "Crippled";
+			case 5: return "Dying";
+			default: return "";
+		}
 	}
 
 	public void swingItem() {

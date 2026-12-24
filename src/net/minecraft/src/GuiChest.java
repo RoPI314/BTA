@@ -37,6 +37,11 @@ public class GuiChest extends GuiContainer {
 
 	}
 
+	@Override
+	protected IInventory getSortInventory() {
+		return this.lowerChestInventory;
+	}
+
 	protected void drawGuiContainerForegroundLayer() {
 		this.fontRenderer.drawString(this.lowerChestInventory.getInvName(), 8, 6, 4210752);
 		this.fontRenderer.drawString(this.upperChestInventory.getInvName(), 8, this.ySize - 96 + 2, 4210752);
@@ -50,5 +55,10 @@ public class GuiChest extends GuiContainer {
 		int var4 = (this.height - this.ySize) / 2;
 		this.drawTexturedModalRect(var3, var4, 0, 0, this.xSize, this.inventoryRows * 18 + 17);
 		this.drawTexturedModalRect(var3, var4 + this.inventoryRows * 18 + 17, 0, 126, this.xSize, 96);
+	}
+
+	@Override
+	protected boolean isShiftClickTarget(SlotInventory slot, ItemStack stack) {
+		return slot.inventory == this.lowerChestInventory;
 	}
 }

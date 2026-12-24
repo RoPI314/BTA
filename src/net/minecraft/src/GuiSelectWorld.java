@@ -43,13 +43,17 @@ public class GuiSelectWorld extends GuiScreen {
 	protected void actionPerformed(GuiButton var1) {
 		if(var1.enabled) {
 			if(var1.id < 5) {
-				this.selectWorld(var1.id + 1);
+				int worldNumber = var1.id + 1;
+				if(this.getSaveName(worldNumber) == null) {
+					this.mc.displayGuiScreen(new GuiCreateWorld(this, worldNumber));
+				} else {
+					this.selectWorld(worldNumber);
+				}
 			} else if(var1.id == 5) {
 				this.mc.displayGuiScreen(new GuiDeleteWorld(this));
 			} else if(var1.id == 6) {
 				this.mc.displayGuiScreen(this.parentScreen);
 			}
-
 		}
 	}
 
@@ -59,6 +63,16 @@ public class GuiSelectWorld extends GuiScreen {
 			this.selected = true;
 			this.mc.playerController = new PlayerControllerSP(this.mc);
 			this.mc.startWorld("World" + var1);
+			this.mc.displayGuiScreen((GuiScreen)null);
+		}
+	}
+
+	public void selectWorld(int worldNumber, long seed) {
+		this.mc.displayGuiScreen((GuiScreen)null);
+		if(!this.selected) {
+			this.selected = true;
+			this.mc.playerController = new PlayerControllerSP(this.mc);
+			this.mc.startWorld("World" + worldNumber, seed);
 			this.mc.displayGuiScreen((GuiScreen)null);
 		}
 	}

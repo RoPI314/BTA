@@ -12,7 +12,7 @@ public class InventoryCraftResult implements IInventory {
 	}
 
 	public String getInvName() {
-		return "Result";
+		return Localization.get("gui.craft_result");
 	}
 
 	public ItemStack decrStackSize(int var1, int var2) {

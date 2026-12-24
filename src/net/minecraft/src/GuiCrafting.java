@@ -34,8 +34,8 @@ public class GuiCrafting extends GuiContainer {
 	}
 
 	protected void drawGuiContainerForegroundLayer() {
-		this.fontRenderer.drawString("Crafting", 28, 6, 4210752);
-		this.fontRenderer.drawString("Inventory", 8, this.ySize - 96 + 2, 4210752);
+		this.fontRenderer.drawString(Localization.get("gui.crafting"), 28, 6, 4210752);
+		this.fontRenderer.drawString(Localization.get("gui.inventory"), 8, this.ySize - 96 + 2, 4210752);
 	}
 
 	protected void drawGuiContainerBackgroundLayer(float var1) {

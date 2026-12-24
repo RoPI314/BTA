@@ -6,6 +6,8 @@ public class RecipesTools {
 		CM.addRecipe(new ItemStack(Item.firePlough, 1), new Object[]{"##", Character.valueOf('#'), Item.stick});
 		CM.addShapelessRecipe(new ItemStack(Item.sinewExtraction, 1), Item.sharpStone, Item.porkCooked, Item.porkCooked);
 		CM.addRecipe(new ItemStack(Item.unlitTorch, 1), new Object[]{"X", "#", Character.valueOf('X'), Item.coal, Character.valueOf('#'), Item.stick});
+		CM.addShapelessRecipe(new ItemStack(Item.striker, 1), Item.flint, Item.ironNugget);
+
 
 		// Fishing Rod
 		CM.addRecipe(
@@ -49,7 +51,7 @@ public class RecipesTools {
 
 		// Iron Shovel
 		CM.addRecipe(
-				new ItemStack(Item.pickaxeSteel, 1),
+				new ItemStack(Item.shovel, 1),
 				" A ", " C ", " C ",
 				Character.valueOf('A'), Item.ingotIron,
 				Character.valueOf('C'), Item.stick);
@@ -57,7 +59,7 @@ public class RecipesTools {
 
 		// Iron Axe
 		CM.addRecipe(
-				new ItemStack(Item.pickaxeSteel, 1),
+				new ItemStack(Item.axeSteel, 1),
 				"A  ", "AC ", " C ",
 				Character.valueOf('A'), Item.ingotIron,
 				Character.valueOf('C'), Item.stick);

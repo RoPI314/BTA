@@ -3,9 +3,10 @@ package net.minecraft.src;
 public class ItemFood extends Item {
 	private int healAmount;
 
-	public ItemFood(int var1, int var2) {
-		super(var1);
-		this.healAmount = var2;
+	public ItemFood(int itemID, int healAmount) {
+		super(itemID);
+		this.addTag("minecraft:food");
+		this.healAmount = healAmount;
 		this.maxStackSize = 1;
 	}
 

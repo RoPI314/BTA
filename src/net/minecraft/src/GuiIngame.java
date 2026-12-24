@@ -30,7 +30,7 @@ public class GuiIngame extends Gui {
 		ScaledResolution var5 = new ScaledResolution(this.mc.displayWidth, this.mc.displayHeight);
 		int var6 = var5.getScaledWidth();
 		int var7 = var5.getScaledHeight();
-		FontRenderer var8 = this.mc.fontRenderer;
+		FontRenderer fontRenderer = this.mc.fontRenderer;
 		this.mc.entityRenderer.setupOverlayRendering();
 		GL11.glEnable(GL11.GL_BLEND);
 		if(this.mc.options.fancyGraphics) {
@@ -57,27 +57,28 @@ public class GuiIngame extends Gui {
 		int var12 = this.mc.thePlayer.prevHealth;
 		this.rand.setSeed((long)(this.updateCounter * 312871));
 		int var13;
-		int var14;
-		int var15;
+		int a;
+		int b;
 		byte var17;
+
 		if(this.mc.playerController.shouldDrawHUD()) {
-			var13 = this.mc.thePlayer.getPlayerArmorValue();
+			int armorValue = this.mc.thePlayer.getPlayerArmorValue();
 
-			int var16;
-			for(var14 = 0; var14 < 10; ++var14) {
-				var15 = var7 - 32;
-				if(var13 > 0) {
-					var16 = var6 / 2 + 91 - var14 * 8 - 9;
-					if(var14 * 2 + 1 < var13) {
-						this.drawTexturedModalRect(var16, var15, 34, 9, 9, 9);
+			int index;
+			for(int i = 0; i < 10; ++i) {
+				b = var7 - 32;
+				if(armorValue > 0) {
+					index = var6 / 2 + 91 - i * 8 - 9;
+					if(i * 2 + 1 < armorValue) {
+						this.drawTexturedModalRect(index, b, 34, 9, 9, 9);
 					}
 
-					if(var14 * 2 + 1 == var13) {
-						this.drawTexturedModalRect(var16, var15, 25, 9, 9, 9);
+					if(i * 2 + 1 == armorValue) {
+						this.drawTexturedModalRect(index, b, 25, 9, 9, 9);
 					}
 
-					if(var14 * 2 + 1 > var13) {
-						this.drawTexturedModalRect(var16, var15, 16, 9, 9, 9);
+					if(i * 2 + 1 > armorValue) {
+						this.drawTexturedModalRect(index, b, 16, 9, 9, 9);
 					}
 				}
 
@@ -86,49 +87,54 @@ public class GuiIngame extends Gui {
 					var17 = 1;
 				}
 
-				int var18 = var6 / 2 - 91 + var14 * 8;
+				int var18 = var6 / 2 - 91 + i * 8;
 				if(var11 <= 4) {
-					var15 += this.rand.nextInt(2);
+					b += this.rand.nextInt(2);
 				}
 
-				this.drawTexturedModalRect(var18, var15, 16 + var17 * 9, 0, 9, 9);
+				this.drawTexturedModalRect(var18, b, 16 + var17 * 9, 0, 9, 9);
 				if(var10) {
-					if(var14 * 2 + 1 < var12) {
-						this.drawTexturedModalRect(var18, var15, 70, 0, 9, 9);
+					if(i * 2 + 1 < var12) {
+						this.drawTexturedModalRect(var18, b, 70, 0, 9, 9);
 					}
 
-					if(var14 * 2 + 1 == var12) {
-						this.drawTexturedModalRect(var18, var15, 79, 0, 9, 9);
+					if(i * 2 + 1 == var12) {
+						this.drawTexturedModalRect(var18, b, 79, 0, 9, 9);
 					}
 				}
 
-				if(var14 * 2 + 1 < var11) {
-					this.drawTexturedModalRect(var18, var15, 52, 0, 9, 9);
+				if(i * 2 + 1 < var11) {
+					this.drawTexturedModalRect(var18, b, 52, 0, 9, 9);
 				}
 
-				if(var14 * 2 + 1 == var11) {
-					this.drawTexturedModalRect(var18, var15, 61, 0, 9, 9);
+				if(i * 2 + 1 == var11) {
+					this.drawTexturedModalRect(var18, b, 61, 0, 9, 9);
 				}
 			}
 
-			if(this.mc.thePlayer.isInsideOfMaterial(Material.water)) {
-				var14 = (int)Math.ceil((double)(this.mc.thePlayer.air - 2) * 10.0D / 300.0D);
-				var15 = (int)Math.ceil((double)this.mc.thePlayer.air * 10.0D / 300.0D) - var14;
+			// Oxygen Bubbles //
+			boolean showBubbles = this.mc.thePlayer.isInsideOfMaterial(Material.water) && this.mc.thePlayer.air > 0;
+			if(showBubbles) {
+				a = (int)Math.ceil((double)(this.mc.thePlayer.air - 2) * 10.0D / 300.0D);
+				b = (int)Math.ceil((double)this.mc.thePlayer.air * 10.0D / 300.0D) - a;
 
-				for(var16 = 0; var16 < var14 + var15; ++var16) {
-					if(var16 < var14) {
-						this.drawTexturedModalRect(var6 / 2 - 91 + var16 * 8, var7 - 32 - 9, 16, 18, 9, 9);
+				for(index = 0; index < a + b; ++index) {
+					if(index < a) {
+						this.drawTexturedModalRect(var6 / 2 - 91 + index * 8, var7 - 32 - 9, 16, 18, 9, 9);
 					} else {
-						this.drawTexturedModalRect(var6 / 2 - 91 + var16 * 8, var7 - 32 - 9, 25, 18, 9, 9);
+						this.drawTexturedModalRect(var6 / 2 - 91 + index * 8, var7 - 32 - 9, 25, 18, 9, 9);
 					}
 				}
 			}
 
-			var15 = var7 - 41;
-			int var26 = var6 / 2 - 91;
-			String var27 = this.mc.thePlayer.getHealthStatus();
-			if(!Objects.equals(var27, "")) {
-				var8.drawStringWithShadow(var27, var26, var15, 16777215);
+			// Health Status //
+			int y = var7 - 32;
+			if (armorValue > 0) y -= 9; // move health status up out of the way of the armor bar
+			int x = var6 / 2 + 91;
+			String healthStatus = this.mc.thePlayer.getHealthStatusString();
+			int width = fontRenderer.getStringWidth(healthStatus);
+			if(!Objects.equals(healthStatus, "")) {
+				fontRenderer.drawStringWithShadow(healthStatus, x - width, y, 16777215);
 			}
 		}
 
@@ -140,9 +146,9 @@ public class GuiIngame extends Gui {
 		GL11.glPopMatrix();
 
 		for(var13 = 0; var13 < 9; ++var13) {
-			var14 = var6 / 2 - 90 + var13 * 20 + 2;
-			var15 = var7 - 16 - 3;
-			this.renderInventorySlot(var13, var14, var15, var1);
+			a = var6 / 2 - 90 + var13 * 20 + 2;
+			b = var7 - 16 - 3;
+			this.renderInventorySlot(var13, a, b, var1);
 		}
 
 		RenderHelper.disableStandardItemLighting();
@@ -151,38 +157,38 @@ public class GuiIngame extends Gui {
 		if(Keyboard.isKeyDown(Keyboard.KEY_F3)) {
 			StringBuilder var10001 = new StringBuilder();
 			Minecraft var10002 = this.mc;
-			var8.drawStringWithShadow(var10001.append("Better Than Alpha v").append(Minecraft.version).append(" (").append(this.mc.debug).append(")").toString(), 2, 2, 16777215);
-			var8.drawStringWithShadow(this.mc.debugInfoRenders(), 2, 12, 16777215);
-			var8.drawStringWithShadow(this.mc.getEntityDebug(), 2, 22, 16777215);
-			var8.drawStringWithShadow(this.mc.debugInfoEntities(), 2, 32, 16777215);
-			var8.drawStringWithShadow(this.mc.debugInfoWorld(), 2, 42, 16777215);
+			fontRenderer.drawStringWithShadow(var10001.append("Better Than Alpha v").append(Minecraft.version).append(" (").append(this.mc.debug).append(")").toString(), 2, 2, 16777215);
+			fontRenderer.drawStringWithShadow(this.mc.debugInfoRenders(), 2, 12, 16777215);
+			fontRenderer.drawStringWithShadow(this.mc.getEntityDebug(), 2, 22, 16777215);
+			fontRenderer.drawStringWithShadow(this.mc.debugInfoEntities(), 2, 32, 16777215);
+			fontRenderer.drawStringWithShadow(this.mc.debugInfoWorld(), 2, 42, 16777215);
 			long var28 = Runtime.getRuntime().maxMemory();
 			long var19 = Runtime.getRuntime().totalMemory();
 			long var21 = Runtime.getRuntime().freeMemory();
 			long var23 = var19 - var21;
 			var25 = "Used memory: " + var23 * 100L / var28 + "% (" + var23 / 1024L / 1024L + "MB) of " + var28 / 1024L / 1024L + "MB";
-			this.drawString(var8, var25, var6 - var8.getStringWidth(var25) - 2, 2, 14737632);
+			this.drawString(fontRenderer, var25, var6 - fontRenderer.getStringWidth(var25) - 2, 2, 14737632);
 			var25 = "Allocated memory: " + var19 * 100L / var28 + "% (" + var19 / 1024L / 1024L + "MB)";
-			this.drawString(var8, var25, var6 - var8.getStringWidth(var25) - 2, 12, 14737632);
+			this.drawString(fontRenderer, var25, var6 - fontRenderer.getStringWidth(var25) - 2, 12, 14737632);
 		} else {
 			Minecraft var34 = this.mc;
-			var8.drawStringWithShadow("Better Than Alpha v" + Minecraft.version, 2, 2, 16777215);
+			fontRenderer.drawStringWithShadow("Better Than Alpha v" + Minecraft.version, 2, 2, 16777215);
 		}
 
 		if(this.recordPlayingUpFor > 0) {
 			float var29 = (float)this.recordPlayingUpFor - var1;
-			var14 = (int)(var29 * 256.0F / 20.0F);
-			if(var14 > 255) {
-				var14 = 255;
+			a = (int)(var29 * 256.0F / 20.0F);
+			if(a > 255) {
+				a = 255;
 			}
 
-			if(var14 > 0) {
+			if(a > 0) {
 				GL11.glPushMatrix();
 				GL11.glTranslatef((float)(var6 / 2), (float)(var7 - 48), 0.0F);
 				GL11.glEnable(GL11.GL_BLEND);
 				GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-				var15 = Color.HSBtoRGB(var29 / 50.0F, 0.7F, 0.6F) & 16777215;
-				var8.drawString(this.recordPlaying, -var8.getStringWidth(this.recordPlaying) / 2, -4, var15 + (var14 << 24));
+				b = Color.HSBtoRGB(var29 / 50.0F, 0.7F, 0.6F) & 16777215;
+				fontRenderer.drawString(this.recordPlaying, -fontRenderer.getStringWidth(this.recordPlaying) / 2, -4, b + (a << 24));
 				GL11.glDisable(GL11.GL_BLEND);
 				GL11.glPopMatrix();
 			}
@@ -202,9 +208,9 @@ public class GuiIngame extends Gui {
 		GL11.glPushMatrix();
 		GL11.glTranslatef(0.0F, (float)(var7 - 48), 0.0F);
 
-		for(var15 = 0; var15 < this.chatMessageList.size() && var15 < var17; ++var15) {
-			if(((ChatLine)this.chatMessageList.get(var15)).updateCounter < 200 || var30) {
-				double var31 = (double)((ChatLine)this.chatMessageList.get(var15)).updateCounter / 200.0D;
+		for(b = 0; b < this.chatMessageList.size() && b < var17; ++b) {
+			if(((ChatLine)this.chatMessageList.get(b)).updateCounter < 200 || var30) {
+				double var31 = (double)((ChatLine)this.chatMessageList.get(b)).updateCounter / 200.0D;
 				var31 = 1.0D - var31;
 				var31 *= 10.0D;
 				if(var31 < 0.0D) {
@@ -223,11 +229,11 @@ public class GuiIngame extends Gui {
 
 				if(var32 > 0) {
 					byte var22 = 2;
-					int var33 = -var15 * 9;
-					var25 = ((ChatLine)this.chatMessageList.get(var15)).message;
+					int var33 = -b * 9;
+					var25 = ((ChatLine)this.chatMessageList.get(b)).message;
 					this.drawRect(var22, var33 - 1, var22 + 320, var33 + 8, var32 / 2 << 24);
 					GL11.glEnable(GL11.GL_BLEND);
-					var8.drawStringWithShadow(var25, var22, var33, 16777215 + (var32 << 24));
+					fontRenderer.drawStringWithShadow(var25, var22, var33, 16777215 + (var32 << 24));
 				}
 			}
 		}

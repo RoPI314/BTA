@@ -5,6 +5,7 @@ public class ItemKnitting extends ItemTool {
 
 	public ItemKnitting(int itemID, int maxKnitting) {
 		super(itemID, 1, 0.0F);
+		this.addTag("bta:knitting");
 		this.maxStackSize = 1;
 		this.maxDamage = maxKnitting;
 		this.maxKnitting = maxKnitting;

@@ -9,6 +9,18 @@ public class ItemBlock extends Item {
 		this.setIconIndex(Block.blocksList[var1].getBlockTextureFromSide(2));
 	}
 
+	@Override
+	public String getDisplayName() {
+		Block block = Block.blocksList[this.blockID];
+		return block != null ? block.getDisplayName() : super.getDisplayName();
+	}
+
+	@Override
+	public String getDescription() {
+		Block block = Block.blocksList[this.blockID];
+		return block != null ? block.getDescription() : super.getDescription();
+	}
+
 	protected void attemptedPlace(ItemStack var1, World var2, int var3, int var4, int var5) {
 	}
 

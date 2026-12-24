@@ -38,6 +38,7 @@ public class GameSettings {
 	public KeyBinding keyBindToggleFog = new KeyBinding("Toggle fog", Keyboard.KEY_F);
 	public KeyBinding keyBindSneak = new KeyBinding("Sneak", Keyboard.KEY_LSHIFT);
 	public KeyBinding keyBindZoom = new KeyBinding("Zoom", Keyboard.KEY_C);
+	public KeyBinding keyBindDropModifier = new KeyBinding("Drop Modifier", Keyboard.KEY_LCONTROL);
 
 	public KeyBinding[] keyBindings = new KeyBinding[]{
 			this.keyBindForward,
@@ -47,6 +48,7 @@ public class GameSettings {
 			this.keyBindJump,
 			this.keyBindSneak,
 			this.keyBindDrop,
+			this.keyBindDropModifier,
 			this.keyBindInventory,
 			this.keyBindChat,
 			this.keyBindToggleFog,

@@ -38,7 +38,7 @@ public class GuiInventory extends GuiContainer {
 	}
 
 	protected void drawGuiContainerForegroundLayer() {
-		this.fontRenderer.drawString("Crafting", 86, 16, 4210752);
+		this.fontRenderer.drawString(Localization.get("gui.crafting"), 86, 16, 4210752);
 	}
 
 	public void drawScreen(int var1, int var2, float var3) {
@@ -81,5 +81,18 @@ public class GuiInventory extends GuiContainer {
 		GL11.glPopMatrix();
 		RenderHelper.disableStandardItemLighting();
 		GL11.glDisable(GL12.GL_RESCALE_NORMAL);
+	}
+
+	public void onGuiClosed() {
+		super.onGuiClosed();
+
+		// drop all items in the crafting grid when the inventory closes
+		for (int i = 0; i < 4; i++) {
+			ItemStack itemStack = this.craftingInventory.craftMatrix.getStackInSlot(i);
+			if (itemStack != null) {
+				this.mc.thePlayer.dropPlayerItem(itemStack);
+				this.craftingInventory.craftMatrix.setInventorySlotContents(i, null);
+			}
+		}
 	}
 }

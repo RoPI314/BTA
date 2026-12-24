@@ -5,6 +5,7 @@ public class ItemSword extends Item {
 
 	public ItemSword(int var1, int material) {
 		super(var1);
+		this.addTag("minecraft:sword");
 		this.maxStackSize = 1;
 
 		if (material == 0) { // Gold

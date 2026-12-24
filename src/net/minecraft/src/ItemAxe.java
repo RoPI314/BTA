@@ -5,6 +5,7 @@ public class ItemAxe extends ItemTool {
 
 	public ItemAxe(int var1, int material) {
 		super(var1, 3, (float)material, blocksEffectiveAgainst);
+		this.addTag("minecraft:axe");
 
 		if (material == 0) { // Gold
 			this.maxDamage = 31;

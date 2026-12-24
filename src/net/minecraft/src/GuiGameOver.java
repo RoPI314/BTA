@@ -21,7 +21,7 @@ public class GuiGameOver extends GuiScreen {
 
 	protected void actionPerformed(GuiButton var1) {
 		if(var1.id == 1) {
-			this.mc.respawn();
+			this.mc.respawn(true);
 			this.mc.displayGuiScreen((GuiScreen)null);
 		}
 

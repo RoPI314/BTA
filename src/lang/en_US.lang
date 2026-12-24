@@ -1,0 +1,301 @@
+# en_US.lang
+
+# Misc. Items #
+item.bowl_empty.name=Bowl
+item.painting.name=Painting
+item.sign.name=Sign
+item.door_wood.name=Door
+item.door_steel.name=Iron Door
+item.boat.name=Boat
+item.paper.name=Paper
+item.book.name=Book
+
+item.egg.name=Egg
+item.egg.desc=Egg
+item.snowball.name=Snowball
+
+item.record_13.name="13" Music Disc
+item.record_cat.name="Cat" Music Disc
+
+# Minecarts #
+item.minecart_box.name=Minecart with Chest
+item.minecart_engine.name=Minecart with Furnace
+item.minecart_empty.name=Minecart
+item.minecart.desc=Transport by rail.
+
+# Mob Drops #
+item.silk.name=String
+item.leather.name=Leather
+item.feather.name=Feather
+item.bone.name=Bone
+item.gunpowder.name=Sulphur
+item.nitre.name=Nitre
+item.slime_ball.name=Slime Ball
+
+# Materials #
+item.sawdust.name=Sawdust
+item.bark.name=Bark
+item.stick.name=Stick
+item.loose_stone.name=Loose Stone
+item.brick.name=Dry Brick
+item.clay.name=Clay Ball
+item.clay.desc=Needs to dry.
+item.flint.name=Flint
+item.reed.name=Reeds
+
+item.dirt_chunk.name=Chunk of Dirt
+item.sand_chunk.name=Pile of Sand
+item.gravel_chunk.name=Pile of Gravel
+
+# Misc. Tools #
+item.fishing_rod.name=Fishing Rod
+item.unlit_torch.name=Torch
+item.torch.name=Lit Torch
+item.compass.name=Compass
+item.saddle.name=Pig Saddle
+item.sinew_extraction.name=Sinew Extraction
+
+# Buckets #
+item.bucket_empty.name=Bucket
+item.bucket_water.name=Bucket of Water
+item.bucket_lava.name=Bucket of Lava
+
+# Consumables & Crops #
+item.pork_raw.name=Porkchop
+item.pork_cooked.name=Cooked Porkchop
+item.burnt_meat.name=Burnt Meat
+item.cured_meat.name=Cured Meat
+item.apple_red.name=Apple
+item.apple_gold.name=Golden Apple
+item.bowl_soup.name=Cream of Mushroom
+item.bread.name=Bread Loaf
+item.seeds.name=Wheat Seeds
+item.wheat.name=Wheat
+item.bucket_milk.name=Bucket of Milk
+
+# Tools #
+item.shovel_wood.name=Wooden Shovel
+item.pickaxe_wood.name=Wooden Pickaxe
+item.axe_wood.name=Wooden Axe
+item.hoe_wood.name=Wooden Hoe
+
+item.shovel_stone.name=Stone Shovel
+item.pickaxe_stone.name=Stone Pickaxe
+item.axe_stone.name=Stone Axe
+item.hoe_stone.name=Stone Hoe
+
+item.shovel.name=Iron Shovel
+item.pickaxe_steel.name=Iron Pickaxe
+item.axe_steel.name=Iron Axe
+item.hoe_steel.name=Iron Hoe
+
+item.shovel_diamond.name=Diamond Shovel
+item.pickaxe_diamond.name=Diamond Pickaxe
+item.axe_diamond.name=Diamond Axe
+item.hoe_diamond.name=Diamond Hoe
+
+item.shovel_gold.name=Golden Shovel
+item.pickaxe_gold.name=Golden Pickaxe
+item.axe_gold.name=Golden Axe
+item.hoe_gold.name=Golden Hoe
+
+# Tool Tags #
+tag.minecraft.pickaxe=Pickaxe
+tag.minecraft.shovel=Shovel
+tag.minecraft.axe=Axe
+tag.minecraft.hoe=Hoe
+
+# Firestarters #
+item.fire_plough.name=Fire Plough
+item.fire_plough.desc=Strike to light a fire.
+item.striker.name=Flint Striker
+item.striker.desc=Strike to light a fire.
+tag.bta.firestarter=Firestarter
+
+# Chisels #
+item.pointy_stick.name=Pointy Stick
+item.sharp_stone.name=Pointy Stone
+item.iron_chisel.name=Iron Chisel
+item.iron_chisel.desc=Can etch and carve.
+tag.minecraft.chisel=Chisel
+
+# Swords #
+item.sword_wood.name=Wooden Sword
+item.sword_stone.name=Stone Sword
+item.sword_steel.name=Iron Sword
+item.sword_diamond.name=Diamond Sword
+item.sword_gold.name=Golden Sword
+tag.minecraft.sword=Sword
+
+# Misc. Weapons #
+item.bow.name=Bow
+item.arrow.name=Iron Arrow
+item.club.name=Wooden Club
+item.bone_club.name=Bone Club
+tag.minecraft.club=Club
+
+# Armor #
+item.helmet_leather.name=Leather Cap
+item.plate_leather.name=Leather Shirt
+item.legs_leather.name=Leather Pants
+item.boots_leather.name=Leather Boots
+
+item.helmet_steel.name=Iron Helmet
+item.plate_steel.name=Iron Chestplate
+item.legs_steel.name=Iron Leggings
+item.boots_steel.name=Iron Boots
+
+item.helmet_diamond.name=Diamond Helmet
+item.plate_diamond.name=Diamond Chestplate
+item.legs_diamond.name=Diamond Leggings
+item.boots_diamond.name=Diamond Boots
+
+item.helmet_gold.name=Golden Helmet
+item.chest_gold.name=Golden Chestplate
+item.legs_gold.name=Golden Leggings
+item.boots_gold.name=Golden Boots
+
+# Ores #
+item.coal_dust.name=Coal Dust
+item.iron_dust.name=Iron Dust
+item.gold_dust.name=Gold Dust
+item.coal.name=Coal
+item.iron_chunk.name=Raw Iron
+item.iron_nugget.name=Iron Nugget
+item.gold_chunk.name=Raw Gold
+item.gold_nugget.name=Gold Nugget
+item.diamond.name=Rough Diamond
+item.diamond.desc=Too jagged to use properly.
+item.ingot_iron.name=Iron Ingot
+item.ingot_gold.name=Gold Ingot
+item.redstone.name=Redstone
+
+# Tiles / Blocks #
+tile.stone.name=Stone
+tile.grass.name=Grass
+tile.dirt.name=Dirt
+tile.cobblestone.name=Cobblestone
+tile.planks.name=Planks
+tile.sapling.name=Sapling
+tile.bedrock.name=Bedrock
+
+tile.water_moving.name=Water (Moving)
+tile.water_still.name=Water (Still)
+tile.lava_moving.name=Lava (Moving)
+tile.lava_still.name=Lava (Still)
+
+tile.sand.name=Sand
+tile.gravel.name=Gravel
+tile.ore_gold.name=Gold Ore
+tile.ore_iron.name=Iron Ore
+tile.ore_coal.name=Coal Ore
+tile.wood.name=Log
+tile.leaves.name=Leaves
+tile.sponge.name=Sponge
+tile.glass.name=Glass
+tile.cloth.name=Cloth
+tile.plant_yellow.name=Yellow Flower
+tile.plant_red.name=Red Flower
+tile.mushroom_brown.name=Brown Mushroom
+tile.mushroom_red.name=Red Mushroom
+tile.stair_double.name=Double Stone Steps
+tile.stair_single.name=Stone Step
+tile.brick.name=Bricks
+tile.tnt.name=TNT
+tile.bookshelf.name=Bookshelf
+tile.cobblestone_mossy.name=Mossy Cobblestone
+tile.obsidian.name=Obsidian
+tile.torch.name=Lit Torch
+item.torch.desc=Hot.
+tile.fire.name=Fire
+tile.mob_spawner.name=Spawner
+tile.stair_compact_wood.name=Wooden Step
+tile.chest.name=Chest
+tile.redstone_wire.name=Redstone Wire
+tile.ore_diamond.name=Diamond Ore
+tile.block_diamond.name=Diamond Block
+tile.workbench.name=Workbench Stump
+tile.crops.name=Wheat Crop
+tile.tilled_field.name=Tilled Dirt
+tile.stone_oven_idle.name=Stone Oven
+tile.stone_oven_active.name=Stone Oven
+tile.sign_standing.name=Sign
+tile.door_wood.name=Wooden Door
+tile.ladder.name=Ladder
+tile.minecart_track.name=Track
+tile.stair_compact_stone.name=Stone Step
+tile.sign_wall.name=Sign
+tile.lever.name=Lever
+tile.pressure_plate_stone.name=Stone Pressure Plate
+tile.door_steel.name=Iron Door
+tile.pressure_plate_wood.name=Wooden Pressure Plate
+tile.ore_redstone.name=Redstone Ore
+tile.ore_redstone_glowing.name=Redstone Ore
+tile.torch_redstone_idle.name=Redstone Torch
+tile.torch_redstone_active.name=Redstone Torch
+tile.button.name=Button
+tile.snow.name=Snow
+tile.ice.name=Ice
+tile.block_snow.name=Snow
+tile.cactus.name=Cactus
+tile.block_clay.name=Block of Clay
+tile.reed.name=Reeds
+tile.jukebox.name=Jukebox
+tile.fence.name=Fencing
+
+tile.stripped_log.name=Stripped Log
+tile.stump.name=Stump
+tile.clay_ore.name=Clay Ore
+tile.loose_dirt.name=Loose Dirt
+tile.loose_dirt_step.name=Loose Dirt Step
+tile.sand_step.name=Sand Step
+tile.gravel_step.name=Gravel Step
+tile.clay_brick.name=Wet Brick
+tile.dried_brick.name=Dry Brick
+tile.loose_brick.name=Loose Bricks
+tile.loose_brick_step.name=Loose Brick Step
+tile.brick_oven_idle.name=Brick Oven
+tile.brick_oven_active.name=Brick Oven
+tile.unlit_torch.name=Unlit Torch
+tile.permanent_fire.name=Fire
+tile.reed_roots.name=Reed Roots
+tile.deepslate.name=Deepslate
+tile.blackstone.name=Blackstone
+tile.weak_stone.name=Weak Stone
+tile.weak_deepslate.name=Weak Deepslate
+tile.weak_blackstone.name=Weak Blackstone
+tile.ore_coal_deepslate.name=Deepslate Coal Ore
+tile.ore_coal_blackstone.name=Blackstone Coal 
+tile.ore_iron_deepslate.name=Deepslate Iron Ore
+tile.ore_iron_blackstone.name=Blackstone Iron Ore
+tile.ore_gold_deepslate.name=Deepslate Gold Ore
+tile.ore_gold_blackstone.name=Blackstone Gold Ore
+tile.ore_diamond_deepslate.name=Deepslate Diamond Ore
+tile.ore_diamond_blackstone.name=Blackstone Diamond Ore
+tile.ore_redstone_deepslate.name=Deepslate Redstone Ore
+tile.ore_redstone_deepslate_glowing.name=Deepslate Redstone Ore
+tile.ore_redstone_blackstone.name=Blackstone Redstone Ore
+tile.ore_redstone_blackstone_glowing.name=Blackstone Redstone Ore
+
+# In-game GUI #
+gui.container.sort=Sort
+
+gui.inventory=Inventory
+gui.crafting=Crafting
+gui.craft_result=Result
+gui.brick_oven=Brick Oven
+gui.furnace=Furnace
+gui.chest=Chest
+gui.large_chest=Large Chest
+gui.minecart=Minecart
+
+# Menu GUI #
+gui.level_generating=Generating Level
+gui.level_loading=Loading Level
+gui.respawning=Respawning
+
+gui.create_world.title=Create New World
+gui.create_world.seed=Seed for the world generator
+gui.create_world.seed_hint=Leave blank for a random seed
+gui.create_world.create=Create New World
+gui.create_world.cancel=Cancel

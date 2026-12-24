@@ -170,7 +170,7 @@ public class EntitySkeleton extends EntityMob {
 		super.readEntityFromNBT(NBT);
 	}
 
-	protected int getDropItemId(Random var1) {
+	protected int getDropItemId(Random random) {
 		return Item.bone.shiftedIndex;
 	}
 }

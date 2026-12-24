@@ -11,7 +11,6 @@ public class CraftingInventoryCB {
 		if(var2.draggedItemStack != null) {
 			var1.dropPlayerItem(var2.draggedItemStack);
 		}
-
 	}
 
 	protected void giveExtraOutputs(IRecipe recipe, EntityPlayer player) {

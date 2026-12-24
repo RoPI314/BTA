@@ -8,63 +8,9 @@ import java.awt.Dimension;
 import java.awt.Frame;
 import java.awt.Graphics;
 import java.io.File;
-import net.minecraft.src.AxisAlignedBB;
-import net.minecraft.src.Block;
-import net.minecraft.src.BlockStrippedLog;
-import net.minecraft.src.BlockWeakStone;
-import net.minecraft.src.EffectRenderer;
-import net.minecraft.src.EntityPlayerSP;
-import net.minecraft.src.EntityRenderer;
-import net.minecraft.src.EnumOS;
-import net.minecraft.src.FontRenderer;
-import net.minecraft.src.GLAllocation;
-import net.minecraft.src.GameSettings;
-import net.minecraft.src.GameWindowListener;
-import net.minecraft.src.GuiChat;
-import net.minecraft.src.GuiConflictWarning;
-import net.minecraft.src.GuiConnecting;
-import net.minecraft.src.GuiErrorScreen;
-import net.minecraft.src.GuiGameOver;
-import net.minecraft.src.GuiIngame;
-import net.minecraft.src.GuiIngameMenu;
-import net.minecraft.src.GuiInventory;
-import net.minecraft.src.GuiMainMenu;
-import net.minecraft.src.GuiScreen;
-import net.minecraft.src.ItemRenderer;
-import net.minecraft.src.ItemStack;
-import net.minecraft.src.LoadingScreenRenderer;
-import net.minecraft.src.MathHelper;
-import net.minecraft.src.MinecraftError;
-import net.minecraft.src.MinecraftException;
-import net.minecraft.src.MinecraftImpl;
-import net.minecraft.src.ModelBiped;
-import net.minecraft.src.MouseHelper;
-import net.minecraft.src.MovementInputFromOptions;
-import net.minecraft.src.MovingObjectPosition;
-import net.minecraft.src.OSMap;
-import net.minecraft.src.OpenGlCapsChecker;
-import net.minecraft.src.PlayerController;
-import net.minecraft.src.PlayerControllerCreative;
-import net.minecraft.src.RenderEngine;
-import net.minecraft.src.RenderGlobal;
-import net.minecraft.src.RenderManager;
-import net.minecraft.src.ScaledResolution;
-import net.minecraft.src.Session;
-import net.minecraft.src.SoundManager;
-import net.minecraft.src.Tessellator;
-import net.minecraft.src.TextureCompassFX;
-import net.minecraft.src.TextureFlamesFX;
-import net.minecraft.src.TextureLavaFX;
-import net.minecraft.src.TextureLavaFlowFX;
-import net.minecraft.src.TextureWaterFX;
-import net.minecraft.src.TextureWaterFlowFX;
-import net.minecraft.src.ThreadDownloadResources;
-import net.minecraft.src.ThreadSleepForever;
-import net.minecraft.src.Timer;
-import net.minecraft.src.UnexpectedThrowable;
-import net.minecraft.src.Vec3D;
-import net.minecraft.src.World;
-import net.minecraft.src.WorldRenderer;
+import java.util.Random;
+
+import net.minecraft.src.*;
 import org.lwjgl.LWJGLException;
 import org.lwjgl.input.Controllers;
 import org.lwjgl.input.Keyboard;
@@ -73,9 +19,6 @@ import org.lwjgl.opengl.Display;
 import org.lwjgl.opengl.DisplayMode;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.util.glu.GLU;
-
-import net.minecraft.src.GuiVersionWarning;
-import net.minecraft.src.NBTTagCompound;
 
 public abstract class Minecraft implements Runnable {
 	public PlayerController playerController;
@@ -131,7 +74,9 @@ public abstract class Minecraft implements Runnable {
 	private int joinPlayerCounter = 0;
 	public static Minecraft mcInstance;
 
-	public static String version = "0.4.0";
+	public static int RESPAWN_RADIUS = 2500;
+
+	public static String version = "0.4.1";
 	public static String githubURL = "https://github.com/RoPI314/BTA";
 
 	public Minecraft(Component var1, Canvas var2, MinecraftApplet var3, int var4, int var5, boolean var6) {
@@ -200,6 +145,7 @@ public abstract class Minecraft implements Runnable {
 		this.renderEngine = new RenderEngine(this.options);
 		this.fontRenderer = new FontRenderer(this.options, "/default.png", this.renderEngine);
 		this.loadScreen();
+		Localization.load("en_US");
 		Keyboard.create();
 		Mouse.create();
 		this.mouseHelper = new MouseHelper(this.mcCanvas);
@@ -624,23 +570,23 @@ public abstract class Minecraft implements Runnable {
 
 	}
 
-	private void clickMouse(int var1) {
-		if(var1 != 0 || this.leftClickCounter <= 0) {
-			if(var1 == 0) {
+	private void clickMouse(int code) {
+		if(code != 0 || this.leftClickCounter <= 0) {
+			if(code == 0) {
 				this.thePlayer.swingItem();
 			}
 
 			int var2;
 			if(this.objectMouseOver == null) {
-				if(var1 == 0 && !(this.playerController instanceof PlayerControllerCreative)) {
+				if(code == 0 && !(this.playerController instanceof PlayerControllerCreative)) {
 					this.leftClickCounter = 10;
 				}
 			} else if(this.objectMouseOver.typeOfHit == 1) {
-				if(var1 == 0) {
+				if(code == 0) {
 					this.thePlayer.attackEntity(this.objectMouseOver.entityHit);
 				}
 
-				if(var1 == 1) {
+				if(code == 1) {
 					this.thePlayer.interactWithEntity(this.objectMouseOver.entityHit);
 				}
 			} else if(this.objectMouseOver.typeOfHit == 0) {
@@ -649,7 +595,7 @@ public abstract class Minecraft implements Runnable {
 				int var4 = this.objectMouseOver.blockZ;
 				int var5 = this.objectMouseOver.sideHit;
 				Block var6 = Block.blocksList[this.theWorld.getBlockId(var3, var2, var4)];
-				if(var1 == 0) {
+				if(code == 0) {
 					this.theWorld.extinguishFire(var3, var2, var4, this.objectMouseOver.sideHit);
 					if(var6 != Block.bedrock || this.thePlayer.unusedMiningCooldown >= 100) {
 						this.playerController.clickBlock(var3, var2, var4, this.objectMouseOver.sideHit);
@@ -673,7 +619,7 @@ public abstract class Minecraft implements Runnable {
 				}
 			}
 
-			if(var1 == 1) {
+			if(code == 1) {
 				ItemStack var9 = this.thePlayer.inventory.getCurrentItem();
 				if(var9 != null) {
 					var2 = var9.stackSize;
@@ -886,8 +832,13 @@ public abstract class Minecraft implements Runnable {
 													this.displayGuiScreen(new GuiInventory(this.thePlayer.inventory, this.thePlayer.inventory.craftingInventory));
 												}
 
+												// drop the item the player is holding, drop the entire stack if the player is also holding CTRL
 												if(Keyboard.getEventKey() == this.options.keyBindDrop.keyCode) {
-													this.thePlayer.dropPlayerItemWithRandomChoice(this.thePlayer.inventory.decrStackSize(this.thePlayer.inventory.currentItem, 1), false);
+													ItemStack currStack = this.thePlayer.inventory.getStackInSlot(this.thePlayer.inventory.currentItem);
+													if (currStack != null) {
+														int amount = Keyboard.isKeyDown(this.options.keyBindDropModifier.keyCode) ? currStack.stackSize : 1;
+														this.thePlayer.dropPlayerItemWithRandomChoice(this.thePlayer.inventory.decrStackSize(this.thePlayer.inventory.currentItem, amount), false);
+													}
 												}
 
 												if(this.isMultiplayerWorld() && Keyboard.getEventKey() == this.options.keyBindChat.keyCode) {
@@ -999,6 +950,17 @@ public abstract class Minecraft implements Runnable {
 		this.loadWorld(var1);
 	}
 
+	public void startWorld(String var1, long seed) {
+		// A save already exists: its stored seed wins, so use the normal path
+		// (this keeps the version warning working)
+		if(World.getLevelData(getMinecraftDir(), var1) != null) {
+			this.startWorld(var1);
+			return;
+		}
+
+		this.loadWorld(var1, seed);
+	}
+
 	public void loadWorldAfterWarning(String var1) {
 		this.currentScreen = null;
 		this.loadWorld(var1);
@@ -1006,13 +968,17 @@ public abstract class Minecraft implements Runnable {
 	}
 
 	public void loadWorld(String var1) {
+		this.loadWorld(var1, (new Random()).nextLong());
+	}
+
+	public void loadWorld(String var1, long seed) {
 		this.changeWorld1((World)null);
 		System.gc();
-		World var2 = new World(new File(getMinecraftDir(), "saves"), var1);
+		World var2 = new World(new File(getMinecraftDir(), "saves"), var1, seed);
 		if(var2.isNewWorld) {
-			this.changeWorld(var2, "Generating level");
+			this.changeWorld(var2, Localization.get("gui.level_generating"));
 		} else {
-			this.changeWorld(var2, "Loading level");
+			this.changeWorld(var2, Localization.get("gui.level_loading"));
 		}
 	}
 
@@ -1136,10 +1102,22 @@ public abstract class Minecraft implements Runnable {
 	}
 
 	public String debugInfoWorld() {
-		return "Days Survived: " + this.theWorld.getCurrentDay();
+		return "Day " + (this.theWorld.getCurrentDay() + 1);
 	}
 
 	public void respawn() {
+		this.respawn(false);
+	}
+
+	public void respawn(boolean randomLocation) {
+		int savedX = this.theWorld.spawnX;
+		int savedY = this.theWorld.spawnY;
+		int savedZ = this.theWorld.spawnZ;
+
+		if(randomLocation) {
+			this.theWorld.randomizeSpawnLocation(RESPAWN_RADIUS);
+		}
+
 		this.theWorld.randomizeSpawnLocation(2500);
 		if(this.thePlayer != null) {
 			this.theWorld.setEntityDead(this.thePlayer);
@@ -1151,7 +1129,11 @@ public abstract class Minecraft implements Runnable {
 		this.theWorld.spawnPlayerWithLoadedChunks(this.thePlayer);
 		this.thePlayer.movementInput = new MovementInputFromOptions(this.options);
 		this.playerController.onRespawn(this.thePlayer);
-		this.preloadWorld("Respawning");
+		this.preloadWorld(Localization.get("gui.respawning"));
+
+		this.theWorld.spawnX = savedX;
+		this.theWorld.spawnY = savedY;
+		this.theWorld.spawnZ = savedZ;
 	}
 
 	public static void startMainThread(String var0, String var1) {

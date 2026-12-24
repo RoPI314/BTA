@@ -10,6 +10,19 @@ public class ItemArmor extends Item {
 
 	public ItemArmor(int var1, int armorLevel, int renderIndex, int armorType) {
 		super(var1);
+		this.addTag("minecraft:armor");
+
+		switch (armorType) {
+			case 0:
+				this.addTag("minecraft:helmet"); break;
+			case 1:
+				this.addTag("minecraft:chestplate"); break;
+			case 2:
+				this.addTag("minecraft:leggings"); break;
+			case 3:
+				this.addTag("minecraft:boots"); break;
+		}
+
 		this.armorLevel = armorLevel;
 		this.armorType = armorType;
 		this.renderIndex = renderIndex;

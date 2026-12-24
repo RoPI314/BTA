@@ -92,15 +92,31 @@ public class EntityPlayerSP extends EntityPlayer {
 	}
 
 	public void attackEntity(Entity entity) {
-		int var2 = this.inventory.getDamageVsEntity(entity);
-		if(var2 > 0) {
-			boolean var3 = entity.attackEntityFrom(this, var2, this.getAttackMessage());
-			if(var3) {
-				ItemStack var4 = this.getCurrentEquippedItem();
-				if(var4 != null && entity instanceof EntityLiving) {
-					var4.hitEntity((EntityLiving)entity);
-					if(var4.stackSize <= 0) {
-						var4.onItemDestroyedByUse(this);
+		int damage = this.inventory.getDamageVsEntity(entity);
+
+		// check if the player is holding a weapon
+		boolean holdingWeapon = false;
+		ItemStack equipped = this.getCurrentEquippedItem();
+		if (equipped != null) {
+			holdingWeapon = equipped.getItem() != null && this.isWeapon(equipped.getItem().shiftedIndex);
+		}
+
+		// only deal damage if health is above 4 hearts, or if you're holding a weapon
+		if (this.health <= 8 && !holdingWeapon) {
+			this.worldObj.playSoundAtEntity(this, "random.hurt", this.getSoundVolume(), (this.rand.nextFloat() - this.rand.nextFloat()) * 0.1F + 0.8F);
+			damage = 0;
+		}
+
+		if(damage > 0) {
+			boolean attacked = entity.attackEntityFrom(this, damage, this.getAttackMessage());
+			if(attacked) {
+				ItemStack heldItemStack = this.getCurrentEquippedItem();
+
+				if(heldItemStack != null && entity instanceof EntityLiving) {
+					heldItemStack.hitEntity((EntityLiving)entity);
+
+					if(heldItemStack.stackSize <= 0) {
+						heldItemStack.onItemDestroyedByUse(this);
 						this.destroyCurrentEquippedItem();
 					}
 				}

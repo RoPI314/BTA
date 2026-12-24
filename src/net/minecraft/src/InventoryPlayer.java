@@ -3,7 +3,7 @@ package net.minecraft.src;
 import net.minecraft.client.Minecraft;
 
 public class InventoryPlayer implements IInventory {
-	public ItemStack[] mainInventory = new ItemStack[37];
+	public ItemStack[] mainInventory = new ItemStack[36];
 	public ItemStack[] armorInventory = new ItemStack[4];
 	public ItemStack[] craftingInventory = new ItemStack[4];
 	public int currentItem = 0;
@@ -50,7 +50,11 @@ public class InventoryPlayer implements IInventory {
 	}
 
 	public void setCurrentSlot(int slot) {
-		if(this.currentItem != slot) Minecraft.mcInstance.playerController.resetBlockRemoving();
+		if(this.currentItem != slot) {
+			PlayerController pc = Minecraft.mcInstance.playerController;
+			if (pc != null) pc.resetBlockRemoving();
+		}
+
 		this.currentItem = slot;
 	}
 
@@ -62,8 +66,10 @@ public class InventoryPlayer implements IInventory {
 	}
 
 	public void slotChanged(int slot) {
-		// reset mining progress if the held slot changed
-		if (slot == this.currentItem) Minecraft.mcInstance.playerController.resetBlockRemoving();
+		if (slot == this.currentItem) {
+			PlayerController pc = Minecraft.mcInstance.playerController;
+			if (pc != null) pc.resetBlockRemoving();
+		}
 	}
 
 	public void changeCurrentItem(int direction) {
@@ -278,7 +284,7 @@ public class InventoryPlayer implements IInventory {
 	}
 
 	public String getInvName() {
-		return "Inventory";
+		return Localization.get("gui.inventory");
 	}
 
 	public int getInventoryStackLimit() {

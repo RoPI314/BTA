@@ -122,18 +122,26 @@ public class PlayerControllerSP extends PlayerController {
 		this.mc.sndManager.playRandomMusicIfReady();
 
 		// Debug!
-		if (Keyboard.isKeyDown(Keyboard.KEY_RSHIFT)) {
-			// this.mc.theWorld.setWorldTime(24000L * 4 + 12000L);
-			// System.out.println(this.mc.theWorld.getCurrentDayFromNoon());
+		/* if (Keyboard.getEventKey() == Keyboard.KEY_RSHIFT && Keyboard.getEventKeyState()) {
+			for (Item item : Item.itemsList) {
+				if (item == null) continue;
+				this.mc.thePlayer.dropPlayerItem(new ItemStack(item, 1));
+			}
 
-			// EntitySkeleton skeleton = new EntitySkeleton(this.mc.theWorld);
-			// skeleton.setPosition(this.mc.thePlayer.posX, this.mc.thePlayer.posY, this.mc.thePlayer.posZ);
-			// this.mc.theWorld.spawnEntityInWorld(skeleton);
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.stoneOvenIdle, 32));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.brickOvenIdle, 32));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.chest, 32));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.minecartTrack, 32));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.minecartBox, 32));
 
-			// this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.torch, 64));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.axeSteel));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.axeDiamond));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.wood, 64));
 
-			// System.out.println("Pos: " + this.mc.thePlayer.posX + ", " + this.mc.thePlayer.posY + ", " + this.mc.thePlayer.posZ);
-			// this.mc.thePlayer.kill();
-		}
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.helmetDiamond));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.plateDiamond));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.legsDiamond));
+			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.bootsDiamond));
+		}*/
 	}
 }

@@ -42,6 +42,7 @@ public class EntityPig extends EntityAnimal {
 	}
 
 	protected int getDropItemId() {
+		if (this.fire > 0) return Item.burntMeat.shiftedIndex;
 		return Item.porkRaw.shiftedIndex;
 	}
 }

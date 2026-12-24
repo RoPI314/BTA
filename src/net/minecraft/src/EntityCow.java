@@ -59,7 +59,7 @@ public class EntityCow extends EntityAnimal {
 
                 if (this.getDistanceSqToEntity(entity) <= kickRange * kickRange) {
                     this.kickCooldown = 0;
-                    entity.attackEntityFrom(this, 8, "%s was pummeled to death by a Cow");
+                    entity.attackEntityFrom(this, 7, "%s was pummeled to death by a Cow");
                 }
             }
         }

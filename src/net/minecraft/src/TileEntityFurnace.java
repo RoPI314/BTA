@@ -43,7 +43,7 @@ public class TileEntityFurnace extends TileEntity implements IInventory {
 	}
 
 	public String getInvName() {
-		return "Furnace";
+		return Localization.get("gui.furnace");
 	}
 
 	public void readFromNBT(NBTTagCompound var1) {
@@ -172,16 +172,27 @@ public class TileEntityFurnace extends TileEntity implements IInventory {
 
 	}
 
+	public boolean isSmeltable(ItemStack stack) {
+		return this.getCookedItem(stack.itemID) >= 0;
+	}
+
+	public boolean isFuel(ItemStack stack) {
+		return this.getItemBurnTime(stack) > 0;
+	}
+
 	private int getCookedItem(int var1) {
 		return var1 == Item.ironChunk.shiftedIndex ? Item.ironNugget.shiftedIndex : (var1 == Block.oreIron.blockID ? Item.ingotIron.shiftedIndex : (var1 == Block.oreGold.blockID ? Item.ingotGold.shiftedIndex : (var1 == Block.oreDiamond.blockID ? Item.diamond.shiftedIndex : (var1 == Item.porkRaw.shiftedIndex ? Item.porkCooked.shiftedIndex : (var1 == Block.cobblestone.blockID ? Block.stone.blockID : -1)))));
 	}
 
-	private int getItemBurnTime(ItemStack var1) {
-		if(var1 == null) {
+	private int getItemBurnTime(ItemStack itemStack) {
+		if(itemStack == null) {
 			return 0;
 		} else {
-			int var2 = var1.getItem().shiftedIndex;
-			return var2 < 256 && Block.blocksList[var2].material == Material.wood ? 300 : (var2 == Item.stick.shiftedIndex ? 100 : (var2 == Item.coal.shiftedIndex ? 1600 : (var2 == Item.bucketLava.shiftedIndex ? 20000 : 0)));
+			int itemID = itemStack.getItem().shiftedIndex;
+			return itemID < 256 && Block.blocksList[itemID] != null && Block.blocksList[itemID].material == Material.wood ? 300
+					: (itemID == Item.stick.shiftedIndex ? 100
+					   : (itemID == Item.coal.shiftedIndex ? 1600
+						  : (itemID == Item.bucketLava.shiftedIndex ? 20000 : 0)));
 		}
 	}
 }

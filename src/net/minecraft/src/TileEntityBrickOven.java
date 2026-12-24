@@ -45,7 +45,7 @@ public class TileEntityBrickOven extends TileEntity implements IInventory {
 	}
 
 	public String getInvName() {
-		return "Brick Oven";
+		return Localization.get("gui.brick_oven");
 	}
 
 	public void readFromNBT(NBTTagCompound var1) {
@@ -183,6 +183,14 @@ public class TileEntityBrickOven extends TileEntity implements IInventory {
 
 	}
 
+	public boolean isSmeltable(ItemStack stack) {
+		return this.getCookedItem(stack.itemID) >= 0;
+	}
+
+	public boolean isFuel(ItemStack stack) {
+		return this.getItemBurnTime(stack) > 0;
+	}
+
 	private int getCookedItem(int var1) {
 		return var1 == Item.ironChunk.shiftedIndex ? Item.ironNugget.shiftedIndex : (var1 == Item.porkRaw.shiftedIndex ? Item.porkCooked.shiftedIndex : -1);
 	}
@@ -214,6 +222,10 @@ public class TileEntityBrickOven extends TileEntity implements IInventory {
 			if(itemID == Block.planks.blockID) return sawdust * 16;
 			if(itemID == Item.coalDust.shiftedIndex) return sawdust * 32;
 			if(itemID == Block.wood.blockID || itemID == Item.coal.shiftedIndex) return sawdust * 64;
+
+			if(itemID < 256 && Block.blocksList[itemID] != null) {
+				if (Block.blocksList[itemID].material == Material.wood) return sawdust * 16;
+			}
 		}
 
 		return 0;
