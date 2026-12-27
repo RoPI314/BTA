@@ -40,6 +40,8 @@ public class GameSettings {
 	public KeyBinding keyBindZoom = new KeyBinding("Zoom", Keyboard.KEY_C);
 	public KeyBinding keyBindDropModifier = new KeyBinding("Drop Modifier", Keyboard.KEY_LCONTROL);
 
+	public KeyBinding keyBindDebug = new KeyBinding("Debug menu", Keyboard.KEY_F4);
+
 	public KeyBinding[] keyBindings = new KeyBinding[]{
 			this.keyBindForward,
 			this.keyBindLeft,
@@ -52,7 +54,8 @@ public class GameSettings {
 			this.keyBindInventory,
 			this.keyBindChat,
 			this.keyBindToggleFog,
-			this.keyBindZoom
+			this.keyBindZoom,
+			this.keyBindDebug
 	};
 
 	public GameSettings(Minecraft var1, File var2) {

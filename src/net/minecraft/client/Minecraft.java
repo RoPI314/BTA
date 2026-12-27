@@ -841,6 +841,11 @@ public abstract class Minecraft implements Runnable {
 													}
 												}
 
+												// singleplayer only
+												if(!this.isMultiplayerWorld() && this.currentScreen == null && Keyboard.getEventKey() == this.options.keyBindDebug.keyCode) {
+													this.displayGuiScreen(new GuiDebugMenu());
+												}
+
 												if(this.isMultiplayerWorld() && Keyboard.getEventKey() == this.options.keyBindChat.keyCode) {
 													this.displayGuiScreen(new GuiChat());
 												}

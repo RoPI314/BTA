@@ -44,14 +44,14 @@ public class PlayerControllerSP extends PlayerController {
 		return var7;
 	}
 
-	public void clickBlock(int var1, int var2, int var3, int var4) {
-		int var5 = this.mc.theWorld.getBlockId(var1, var2, var3);
+	public void clickBlock(int x, int y, int z, int var4) {
+		int var5 = this.mc.theWorld.getBlockId(x, y, z);
 		if(var5 > 0 && this.curBlockDamage == 0.0F) {
-			Block.blocksList[var5].onBlockClicked(this.mc.theWorld, var1, var2, var3, this.mc.thePlayer);
+			Block.blocksList[var5].onBlockClicked(this.mc.theWorld, x, y, z, this.mc.thePlayer);
 		}
 
 		if(var5 > 0 && Block.blocksList[var5].blockStrength(this.mc.thePlayer) >= 1.0F) {
-			this.sendBlockRemoved(var1, var2, var3, var4);
+			this.sendBlockRemoved(x, y, z, var4);
 		}
 
 	}
@@ -120,28 +120,5 @@ public class PlayerControllerSP extends PlayerController {
 		this.monsterSpawner.onUpdate(this.mc.theWorld);
 		this.animalSpawner.onUpdate(this.mc.theWorld);
 		this.mc.sndManager.playRandomMusicIfReady();
-
-		// Debug!
-		/* if (Keyboard.getEventKey() == Keyboard.KEY_RSHIFT && Keyboard.getEventKeyState()) {
-			for (Item item : Item.itemsList) {
-				if (item == null) continue;
-				this.mc.thePlayer.dropPlayerItem(new ItemStack(item, 1));
-			}
-
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.stoneOvenIdle, 32));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.brickOvenIdle, 32));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.chest, 32));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.minecartTrack, 32));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.minecartBox, 32));
-
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.axeSteel));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.axeDiamond));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Block.wood, 64));
-
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.helmetDiamond));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.plateDiamond));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.legsDiamond));
-			this.mc.thePlayer.dropPlayerItem(new ItemStack(Item.bootsDiamond));
-		}*/
 	}
 }
