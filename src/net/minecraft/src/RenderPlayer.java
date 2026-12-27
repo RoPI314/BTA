@@ -87,7 +87,7 @@ public class RenderPlayer extends RenderLiving {
 			this.modelBipedMain.bipedRightArm.renderWithRotation(1.0F / 16.0F);
 			GL11.glTranslatef(-(1.0F / 16.0F), 7.0F / 16.0F, 1.0F / 16.0F);
 			float var4;
-			if(var3.itemID < 256 && RenderBlocks.renderItemIn3d(Block.blocksList[var3.itemID].getRenderType())) {
+			if(RenderBlocks.getBlockToRender(var3.itemID) != null) {
 				var4 = 0.5F;
 				GL11.glTranslatef(0.0F, 3.0F / 16.0F, -(5.0F / 16.0F));
 				var4 *= 12.0F / 16.0F;

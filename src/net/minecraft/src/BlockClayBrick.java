@@ -117,6 +117,4 @@ public class BlockClayBrick extends Block {
 	public boolean renderAsNormalBlock() {
 		return false;
 	}
-
-	public int getRenderType() { return 100; }
 }

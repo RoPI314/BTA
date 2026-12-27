@@ -5,10 +5,10 @@ import java.util.Random;
 public class BlockStep extends Block {
 	private boolean blockType;
 
-	public BlockStep(int var1, boolean var2) {
-		super(var1, 6, Material.rock);
-		this.blockType = var2;
-		if(!var2) {
+	public BlockStep(int blockID, boolean blockType) {
+		super(blockID, 6, Material.rock);
+		this.blockType = blockType;
+		if(!blockType) {
 			this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F);
 		}
 

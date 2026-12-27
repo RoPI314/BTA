@@ -37,11 +37,11 @@ public class RenderItem extends Render {
 		float var16;
 		float var17;
 		float var18;
-		if(var10.itemID < 256 && RenderBlocks.renderItemIn3d(Block.blocksList[var10.itemID].getRenderType())) {
+		if(RenderBlocks.getBlockToRender(var10.itemID) != null) {
 			GL11.glRotatef(var12, 0.0F, 1.0F, 0.0F);
 			this.loadTexture("/terrain.png");
 			float var27 = 0.25F;
-			if(!Block.blocksList[var10.itemID].renderAsNormalBlock() && var10.itemID != Block.stairSingle.blockID) {
+			if(!RenderBlocks.getBlockToRender(var10.itemID).renderAsNormalBlock() && var10.itemID != Block.stairSingle.blockID) {
 				var27 = 0.5F;
 			}
 
@@ -56,7 +56,7 @@ public class RenderItem extends Render {
 					GL11.glTranslatef(var16, var17, var18);
 				}
 
-				this.itemRenderBlocks.renderBlockOnInventory(Block.blocksList[var10.itemID]);
+				this.itemRenderBlocks.renderBlockOnInventory(RenderBlocks.getBlockToRender(var10.itemID));
 				GL11.glPopMatrix();
 			}
 		} else {
@@ -104,8 +104,8 @@ public class RenderItem extends Render {
 
 	public void renderItemIntoGUI(FontRenderer var1, RenderEngine var2, ItemStack var3, int var4, int var5) {
 		if(var3 != null) {
-			if(var3.itemID < 256 && RenderBlocks.renderItemIn3d(Block.blocksList[var3.itemID].getRenderType())) {
-				int var6 = var3.itemID;
+			if(RenderBlocks.getBlockToRender(var3.itemID) != null) {
+				int var6 = RenderBlocks.getBlockToRender(var3.itemID).blockID;
 				var2.bindTexture(var2.getTexture("/terrain.png"));
 				Block var7 = Block.blocksList[var6];
 				GL11.glPushMatrix();

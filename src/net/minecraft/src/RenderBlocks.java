@@ -68,9 +68,6 @@ public class RenderBlocks {
 		case 13:
 			var6 = this.renderBlockCactus(var1, var2, var3, var4);
 			break;
-		case 100:
-			var6 = this.renderStandardBlock(var1, var2, var3, var4);
-			break;
 		default:
 			var6 = false;
 		}
@@ -1772,11 +1769,63 @@ public class RenderBlocks {
 
 	}
 
+	// A thin, two-block-tall door scaled to fit in one block
+	private void renderDoorOnInventory(Block block) {
+		double minX = block.minX, minY = block.minY, minZ = block.minZ;
+		double maxX = block.maxX, maxY = block.maxY, maxZ = block.maxZ;
+		block.setBlockBounds(0.0F, 0.0F, 13.0F / 32.0F, 1.0F, 1.0F, 19.0F / 32.0F);
+
+		GL11.glPushMatrix();
+		GL11.glScalef(0.5F, 0.5F, 0.5F);
+		GL11.glTranslatef(-0.5F, -1.0F, -0.5F);
+		Tessellator tessellator = Tessellator.instance;
+
+		for(int half = 0; half < 2; ++half) {
+			// the upper half's texture is one row above the lower half's
+			int texture = block.blockIndexInTexture - half * 16;
+			double y = (double)half;
+
+			if(half == 0) {
+				tessellator.startDrawingQuads();
+				tessellator.setNormal(0.0F, -1.0F, 0.0F);
+				this.renderBottomFace(block, 0.0D, y, 0.0D, texture);
+				tessellator.draw();
+			}
+			if(half == 1) {
+				tessellator.startDrawingQuads();
+				tessellator.setNormal(0.0F, 1.0F, 0.0F);
+				this.renderTopFace(block, 0.0D, y, 0.0D, texture);
+				tessellator.draw();
+			}
+			tessellator.startDrawingQuads();
+			tessellator.setNormal(0.0F, 0.0F, -1.0F);
+			this.renderEastFace(block, 0.0D, y, 0.0D, texture);
+			tessellator.draw();
+			tessellator.startDrawingQuads();
+			tessellator.setNormal(0.0F, 0.0F, 1.0F);
+			this.renderWestFace(block, 0.0D, y, 0.0D, texture);
+			tessellator.draw();
+			tessellator.startDrawingQuads();
+			tessellator.setNormal(-1.0F, 0.0F, 0.0F);
+			this.renderNorthFace(block, 0.0D, y, 0.0D, texture);
+			tessellator.draw();
+			tessellator.startDrawingQuads();
+			tessellator.setNormal(1.0F, 0.0F, 0.0F);
+			this.renderSouthFace(block, 0.0D, y, 0.0D, texture);
+			tessellator.draw();
+		}
+
+		GL11.glPopMatrix();
+		block.setBlockBounds((float)minX, (float)minY, (float)minZ, (float)maxX, (float)maxY, (float)maxZ);
+	}
+
 	public void renderBlockOnInventory(Block var1) {
 		byte var2 = -1;
 		Tessellator var3 = Tessellator.instance;
 		int var4 = var1.getRenderType();
-		if(var4 == 0) {
+		if(var4 == 7) {
+			this.renderDoorOnInventory(var1);
+		} else if(var4 == 0) {
 			var1.setBlockBoundsForItemRender();
 			GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
 			var3.startDrawingQuads();
@@ -1950,6 +1999,16 @@ public class RenderBlocks {
 	}
 
 	public static boolean renderItemIn3d(int var0) {
-		return var0 == 0 ? true : (var0 == 13 ? true : (var0 == 10 ? true : var0 == 11));
+		return var0 == 0 || var0 == 7 || var0 == 10 || var0 == 11 || var0 == 13;
+	}
+
+	/** The block to draw in 3D for this item ID, or null to draw its flat icon. */
+	public static Block getBlockToRender(int itemID) {
+		// door items borrow the model of the block they place
+		if(itemID == Item.doorWood.shiftedIndex) return Block.doorWood;
+		if(itemID == Item.doorSteel.shiftedIndex) return Block.doorSteel;
+
+		if(itemID < 256 && renderItemIn3d(Block.blocksList[itemID].getRenderType())) return Block.blocksList[itemID];
+		return null;
 	}
 }

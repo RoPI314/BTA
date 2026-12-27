@@ -46,6 +46,7 @@ public class World implements IBlockAccess {
 	private IChunkProvider chunkProvider;
 	public File saveDirectory;
 	public long randomSeed;
+	public boolean cheatsEnabled = false;
 	private NBTTagCompound nbtCompoundPlayer;
 	public long sizeOnDisk;
 	// Game version this world was last saved with (null if it was saved before versions were recorded)
@@ -204,6 +205,8 @@ public class World implements IBlockAccess {
 				this.sizeOnDisk = NBT.getLong("SizeOnDisk");
 				this.snowCovered = NBT.getBoolean("SnowCovered");
 				this.isBloodmoon = NBT.getBoolean("BloodMoon");
+				// worlds made before this option existed keep their cheats
+				this.cheatsEnabled = !NBT.hasKey("cheatsEnabled") || NBT.getBoolean("cheatsEnabled");
 				if(NBT.hasKey("Version")) {
 					this.savedVersion = NBT.getString("Version");
 				}
@@ -343,6 +346,7 @@ public class World implements IBlockAccess {
 		var1.setLong("SizeOnDisk", this.sizeOnDisk);
 		var1.setBoolean("SnowCovered", this.snowCovered);
 		var1.setBoolean("BloodMoon", this.isBloodmoon);
+		var1.setBoolean("cheatsEnabled", this.cheatsEnabled);
 		var1.setLong("LastPlayed", System.currentTimeMillis());
 		var1.setString("Version", net.minecraft.client.Minecraft.version);
 		if(this.createdVersion != null) {
