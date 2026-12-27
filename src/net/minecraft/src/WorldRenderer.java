@@ -78,6 +78,32 @@ public class WorldRenderer {
 		GL11.glTranslatef((float)this.posXClip, (float)this.posYClip, (float)this.posZClip);
 	}
 
+	// Recorded into the chunk's display list, using the same blending as the breaking animation
+	private void renderOverlays(RenderBlocks renderBlocks, ArrayList<int[]> overlays) {
+		if(overlays.isEmpty()) {
+			return;
+		}
+
+		GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT | GL11.GL_POLYGON_BIT | GL11.GL_CURRENT_BIT);
+		GL11.glEnable(GL11.GL_BLEND);
+		GL11.glBlendFunc(GL11.GL_DST_COLOR, GL11.GL_SRC_COLOR);
+		GL11.glDisable(GL11.GL_ALPHA_TEST);
+		GL11.glDisable(GL11.GL_FOG);
+		GL11.glDepthMask(false);
+		GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL);
+		GL11.glPolygonOffset(-3.0F, -3.0F);
+		GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.5F);
+
+		tessellator.startDrawingQuads();
+		tessellator.disableColor(); // block shading must not tint the overlay
+		for(int[] o : overlays) {
+			renderBlocks.renderBlockUsingTexture(Block.blocksList[o[3]], o[0], o[1], o[2], o[4]);
+		}
+		tessellator.draw();
+
+		GL11.glPopAttrib();
+	}
+
 	public void updateRenderer() {
 		if(this.needsUpdate) {
 			++chunksUpdated;
@@ -104,6 +130,7 @@ public class WorldRenderer {
 				boolean var12 = false;
 				boolean var13 = false;
 				boolean var14 = false;
+				ArrayList<int[]> overlays = new ArrayList<int[]>();
 
 				for(int var15 = var2; var15 < var5; ++var15) {
 					for(int var16 = var3; var16 < var6; ++var16) {
@@ -142,6 +169,11 @@ public class WorldRenderer {
 									var12 = true;
 								} else if(var20 == var11) {
 									var13 |= var10.renderBlockByRenderType(block, var17, var15, var16);
+
+									int overlay = block.getOverlayTexture(var9, var17, var15, var16);
+									if(overlay >= 0) {
+										overlays.add(new int[]{var17, var15, var16, var18, overlay});
+									}
 								}
 							}
 						}
@@ -150,6 +182,7 @@ public class WorldRenderer {
 
 				if(var14) {
 					tessellator.draw();
+					this.renderOverlays(var10, overlays);
 					GL11.glPopMatrix();
 					GL11.glEndList();
 					tessellator.setTranslationD(0.0D, 0.0D, 0.0D);

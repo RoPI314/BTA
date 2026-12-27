@@ -284,6 +284,12 @@ public class Block {
 		return this.getBlockTextureFromSideAndMetadata(side, blockAccess.getBlockMetadata(x, y, z));
 	}
 
+	// Terrain texture index to multiply over this block, or -1 for none.
+	// 240 to 249 are the breaking stages.
+	public int getOverlayTexture(IBlockAccess blockAccess, int x, int y, int z) {
+		return -1;
+	}
+
 	public int getBlockTextureFromSideAndMetadata(int side, int metadata) {
 		return this.getBlockTextureFromSide(side);
 	}

@@ -33,11 +33,21 @@ public class BlockClayBrick extends Block {
 			if(var6 < 15) {
 				++var6;
 				world.setBlockMetadataWithNotify(x, y, z, var6);
+				world.markBlockNeedsUpdate(x, y, z); // redraw the crack overlay
 				this.checkDried(world, x, y, z);
 			}
 
 			world.spawnParticle("steam", (double)x + 0.5D, (double)y + this.maxY, (double)z + 0.5D, 0.0D, 0.0D, 0.0D);
 		}
+	}
+
+	public int getOverlayTexture(IBlockAccess blockAccess, int x, int y, int z) {
+		int metadata = blockAccess.getBlockMetadata(x, y, z);
+		if(this.dried || metadata <= 0) {
+			return -1;
+		}
+
+		return 240 + Math.min(9, metadata * 10 / this.dryingTime);
 	}
 
 	public int getBlockTextureFromSide(int side) {
