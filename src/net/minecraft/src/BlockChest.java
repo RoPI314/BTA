@@ -10,16 +10,16 @@ public class BlockChest extends BlockContainer {
 		this.blockIndexInTexture = 26;
 	}
 
-	public int getBlockTexture(IBlockAccess var1, int var2, int var3, int var4, int var5) {
-		if(var5 == 1) {
+	public int getBlockTexture(IBlockAccess blockAccess, int x, int y, int z, int side) {
+		if(side == 1) {
 			return this.blockIndexInTexture - 1;
-		} else if(var5 == 0) {
+		} else if(side == 0) {
 			return this.blockIndexInTexture - 1;
 		} else {
-			int var6 = var1.getBlockId(var2, var3, var4 - 1);
-			int var7 = var1.getBlockId(var2, var3, var4 + 1);
-			int var8 = var1.getBlockId(var2 - 1, var3, var4);
-			int var9 = var1.getBlockId(var2 + 1, var3, var4);
+			int var6 = blockAccess.getBlockId(x, y, z - 1);
+			int var7 = blockAccess.getBlockId(x, y, z + 1);
+			int var8 = blockAccess.getBlockId(x - 1, y, z);
+			int var9 = blockAccess.getBlockId(x + 1, y, z);
 			int var10;
 			int var11;
 			int var12;
@@ -43,16 +43,16 @@ public class BlockChest extends BlockContainer {
 						var14 = 4;
 					}
 
-					return var5 == var14 ? this.blockIndexInTexture + 1 : this.blockIndexInTexture;
-				} else if(var5 != 4 && var5 != 5) {
+					return side == var14 ? this.blockIndexInTexture + 1 : this.blockIndexInTexture;
+				} else if(side != 4 && side != 5) {
 					var10 = 0;
 					if(var8 == this.blockID) {
 						var10 = -1;
 					}
 
-					var11 = var1.getBlockId(var8 == this.blockID ? var2 - 1 : var2 + 1, var3, var4 - 1);
-					var12 = var1.getBlockId(var8 == this.blockID ? var2 - 1 : var2 + 1, var3, var4 + 1);
-					if(var5 == 3) {
+					var11 = blockAccess.getBlockId(var8 == this.blockID ? x - 1 : x + 1, y, z - 1);
+					var12 = blockAccess.getBlockId(var8 == this.blockID ? x - 1 : x + 1, y, z + 1);
+					if(side == 3) {
 						var10 = -1 - var10;
 					}
 
@@ -65,19 +65,19 @@ public class BlockChest extends BlockContainer {
 						var13 = 2;
 					}
 
-					return (var5 == var13 ? this.blockIndexInTexture + 16 : this.blockIndexInTexture + 32) + var10;
+					return (side == var13 ? this.blockIndexInTexture + 16 : this.blockIndexInTexture + 32) + var10;
 				} else {
 					return this.blockIndexInTexture;
 				}
-			} else if(var5 != 2 && var5 != 3) {
+			} else if(side != 2 && side != 3) {
 				var10 = 0;
 				if(var6 == this.blockID) {
 					var10 = -1;
 				}
 
-				var11 = var1.getBlockId(var2 - 1, var3, var6 == this.blockID ? var4 - 1 : var4 + 1);
-				var12 = var1.getBlockId(var2 + 1, var3, var6 == this.blockID ? var4 - 1 : var4 + 1);
-				if(var5 == 4) {
+				var11 = blockAccess.getBlockId(x - 1, y, var6 == this.blockID ? z - 1 : z + 1);
+				var12 = blockAccess.getBlockId(x + 1, y, var6 == this.blockID ? z - 1 : z + 1);
+				if(side == 4) {
 					var10 = -1 - var10;
 				}
 
@@ -90,7 +90,7 @@ public class BlockChest extends BlockContainer {
 					var13 = 4;
 				}
 
-				return (var5 == var13 ? this.blockIndexInTexture + 16 : this.blockIndexInTexture + 32) + var10;
+				return (side == var13 ? this.blockIndexInTexture + 16 : this.blockIndexInTexture + 32) + var10;
 			} else {
 				return this.blockIndexInTexture;
 			}

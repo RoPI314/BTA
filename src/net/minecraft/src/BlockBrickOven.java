@@ -77,14 +77,14 @@ public class BlockBrickOven extends BlockContainer {
 		var1.setBlockMetadataWithNotify(var2, var3, var4, var9);
 	}
 
-	public int getBlockTexture(IBlockAccess var1, int var2, int var3, int var4, int var5) {
-		if(var5 == 1) {
+	public int getBlockTexture(IBlockAccess blockAccess, int x, int y, int z, int side) {
+		if(side == 1) {
 			return 46;
-		} else if(var5 == 0) {
+		} else if(side == 0) {
 			return Block.looseBrick.blockIndexInTexture;
 		} else {
-			int var6 = var1.getBlockMetadata(var2, var3, var4);
-			return var5 != var6 ? this.blockIndexInTexture : (this.isActive ? 63 : 62);
+			int var6 = blockAccess.getBlockMetadata(x, y, z);
+			return side != var6 ? this.blockIndexInTexture : (this.isActive ? 63 : 62);
 		}
 	}
 

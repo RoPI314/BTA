@@ -189,8 +189,8 @@ public class BlockStairs extends Block {
 		return this.modelBlock.getBlockTextureFromSide(var1);
 	}
 
-	public int getBlockTexture(IBlockAccess var1, int var2, int var3, int var4, int var5) {
-		return this.modelBlock.getBlockTexture(var1, var2, var3, var4, var5);
+	public int getBlockTexture(IBlockAccess blockAccess, int x, int y, int z, int side) {
+		return this.modelBlock.getBlockTexture(blockAccess, x, y, z, side);
 	}
 
 	public int tickRate() {

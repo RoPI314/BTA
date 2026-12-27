@@ -27,7 +27,7 @@ public class Block {
 	public static final Block dirt = (new BlockDirt(3, 2)).setHardness(1.0F).setStepSound(soundGravelFootstep).setBlockName("dirt");
 	public static final Block cobblestone = (new Block(4, 16, Material.rock)).setHardness(7.0F).setResistance(10.0F).setStepSound(soundStoneFootstep).setBlockName("cobblestone");
 	public static final Block planks = (new Block(5, 4, Material.wood)).setHardness(3.2F).setResistance(5.0F).setStepSound(soundWoodFootstep).setBlockName("planks");
-	public static final Block sapling = (new BlockSapling(6, 15)).setHardness(0.0F).setStepSound(soundGrassFootstep).setBlockName("sapling");
+	public static final Block sapling = (new BlockSapling(6, 119)).setHardness(0.0F).setStepSound(soundGrassFootstep).setBlockName("sapling");
 	public static final Block bedrock = (new Block(7, 17, Material.rock)).setHardness(-1.0F).setResistance(6000000.0F).setStepSound(soundStoneFootstep).setBlockName("bedrock");
 
 	public static final Block waterMoving = (new BlockFlowing(8, Material.water)).setHardness(100.0F).setLightOpacity(3).setBlockName("water_moving");
@@ -274,8 +274,8 @@ public class Block {
 		return var5 == 0 && this.minY > 0.0D || var5 == 1 && this.maxY < 1.0D || var5 == 2 && this.minZ > 0.0D || var5 == 3 && this.maxZ < 1.0D || var5 == 4 && this.minX > 0.0D || var5 == 5 && this.maxX < 1.0D || !var1.isBlockNormalCube(var2, var3, var4);
 	}
 
-	public int getBlockTexture(IBlockAccess var1, int var2, int var3, int var4, int var5) {
-		return this.getBlockTextureFromSideAndMetadata(var5, var1.getBlockMetadata(var2, var3, var4));
+	public int getBlockTexture(IBlockAccess blockAccess, int x, int y, int z, int side) {
+		return this.getBlockTextureFromSideAndMetadata(side, blockAccess.getBlockMetadata(x, y, z));
 	}
 
 	public int getBlockTextureFromSideAndMetadata(int side, int metadata) {

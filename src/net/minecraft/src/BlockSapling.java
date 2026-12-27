@@ -3,10 +3,10 @@ package net.minecraft.src;
 import java.util.Random;
 
 public class BlockSapling extends BlockFlower {
-	protected BlockSapling(int var1, int var2) {
-		super(var1, var2);
-		float var3 = 0.4F;
-		this.setBlockBounds(0.5F - var3, 0.0F, 0.5F - var3, 0.5F + var3, var3 * 2.0F, 0.5F + var3);
+	protected BlockSapling(int blockID, int textureIndex) {
+		super(blockID, textureIndex);
+		float width = 0.4F;
+		this.setBlockBounds(0.5F - width, 0.0F, 0.5F - width, 0.5F + width, width * 2.0F, 0.5F + width);
 	}
 
 	public void updateTick(World world, int x, int y, int z, Random random) {
@@ -27,6 +27,14 @@ public class BlockSapling extends BlockFlower {
 				}
 			}
 		}
+	}
 
+	protected int getGrowingStage(int metadata) {
+        return MathHelper.floor_float(metadata / 4.0F);
+	}
+
+	@Override
+	public int getBlockTextureFromSideAndMetadata(int side, int metadata) {
+		return this.blockIndexInTexture + this.getGrowingStage(metadata);
 	}
 }

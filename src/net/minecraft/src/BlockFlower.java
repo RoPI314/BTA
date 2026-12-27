@@ -3,9 +3,9 @@ package net.minecraft.src;
 import java.util.Random;
 
 public class BlockFlower extends Block {
-	protected BlockFlower(int var1, int var2) {
-		super(var1, Material.plants);
-		this.blockIndexInTexture = var2;
+	protected BlockFlower(int blockID, int textureIndex) {
+		super(blockID, Material.plants);
+		this.blockIndexInTexture = textureIndex;
 		this.setTickOnLoad(true);
 		float var3 = 0.2F;
 		this.setBlockBounds(0.5F - var3, 0.0F, 0.5F - var3, 0.5F + var3, var3 * 3.0F, 0.5F + var3);

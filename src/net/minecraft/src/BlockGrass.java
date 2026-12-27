@@ -14,13 +14,13 @@ public class BlockGrass extends Block {
 				|| held.itemID == Item.shovelDiamond.shiftedIndex);
 	}
 
-	public int getBlockTexture(IBlockAccess var1, int var2, int var3, int var4, int var5) {
-		if(var5 == 1) {
+	public int getBlockTexture(IBlockAccess blockAccess, int x, int y, int z, int side) {
+		if(side == 1) {
 			return 0;
-		} else if(var5 == 0) {
+		} else if(side == 0) {
 			return 2;
 		} else {
-			Material var6 = var1.getBlockMaterial(var2, var3 + 1, var4);
+			Material var6 = blockAccess.getBlockMaterial(x, y + 1, z);
 			return var6 != Material.snow && var6 != Material.craftedSnow ? 3 : 68;
 		}
 	}
