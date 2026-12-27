@@ -38,7 +38,7 @@ public class Item {
 	public static Item shovelGold = (new ItemSpade(28, 0)).setIconIndex(84).setItemName("shovel_gold");
 	public static Item pickaxeGold = (new ItemPickaxe(29, 0)).setIconIndex(100).setItemName("pickaxe_gold");
 	public static Item axeGold = (new ItemAxe(30, 0)).setIconIndex(116).setItemName("axe_gold");
-	public static Item silk = (new Item(31)).setIconIndex(8).setItemName("silk");
+	public static Item silk = (new Item(31)).setIconIndex(8).setItemName("silk").addTag("minecraft:string");
 	public static Item feather = (new Item(32)).setIconIndex(24).setItemName("feather");
 	public static Item gunpowder = (new Item(33)).setIconIndex(40).setItemName("gunpowder");
 

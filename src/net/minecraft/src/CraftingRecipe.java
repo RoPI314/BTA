@@ -3,11 +3,11 @@ package net.minecraft.src;
 public class CraftingRecipe implements IRecipe {
 	private int width;
 	private int height;
-	private int[] ingredientMap;
+	private Ingredient[] ingredientMap;
 	private ItemStack resultStack;
 	public final int resultId;
 
-	public CraftingRecipe(int var1, int var2, int[] var3, ItemStack var4) {
+	public CraftingRecipe(int var1, int var2, Ingredient[] var3, ItemStack var4) {
 		this.resultId = var4.itemID;
 		this.width = var1;
 		this.height = var2;
@@ -40,7 +40,7 @@ public class CraftingRecipe implements IRecipe {
 			for(int var6 = 0; var6 < 3; ++var6) {
 				int var7 = var5 - var2;
 				int var8 = var6 - var3;
-				int var9 = -1;
+				Ingredient var9 = null;
 				if(var7 >= 0 && var8 >= 0 && var7 < this.width && var8 < this.height) {
 					if(var4) {
 						var9 = this.ingredientMap[this.width - var7 - 1 + var8 * this.width];
@@ -49,7 +49,8 @@ public class CraftingRecipe implements IRecipe {
 					}
 				}
 
-				if(var1[var5 + var6 * 3] != var9) {
+				int id = var1[var5 + var6 * 3];
+				if(var9 == null ? id != -1 : !var9.matches(id)) {
 					return false;
 				}
 			}
@@ -77,6 +78,15 @@ public class CraftingRecipe implements IRecipe {
 				grid.decrStackSize(i, 1);
 			}
 		}
+	}
+
+	public int tagCount() {
+		int count = 0;
+		for(Ingredient ingredient : this.ingredientMap) {
+			if(ingredient != null && ingredient.isTag()) ++count;
+		}
+
+		return count;
 	}
 
 	public int getRecipeSize() {

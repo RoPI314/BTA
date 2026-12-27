@@ -2,47 +2,52 @@ package net.minecraft.src;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class ShapelessRecipe implements IRecipe {
-    private int[] ingredients;
+    private Ingredient[] ingredients;
     private List extraOutputs = new ArrayList();
     private ItemStack resultStack;
-    private HashMap damageMap = new HashMap();
+    private Map<Ingredient, Integer> damageMap = new LinkedHashMap<Ingredient, Integer>();
     public final int resultId;
 
-    public ShapelessRecipe(int[] ingredients, ItemStack result) {
+    public ShapelessRecipe(Ingredient[] ingredients, ItemStack result) {
         this.ingredients = ingredients;
         this.resultStack = result;
         this.resultId = result.itemID;
     }
 
     public boolean matchesGrid(int[] grid) {
-        List remaining = new ArrayList();
-        for(int i = 0; i < this.ingredients.length; ++i) {
-            remaining.add(Integer.valueOf(this.ingredients[i]));
-        }
-
+        List<Integer> items = new ArrayList<Integer>();
         for(int i = 0; i < grid.length; ++i) {
-            if(grid[i] == -1) {
-                continue;
-            }
+            if(grid[i] != -1) items.add(Integer.valueOf(grid[i]));
+        }
 
-            // each grid item must use up one remaining ingredient
-            if(!remaining.remove(Integer.valueOf(grid[i]))) {
-                return false;
+        return items.size() == this.ingredients.length && this.assign(items, 0, new boolean[items.size()]);
+    }
+
+    // Tries every pairing, since a tag and a name can both accept the same item
+    private boolean assign(List<Integer> items, int item, boolean[] used) {
+        if(item == items.size()) return true;
+
+        for(int i = 0; i < this.ingredients.length; ++i) {
+            if(!used[i] && this.ingredients[i].matches(items.get(item).intValue())) {
+                used[i] = true;
+                if(this.assign(items, item + 1, used)) return true;
+                used[i] = false;
             }
         }
 
-        return remaining.isEmpty();
+        return false;
     }
 
     public ItemStack craftResult(int[] grid) {
         return new ItemStack(this.resultStack.itemID, this.resultStack.stackSize);
     }
 
-    public ShapelessRecipe setDamagedOnCraft(Item tool, int amount) {
-        this.damageMap.put(Integer.valueOf(tool.shiftedIndex), Integer.valueOf(amount));
+    public ShapelessRecipe setDamagedOnCraft(String tool, int amount) {
+        this.damageMap.put(new Ingredient(tool), Integer.valueOf(amount));
         return this;
     }
 
@@ -72,7 +77,14 @@ public class ShapelessRecipe implements IRecipe {
                 continue;
             }
 
-            Integer damage = (Integer)this.damageMap.get(Integer.valueOf(stack.itemID));
+            Integer damage = null;
+            for(Map.Entry<Ingredient, Integer> entry : this.damageMap.entrySet()) {
+                if(entry.getKey().matches(stack.itemID)) {
+                    damage = entry.getValue();
+                    break;
+                }
+            }
+
             if(damage != null) {
                 stack.damageItem(damage.intValue());
                 if(stack.stackSize <= 0) {
@@ -82,6 +94,15 @@ public class ShapelessRecipe implements IRecipe {
                 grid.decrStackSize(i, 1);
             }
         }
+    }
+
+    public int tagCount() {
+        int count = 0;
+        for(Ingredient ingredient : this.ingredients) {
+            if(ingredient.isTag()) ++count;
+        }
+
+        return count;
     }
 
     public int recipeSize() {

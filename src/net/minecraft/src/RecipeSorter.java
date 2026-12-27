@@ -12,6 +12,9 @@ public class RecipeSorter implements Comparator {
 	public int compare(Object var1, Object var2) {
 		int var3 = ((IRecipe)var1).recipeSize();
 		int var4 = ((IRecipe)var2).recipeSize();
-		return var4 < var3 ? -1 : (var4 > var3 ? 1 : 0);
+		if(var3 != var4) return var4 < var3 ? -1 : 1;
+
+		// same size: exact recipes are checked before tag recipes
+		return ((IRecipe)var1).tagCount() - ((IRecipe)var2).tagCount();
 	}
 }

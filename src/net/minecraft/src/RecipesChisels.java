@@ -3,12 +3,12 @@ package net.minecraft.src;
 public class RecipesChisels {
 	public void addRecipes(CraftingManager craftingManager) {
 		// Pointy Stick
-		craftingManager.addRecipe(new ItemStack(Item.pointyStick, 1), "#", Character.valueOf('#'), Item.stick);
+		craftingManager.addRecipe(new ItemStack(Item.pointyStick, 1), "#", Character.valueOf('#'), "stick");
 
 		// Sharp Stone
-		craftingManager.addRecipe(new ItemStack(Item.sharpStone, 1), "#", Character.valueOf('#'), Item.looseStone);
+		craftingManager.addRecipe(new ItemStack(Item.sharpStone, 1), "#", Character.valueOf('#'), "loose_stone");
 
 		// Iron Chisel
-		craftingManager.addRecipe(new ItemStack(Item.ironChisel, 1), "##", "##", Character.valueOf('#'), Item.ironNugget);
+		craftingManager.addRecipe(new ItemStack(Item.ironChisel, 1), "##", "##", Character.valueOf('#'), "iron_nugget");
 	}
 }
