@@ -14,7 +14,7 @@ public class BlockRedstoneWire extends Block {
 		return this.blockIndexInTexture + (metadata > 0 ? 16 : 0);
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		return null;
 	}
 
@@ -148,72 +148,72 @@ public class BlockRedstoneWire extends Block {
 
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
-		super.onBlockAdded(var1, var2, var3, var4);
-		this.updateAndPropagateCurrentStrength(var1, var2, var3, var4);
-		var1.notifyBlocksOfNeighborChange(var2, var3 + 1, var4, this.blockID);
-		var1.notifyBlocksOfNeighborChange(var2, var3 - 1, var4, this.blockID);
-		this.notifyWireNeighborsOfNeighborChange(var1, var2 - 1, var3, var4);
-		this.notifyWireNeighborsOfNeighborChange(var1, var2 + 1, var3, var4);
-		this.notifyWireNeighborsOfNeighborChange(var1, var2, var3, var4 - 1);
-		this.notifyWireNeighborsOfNeighborChange(var1, var2, var3, var4 + 1);
-		if(var1.isBlockNormalCube(var2 - 1, var3, var4)) {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2 - 1, var3 + 1, var4);
+	public void onBlockAdded(World world, int x, int y, int z) {
+		super.onBlockAdded(world, x, y, z);
+		this.updateAndPropagateCurrentStrength(world, x, y, z);
+		world.notifyBlocksOfNeighborChange(x, y + 1, z, this.blockID);
+		world.notifyBlocksOfNeighborChange(x, y - 1, z, this.blockID);
+		this.notifyWireNeighborsOfNeighborChange(world, x - 1, y, z);
+		this.notifyWireNeighborsOfNeighborChange(world, x + 1, y, z);
+		this.notifyWireNeighborsOfNeighborChange(world, x, y, z - 1);
+		this.notifyWireNeighborsOfNeighborChange(world, x, y, z + 1);
+		if(world.isBlockNormalCube(x - 1, y, z)) {
+			this.notifyWireNeighborsOfNeighborChange(world, x - 1, y + 1, z);
 		} else {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2 - 1, var3 - 1, var4);
+			this.notifyWireNeighborsOfNeighborChange(world, x - 1, y - 1, z);
 		}
 
-		if(var1.isBlockNormalCube(var2 + 1, var3, var4)) {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2 + 1, var3 + 1, var4);
+		if(world.isBlockNormalCube(x + 1, y, z)) {
+			this.notifyWireNeighborsOfNeighborChange(world, x + 1, y + 1, z);
 		} else {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2 + 1, var3 - 1, var4);
+			this.notifyWireNeighborsOfNeighborChange(world, x + 1, y - 1, z);
 		}
 
-		if(var1.isBlockNormalCube(var2, var3, var4 - 1)) {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2, var3 + 1, var4 - 1);
+		if(world.isBlockNormalCube(x, y, z - 1)) {
+			this.notifyWireNeighborsOfNeighborChange(world, x, y + 1, z - 1);
 		} else {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2, var3 - 1, var4 - 1);
+			this.notifyWireNeighborsOfNeighborChange(world, x, y - 1, z - 1);
 		}
 
-		if(var1.isBlockNormalCube(var2, var3, var4 + 1)) {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2, var3 + 1, var4 + 1);
+		if(world.isBlockNormalCube(x, y, z + 1)) {
+			this.notifyWireNeighborsOfNeighborChange(world, x, y + 1, z + 1);
 		} else {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2, var3 - 1, var4 + 1);
+			this.notifyWireNeighborsOfNeighborChange(world, x, y - 1, z + 1);
 		}
 
 	}
 
-	public void onBlockRemoval(World var1, int var2, int var3, int var4) {
-		super.onBlockRemoval(var1, var2, var3, var4);
-		var1.notifyBlocksOfNeighborChange(var2, var3 + 1, var4, this.blockID);
-		var1.notifyBlocksOfNeighborChange(var2, var3 - 1, var4, this.blockID);
-		this.updateAndPropagateCurrentStrength(var1, var2, var3, var4);
-		this.notifyWireNeighborsOfNeighborChange(var1, var2 - 1, var3, var4);
-		this.notifyWireNeighborsOfNeighborChange(var1, var2 + 1, var3, var4);
-		this.notifyWireNeighborsOfNeighborChange(var1, var2, var3, var4 - 1);
-		this.notifyWireNeighborsOfNeighborChange(var1, var2, var3, var4 + 1);
-		if(var1.isBlockNormalCube(var2 - 1, var3, var4)) {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2 - 1, var3 + 1, var4);
+	public void onBlockRemoval(World world, int x, int y, int z) {
+		super.onBlockRemoval(world, x, y, z);
+		world.notifyBlocksOfNeighborChange(x, y + 1, z, this.blockID);
+		world.notifyBlocksOfNeighborChange(x, y - 1, z, this.blockID);
+		this.updateAndPropagateCurrentStrength(world, x, y, z);
+		this.notifyWireNeighborsOfNeighborChange(world, x - 1, y, z);
+		this.notifyWireNeighborsOfNeighborChange(world, x + 1, y, z);
+		this.notifyWireNeighborsOfNeighborChange(world, x, y, z - 1);
+		this.notifyWireNeighborsOfNeighborChange(world, x, y, z + 1);
+		if(world.isBlockNormalCube(x - 1, y, z)) {
+			this.notifyWireNeighborsOfNeighborChange(world, x - 1, y + 1, z);
 		} else {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2 - 1, var3 - 1, var4);
+			this.notifyWireNeighborsOfNeighborChange(world, x - 1, y - 1, z);
 		}
 
-		if(var1.isBlockNormalCube(var2 + 1, var3, var4)) {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2 + 1, var3 + 1, var4);
+		if(world.isBlockNormalCube(x + 1, y, z)) {
+			this.notifyWireNeighborsOfNeighborChange(world, x + 1, y + 1, z);
 		} else {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2 + 1, var3 - 1, var4);
+			this.notifyWireNeighborsOfNeighborChange(world, x + 1, y - 1, z);
 		}
 
-		if(var1.isBlockNormalCube(var2, var3, var4 - 1)) {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2, var3 + 1, var4 - 1);
+		if(world.isBlockNormalCube(x, y, z - 1)) {
+			this.notifyWireNeighborsOfNeighborChange(world, x, y + 1, z - 1);
 		} else {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2, var3 - 1, var4 - 1);
+			this.notifyWireNeighborsOfNeighborChange(world, x, y - 1, z - 1);
 		}
 
-		if(var1.isBlockNormalCube(var2, var3, var4 + 1)) {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2, var3 + 1, var4 + 1);
+		if(world.isBlockNormalCube(x, y, z + 1)) {
+			this.notifyWireNeighborsOfNeighborChange(world, x, y + 1, z + 1);
 		} else {
-			this.notifyWireNeighborsOfNeighborChange(var1, var2, var3 - 1, var4 + 1);
+			this.notifyWireNeighborsOfNeighborChange(world, x, y - 1, z + 1);
 		}
 
 	}
@@ -227,20 +227,20 @@ public class BlockRedstoneWire extends Block {
 		}
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		int var6 = var1.getBlockMetadata(var2, var3, var4);
-		boolean var7 = this.canPlaceBlockAt(var1, var2, var3, var4);
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		int var6 = world.getBlockMetadata(x, y, z);
+		boolean var7 = this.canPlaceBlockAt(world, x, y, z);
 		if(!var7) {
-			this.dropBlockAsItem(var1, (ItemStack)null, var2, var3, var4, var6);
-			var1.setBlockWithNotify(var2, var3, var4, 0);
+			this.dropBlockAsItem(world, (ItemStack)null, x, y, z, var6);
+			world.setBlockWithNotify(x, y, z, 0);
 		} else {
-			this.updateAndPropagateCurrentStrength(var1, var2, var3, var4);
+			this.updateAndPropagateCurrentStrength(world, x, y, z);
 		}
 
-		super.onNeighborBlockChange(var1, var2, var3, var4, var5);
+		super.onNeighborBlockChange(world, x, y, z, blockID);
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		return Item.redstone.shiftedIndex;
 	}
 
@@ -286,12 +286,12 @@ public class BlockRedstoneWire extends Block {
 		return this.wiresProvidePower;
 	}
 
-	public void randomDisplayTick(World var1, int var2, int var3, int var4, Random var5) {
-		if(var1.getBlockMetadata(var2, var3, var4) > 0) {
-			double var6 = (double)var2 + 0.5D + ((double)var5.nextFloat() - 0.5D) * 0.2D;
-			double var8 = (double)((float)var3 + 1.0F / 16.0F);
-			double var10 = (double)var4 + 0.5D + ((double)var5.nextFloat() - 0.5D) * 0.2D;
-			var1.spawnParticle("reddust", var6, var8, var10, 0.0D, 0.0D, 0.0D);
+	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
+		if(world.getBlockMetadata(x, y, z) > 0) {
+			double var6 = (double) x + 0.5D + ((double) random.nextFloat() - 0.5D) * 0.2D;
+			double var8 = (double)((float) y + 1.0F / 16.0F);
+			double var10 = (double) z + 0.5D + ((double) random.nextFloat() - 0.5D) * 0.2D;
+			world.spawnParticle("reddust", var6, var8, var10, 0.0D, 0.0D, 0.0D);
 		}
 
 	}

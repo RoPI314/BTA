@@ -18,24 +18,24 @@ public class BlockFlowing extends BlockFluid {
 		var1.markBlockNeedsUpdate(var2, var3, var4);
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
-		int var6 = this.getFlowDecay(var1, var2, var3, var4);
+	public void updateTick(World world, int x, int y, int z, Random random) {
+		int var6 = this.getFlowDecay(world, x, y, z);
 		boolean var7 = true;
 		int var8;
 		if(var6 > 0) {
 			byte var9 = -100;
 			this.numAdjacentSources = 0;
-			int var10 = this.getSmallestFlowDecay(var1, var2 - 1, var3, var4, var9);
-			var10 = this.getSmallestFlowDecay(var1, var2 + 1, var3, var4, var10);
-			var10 = this.getSmallestFlowDecay(var1, var2, var3, var4 - 1, var10);
-			var10 = this.getSmallestFlowDecay(var1, var2, var3, var4 + 1, var10);
+			int var10 = this.getSmallestFlowDecay(world, x - 1, y, z, var9);
+			var10 = this.getSmallestFlowDecay(world, x + 1, y, z, var10);
+			var10 = this.getSmallestFlowDecay(world, x, y, z - 1, var10);
+			var10 = this.getSmallestFlowDecay(world, x, y, z + 1, var10);
 			var8 = var10 + this.fluidType;
 			if(var8 >= 8 || var10 < 0) {
 				var8 = -1;
 			}
 
-			if(this.getFlowDecay(var1, var2, var3 + 1, var4) >= 0) {
-				int var11 = this.getFlowDecay(var1, var2, var3 + 1, var4);
+			if(this.getFlowDecay(world, x, y + 1, z) >= 0) {
+				int var11 = this.getFlowDecay(world, x, y + 1, z);
 				if(var11 >= 8) {
 					var8 = var11;
 				} else {
@@ -44,14 +44,14 @@ public class BlockFlowing extends BlockFluid {
 			}
 
 			if(this.numAdjacentSources >= 2 && this.material == Material.water) {
-				if(var1.isBlockNormalCube(var2, var3 - 1, var4)) {
+				if(world.isBlockNormalCube(x, y - 1, z)) {
 					var8 = 0;
-				} else if(var1.getBlockMaterial(var2, var3 - 1, var4) == this.material && var1.getBlockMetadata(var2, var3, var4) == 0) {
+				} else if(world.getBlockMaterial(x, y - 1, z) == this.material && world.getBlockMetadata(x, y, z) == 0) {
 					var8 = 0;
 				}
 			}
 
-			if(this.material == Material.lava && var6 < 8 && var8 < 8 && var8 > var6 && var5.nextInt(4) != 0) {
+			if(this.material == Material.lava && var6 < 8 && var8 < 8 && var8 > var6 && random.nextInt(4) != 0) {
 				var8 = var6;
 				var7 = false;
 			}
@@ -59,27 +59,27 @@ public class BlockFlowing extends BlockFluid {
 			if(var8 != var6) {
 				var6 = var8;
 				if(var8 < 0) {
-					var1.setBlockWithNotify(var2, var3, var4, 0);
+					world.setBlockWithNotify(x, y, z, 0);
 				} else {
-					var1.setBlockMetadataWithNotify(var2, var3, var4, var8);
-					var1.scheduleBlockUpdate(var2, var3, var4, this.blockID);
-					var1.notifyBlocksOfNeighborChange(var2, var3, var4, this.blockID);
+					world.setBlockMetadataWithNotify(x, y, z, var8);
+					world.scheduleBlockUpdate(x, y, z, this.blockID);
+					world.notifyBlocksOfNeighborChange(x, y, z, this.blockID);
 				}
 			} else if(var7) {
-				this.updateFlow(var1, var2, var3, var4);
+				this.updateFlow(world, x, y, z);
 			}
 		} else {
-			this.updateFlow(var1, var2, var3, var4);
+			this.updateFlow(world, x, y, z);
 		}
 
-		if(this.liquidCanDisplaceBlock(var1, var2, var3 - 1, var4)) {
+		if(this.liquidCanDisplaceBlock(world, x, y - 1, z)) {
 			if(var6 >= 8) {
-				var1.setBlockAndMetadataWithNotify(var2, var3 - 1, var4, this.blockID, var6);
+				world.setBlockAndMetadataWithNotify(x, y - 1, z, this.blockID, var6);
 			} else {
-				var1.setBlockAndMetadataWithNotify(var2, var3 - 1, var4, this.blockID, var6 + 8);
+				world.setBlockAndMetadataWithNotify(x, y - 1, z, this.blockID, var6 + 8);
 			}
-		} else if(var6 >= 0 && (var6 == 0 || this.blockBlocksFlow(var1, var2, var3 - 1, var4))) {
-			boolean[] var12 = this.getOptimalFlowDirections(var1, var2, var3, var4);
+		} else if(var6 >= 0 && (var6 == 0 || this.blockBlocksFlow(world, x, y - 1, z))) {
+			boolean[] var12 = this.getOptimalFlowDirections(world, x, y, z);
 			var8 = var6 + this.fluidType;
 			if(var6 >= 8) {
 				var8 = 1;
@@ -90,19 +90,19 @@ public class BlockFlowing extends BlockFluid {
 			}
 
 			if(var12[0]) {
-				this.flowIntoBlock(var1, var2 - 1, var3, var4, var8);
+				this.flowIntoBlock(world, x - 1, y, z, var8);
 			}
 
 			if(var12[1]) {
-				this.flowIntoBlock(var1, var2 + 1, var3, var4, var8);
+				this.flowIntoBlock(world, x + 1, y, z, var8);
 			}
 
 			if(var12[2]) {
-				this.flowIntoBlock(var1, var2, var3, var4 - 1, var8);
+				this.flowIntoBlock(world, x, y, z - 1, var8);
 			}
 
 			if(var12[3]) {
-				this.flowIntoBlock(var1, var2, var3, var4 + 1, var8);
+				this.flowIntoBlock(world, x, y, z + 1, var8);
 			}
 		}
 
@@ -248,10 +248,10 @@ public class BlockFlowing extends BlockFluid {
 		return var5 == this.material ? false : (var5 == Material.lava ? false : !this.blockBlocksFlow(var1, var2, var3, var4));
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
-		super.onBlockAdded(var1, var2, var3, var4);
-		if(var1.getBlockId(var2, var3, var4) == this.blockID) {
-			var1.scheduleBlockUpdate(var2, var3, var4, this.blockID);
+	public void onBlockAdded(World world, int x, int y, int z) {
+		super.onBlockAdded(world, x, y, z);
+		if(world.getBlockId(x, y, z) == this.blockID) {
+			world.scheduleBlockUpdate(x, y, z, this.blockID);
 		}
 
 	}

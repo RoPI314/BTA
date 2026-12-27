@@ -65,18 +65,18 @@ public class BlockClayBrick extends Block {
 		return ok;
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		this.checkBlockCoordValid(var1, var2, var3, var4);
-		this.checkDried(var1, var2, var3, var4);
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		this.checkBlockCoordValid(world, x, y, z);
+		this.checkDried(world, x, y, z);
 	}
 
 	public void onEntityWalking(World var1, int var2, int var3, int var4, Entity var5) {
 		this.breakBrick(var1, var2, var3, var4);
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
-		this.checkBlockCoordValid(var1, var2, var3, var4);
-		this.checkDried(var1, var2, var3, var4);
+	public void onBlockAdded(World world, int x, int y, int z) {
+		this.checkBlockCoordValid(world, x, y, z);
+		this.checkDried(world, x, y, z);
 	}
 
 	protected final void breakBrick(World var1, int var2, int var3, int var4) {
@@ -100,7 +100,7 @@ public class BlockClayBrick extends Block {
 		return false;
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		return this.dried ? Item.brick.shiftedIndex : Item.clay.shiftedIndex;
 	}
 

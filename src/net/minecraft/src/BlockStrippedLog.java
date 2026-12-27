@@ -19,14 +19,14 @@ public class BlockStrippedLog extends Block {
 		this.setLevelBounds(var1.getBlockMetadata(var2, var3, var4));
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
-		this.setBlockBoundsBasedOnState(var1, var2, var3, var4);
-		return super.getCollisionBoundingBoxFromPool(var1, var2, var3, var4);
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
+		this.setBlockBoundsBasedOnState(world, x, y, z);
+		return super.getCollisionBoundingBoxFromPool(world, x, y, z);
 	}
 
-	public AxisAlignedBB getSelectedBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
-		this.setBlockBoundsBasedOnState(var1, var2, var3, var4);
-		return super.getSelectedBoundingBoxFromPool(var1, var2, var3, var4);
+	public AxisAlignedBB getSelectedBoundingBoxFromPool(World world, int x, int y, int z) {
+		this.setBlockBoundsBasedOnState(world, x, y, z);
+		return super.getSelectedBoundingBoxFromPool(world, x, y, z);
 	}
 
 	public void onBlockDestroyedByExplosion(World world, int x, int y, int z, int metadata) {
@@ -44,7 +44,7 @@ public class BlockStrippedLog extends Block {
 		return quantity;
 	}
 
-	public int idDropped(int metadata, ItemStack itemStack, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		int itemID = (metadata & 1) == 0 && metadata < 4 ? Item.stick.shiftedIndex : Item.sawdust.shiftedIndex;
 
 		if(itemStack != null) {
@@ -71,7 +71,7 @@ public class BlockStrippedLog extends Block {
 		return false;
 	}
 
-	public int getBlockTextureFromSide(int var1) {
-		return var1 <= 1 ? 105 : 104;
+	public int getBlockTextureFromSide(int side) {
+		return side <= 1 ? 105 : 104;
 	}
 }

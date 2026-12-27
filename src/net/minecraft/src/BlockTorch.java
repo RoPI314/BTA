@@ -12,7 +12,7 @@ public class BlockTorch extends Block {
 		this.setTickOnLoad(true);
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		return null;
 	}
 
@@ -58,59 +58,59 @@ public class BlockTorch extends Block {
 		var1.setBlockMetadataWithNotify(var2, var3, var4, var6);
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
-		super.updateTick(var1, var2, var3, var4, var5);
-		if(var1.getBlockMetadata(var2, var3, var4) == 0) {
-			this.onBlockAdded(var1, var2, var3, var4);
+	public void updateTick(World world, int x, int y, int z, Random random) {
+		super.updateTick(world, x, y, z, random);
+		if(world.getBlockMetadata(x, y, z) == 0) {
+			this.onBlockAdded(world, x, y, z);
 		}
 
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
+	public void onBlockAdded(World world, int x, int y, int z) {
 		byte var5 = 0;
-		if(var1.isBlockNormalCube(var2 - 1, var3, var4)) {
+		if(world.isBlockNormalCube(x - 1, y, z)) {
 			var5 = 1;
-		} else if(var1.isBlockNormalCube(var2 + 1, var3, var4)) {
+		} else if(world.isBlockNormalCube(x + 1, y, z)) {
 			var5 = 2;
-		} else if(var1.isBlockNormalCube(var2, var3, var4 - 1)) {
+		} else if(world.isBlockNormalCube(x, y, z - 1)) {
 			var5 = 3;
-		} else if(var1.isBlockNormalCube(var2, var3, var4 + 1)) {
+		} else if(world.isBlockNormalCube(x, y, z + 1)) {
 			var5 = 4;
-		} else if(var1.isBlockNormalCube(var2, var3 - 1, var4)) {
+		} else if(world.isBlockNormalCube(x, y - 1, z)) {
 			var5 = 5;
 		}
 
-		var1.setBlockMetadataWithNotify(var2, var3, var4, var5);
-		this.checkIfAttachedToBlock(var1, var2, var3, var4);
+		world.setBlockMetadataWithNotify(x, y, z, var5);
+		this.checkIfAttachedToBlock(world, x, y, z);
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		if(this.checkIfAttachedToBlock(var1, var2, var3, var4)) {
-			int var6 = var1.getBlockMetadata(var2, var3, var4);
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		if(this.checkIfAttachedToBlock(world, x, y, z)) {
+			int var6 = world.getBlockMetadata(x, y, z);
 			boolean var7 = false;
-			if(!var1.isBlockNormalCube(var2 - 1, var3, var4) && var6 == 1) {
+			if(!world.isBlockNormalCube(x - 1, y, z) && var6 == 1) {
 				var7 = true;
 			}
 
-			if(!var1.isBlockNormalCube(var2 + 1, var3, var4) && var6 == 2) {
+			if(!world.isBlockNormalCube(x + 1, y, z) && var6 == 2) {
 				var7 = true;
 			}
 
-			if(!var1.isBlockNormalCube(var2, var3, var4 - 1) && var6 == 3) {
+			if(!world.isBlockNormalCube(x, y, z - 1) && var6 == 3) {
 				var7 = true;
 			}
 
-			if(!var1.isBlockNormalCube(var2, var3, var4 + 1) && var6 == 4) {
+			if(!world.isBlockNormalCube(x, y, z + 1) && var6 == 4) {
 				var7 = true;
 			}
 
-			if(!var1.isBlockNormalCube(var2, var3 - 1, var4) && var6 == 5) {
+			if(!world.isBlockNormalCube(x, y - 1, z) && var6 == 5) {
 				var7 = true;
 			}
 
 			if(var7) {
-				this.dropBlockAsItem(var1, (ItemStack)null, var2, var3, var4, var1.getBlockMetadata(var2, var3, var4));
-				var1.setBlockWithNotify(var2, var3, var4, 0);
+				this.dropBlockAsItem(world, (ItemStack)null, x, y, z, world.getBlockMetadata(x, y, z));
+				world.setBlockWithNotify(x, y, z, 0);
 			}
 		}
 
@@ -145,29 +145,29 @@ public class BlockTorch extends Block {
 		return super.collisionRayTrace(var1, var2, var3, var4, var5, var6);
 	}
 
-	public void randomDisplayTick(World var1, int var2, int var3, int var4, Random var5) {
+	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
 		if(this.isLit) {
-			int var6 = var1.getBlockMetadata(var2, var3, var4);
-			double var7 = (double)((float)var2 + 0.5F);
-			double var9 = (double)((float)var3 + 0.7F);
-			double var11 = (double)((float)var4 + 0.5F);
+			int var6 = world.getBlockMetadata(x, y, z);
+			double var7 = (double)((float) x + 0.5F);
+			double var9 = (double)((float) y + 0.7F);
+			double var11 = (double)((float) z + 0.5F);
 			double var13 = (double)0.22F;
 			double var15 = (double)0.27F;
 			if(var6 == 1) {
-				var1.spawnParticle("smoke", var7 - var15, var9 + var13, var11, 0.0D, 0.0D, 0.0D);
-				var1.spawnParticle("flame", var7 - var15, var9 + var13, var11, 0.0D, 0.0D, 0.0D);
+				world.spawnParticle("smoke", var7 - var15, var9 + var13, var11, 0.0D, 0.0D, 0.0D);
+				world.spawnParticle("flame", var7 - var15, var9 + var13, var11, 0.0D, 0.0D, 0.0D);
 			} else if(var6 == 2) {
-				var1.spawnParticle("smoke", var7 + var15, var9 + var13, var11, 0.0D, 0.0D, 0.0D);
-				var1.spawnParticle("flame", var7 + var15, var9 + var13, var11, 0.0D, 0.0D, 0.0D);
+				world.spawnParticle("smoke", var7 + var15, var9 + var13, var11, 0.0D, 0.0D, 0.0D);
+				world.spawnParticle("flame", var7 + var15, var9 + var13, var11, 0.0D, 0.0D, 0.0D);
 			} else if(var6 == 3) {
-				var1.spawnParticle("smoke", var7, var9 + var13, var11 - var15, 0.0D, 0.0D, 0.0D);
-				var1.spawnParticle("flame", var7, var9 + var13, var11 - var15, 0.0D, 0.0D, 0.0D);
+				world.spawnParticle("smoke", var7, var9 + var13, var11 - var15, 0.0D, 0.0D, 0.0D);
+				world.spawnParticle("flame", var7, var9 + var13, var11 - var15, 0.0D, 0.0D, 0.0D);
 			} else if(var6 == 4) {
-				var1.spawnParticle("smoke", var7, var9 + var13, var11 + var15, 0.0D, 0.0D, 0.0D);
-				var1.spawnParticle("flame", var7, var9 + var13, var11 + var15, 0.0D, 0.0D, 0.0D);
+				world.spawnParticle("smoke", var7, var9 + var13, var11 + var15, 0.0D, 0.0D, 0.0D);
+				world.spawnParticle("flame", var7, var9 + var13, var11 + var15, 0.0D, 0.0D, 0.0D);
 			} else {
-				var1.spawnParticle("smoke", var7, var9, var11, 0.0D, 0.0D, 0.0D);
-				var1.spawnParticle("flame", var7, var9, var11, 0.0D, 0.0D, 0.0D);
+				world.spawnParticle("smoke", var7, var9, var11, 0.0D, 0.0D, 0.0D);
+				world.spawnParticle("flame", var7, var9, var11, 0.0D, 0.0D, 0.0D);
 			}
 
 		}

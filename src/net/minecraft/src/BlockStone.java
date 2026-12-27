@@ -44,7 +44,7 @@ public class BlockStone extends Block {
 		return 2 + random.nextInt(3);
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		return Item.gravelChunk.shiftedIndex;
 	}
 

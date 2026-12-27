@@ -74,8 +74,8 @@ public class BlockReed extends Block {
 		return world.getBlockMaterial(x, y - 1, z + 1) == Material.water;
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		this.checkBlockCoordValid(var1, var2, var3, var4);
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		this.checkBlockCoordValid(world, x, y, z);
 	}
 
 	protected final void checkBlockCoordValid(World var1, int var2, int var3, int var4) {
@@ -90,11 +90,11 @@ public class BlockReed extends Block {
 		return this.canPlaceBlockAt(var1, var2, var3, var4);
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		return null;
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		return Item.reed.shiftedIndex;
 	}
 

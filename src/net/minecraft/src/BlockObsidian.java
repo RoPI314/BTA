@@ -14,7 +14,7 @@ public class BlockObsidian extends BlockStone {
 		return 1;
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		return Block.obsidian.blockID;
 	}
 }

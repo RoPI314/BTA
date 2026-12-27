@@ -5,8 +5,8 @@ public class BlockJukeBox extends Block {
 		super(var1, var2, Material.wood);
 	}
 
-	public int getBlockTextureFromSide(int var1) {
-		return this.blockIndexInTexture + (var1 == 1 ? 1 : 0);
+	public int getBlockTextureFromSide(int side) {
+		return this.blockIndexInTexture + (side == 1 ? 1 : 0);
 	}
 
 	public boolean blockActivated(World var1, int var2, int var3, int var4, EntityPlayer var5) {
@@ -32,13 +32,13 @@ public class BlockJukeBox extends Block {
 		var1.spawnEntityInWorld(var14);
 	}
 
-	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int var6, float var7) {
+	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int metadata, float chance) {
 		if(!world.multiplayerWorld) {
-			if(var6 > 0) {
-				this.ejectRecord(world, x, y, z, var6);
+			if(metadata > 0) {
+				this.ejectRecord(world, x, y, z, metadata);
 			}
 
-			super.dropBlockAsItemWithChance(world, itemStack, x, y, z, var6, var7);
+			super.dropBlockAsItemWithChance(world, itemStack, x, y, z, metadata, chance);
 		}
 
 	}

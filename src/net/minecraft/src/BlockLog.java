@@ -14,7 +14,7 @@ public class BlockLog extends Block {
 	}
 
 	@Override
-	public int idDropped(int var1, ItemStack itemStack, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		boolean isAxe = itemStack != null && (itemStack.getItem() instanceof ItemAxe);
 
 		return isAxe ? Block.wood.blockID : Item.bark.shiftedIndex;
@@ -43,7 +43,7 @@ public class BlockLog extends Block {
 		}
 	}
 
-	public int getBlockTextureFromSide(int var1) {
-		return var1 <= 1 ? 21 : 20;
+	public int getBlockTextureFromSide(int side) {
+		return side <= 1 ? 21 : 20;
 	}
 }

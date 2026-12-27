@@ -15,34 +15,34 @@ public class BlockStep extends Block {
 		this.setLightOpacity(255);
 	}
 
-	public int getBlockTextureFromSide(int var1) {
-		return var1 <= 1 ? 6 : 5;
+	public int getBlockTextureFromSide(int side) {
+		return side <= 1 ? 6 : 5;
 	}
 
 	public boolean isOpaqueCube() {
 		return this.blockType;
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
 		if(this == Block.stairSingle) {
 		}
 
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
+	public void onBlockAdded(World world, int x, int y, int z) {
 		if(this != Block.stairSingle) {
-			super.onBlockAdded(var1, var2, var3, var4);
+			super.onBlockAdded(world, x, y, z);
 		}
 
-		int var5 = var1.getBlockId(var2, var3 - 1, var4);
+		int var5 = world.getBlockId(x, y - 1, z);
 		if(var5 == stairSingle.blockID) {
-			var1.setBlockWithNotify(var2, var3, var4, 0);
-			var1.setBlockWithNotify(var2, var3 - 1, var4, Block.stairDouble.blockID);
+			world.setBlockWithNotify(x, y, z, 0);
+			world.setBlockWithNotify(x, y - 1, z, Block.stairDouble.blockID);
 		}
 
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		return Block.stairSingle.blockID;
 	}
 
@@ -50,11 +50,11 @@ public class BlockStep extends Block {
 		return this.blockType;
 	}
 
-	public boolean shouldSideBeRendered(IBlockAccess var1, int var2, int var3, int var4, int var5) {
+	public boolean shouldSideBeRendered(IBlockAccess blockAccess, int x, int y, int z, int side) {
 		if(this != Block.stairSingle) {
-			super.shouldSideBeRendered(var1, var2, var3, var4, var5);
+			super.shouldSideBeRendered(blockAccess, x, y, z, side);
 		}
 
-		return var5 == 1 ? true : (!super.shouldSideBeRendered(var1, var2, var3, var4, var5) ? false : (var5 == 0 ? true : var1.getBlockId(var2, var3, var4) != this.blockID));
+		return side == 1 ? true : (!super.shouldSideBeRendered(blockAccess, x, y, z, side) ? false : (side == 0 ? true : blockAccess.getBlockId(x, y, z) != this.blockID));
 	}
 }

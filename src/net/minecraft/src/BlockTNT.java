@@ -7,14 +7,14 @@ public class BlockTNT extends Block {
 		super(var1, var2, Material.tnt);
 	}
 
-	public int getBlockTextureFromSide(int var1) {
-		return var1 == 0 ? this.blockIndexInTexture + 2 : (var1 == 1 ? this.blockIndexInTexture + 1 : this.blockIndexInTexture);
+	public int getBlockTextureFromSide(int side) {
+		return side == 0 ? this.blockIndexInTexture + 2 : (side == 1 ? this.blockIndexInTexture + 1 : this.blockIndexInTexture);
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		if(var5 > 0 && Block.blocksList[var5].canProvidePower() && var1.isBlockIndirectlyGettingPowered(var2, var3, var4)) {
-			this.onBlockDestroyedByPlayer(var1, (EntityPlayer)null, var2, var3, var4, 0);
-			var1.setBlockWithNotify(var2, var3, var4, 0);
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		if(blockID > 0 && Block.blocksList[blockID].canProvidePower() && world.isBlockIndirectlyGettingPowered(x, y, z)) {
+			this.onBlockDestroyedByPlayer(world, (EntityPlayer)null, x, y, z, 0);
+			world.setBlockWithNotify(x, y, z, 0);
 		}
 
 	}

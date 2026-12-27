@@ -8,37 +8,37 @@ public class BlockCactus extends Block {
 		this.setTickOnLoad(true);
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
-		if(var1.getBlockId(var2, var3 + 1, var4) == 0) {
+	public void updateTick(World world, int x, int y, int z, Random random) {
+		if(world.getBlockId(x, y + 1, z) == 0) {
 			int var6;
-			for(var6 = 1; var1.getBlockId(var2, var3 - var6, var4) == this.blockID; ++var6) {
+			for(var6 = 1; world.getBlockId(x, y - var6, z) == this.blockID; ++var6) {
 			}
 
 			if(var6 < 3) {
-				int var7 = var1.getBlockMetadata(var2, var3, var4);
+				int var7 = world.getBlockMetadata(x, y, z);
 				if(var7 == 15) {
-					var1.setBlockWithNotify(var2, var3 + 1, var4, this.blockID);
-					var1.setBlockMetadataWithNotify(var2, var3, var4, 0);
+					world.setBlockWithNotify(x, y + 1, z, this.blockID);
+					world.setBlockMetadataWithNotify(x, y, z, 0);
 				} else {
-					var1.setBlockMetadataWithNotify(var2, var3, var4, var7 + 1);
+					world.setBlockMetadataWithNotify(x, y, z, var7 + 1);
 				}
 			}
 		}
 
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		float var5 = 1.0F / 16.0F;
-		return AxisAlignedBB.getBoundingBoxFromPool((double)((float)var2 + var5), (double)var3, (double)((float)var4 + var5), (double)((float)(var2 + 1) - var5), (double)((float)(var3 + 1) - var5), (double)((float)(var4 + 1) - var5));
+		return AxisAlignedBB.getBoundingBoxFromPool((double)((float) x + var5), (double) y, (double)((float) z + var5), (double)((float)(x + 1) - var5), (double)((float)(y + 1) - var5), (double)((float)(z + 1) - var5));
 	}
 
-	public AxisAlignedBB getSelectedBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getSelectedBoundingBoxFromPool(World world, int x, int y, int z) {
 		float var5 = 1.0F / 16.0F;
-		return AxisAlignedBB.getBoundingBoxFromPool((double)((float)var2 + var5), (double)var3, (double)((float)var4 + var5), (double)((float)(var2 + 1) - var5), (double)(var3 + 1), (double)((float)(var4 + 1) - var5));
+		return AxisAlignedBB.getBoundingBoxFromPool((double)((float) x + var5), (double) y, (double)((float) z + var5), (double)((float)(x + 1) - var5), (double)(y + 1), (double)((float)(z + 1) - var5));
 	}
 
-	public int getBlockTextureFromSide(int var1) {
-		return var1 == 1 ? this.blockIndexInTexture - 1 : (var1 == 0 ? this.blockIndexInTexture + 1 : this.blockIndexInTexture);
+	public int getBlockTextureFromSide(int side) {
+		return side == 1 ? this.blockIndexInTexture - 1 : (side == 0 ? this.blockIndexInTexture + 1 : this.blockIndexInTexture);
 	}
 
 	public boolean renderAsNormalBlock() {
@@ -57,10 +57,10 @@ public class BlockCactus extends Block {
 		return super.canPlaceBlockAt(var1, var2, var3, var4) && this.canBlockStay(var1, var2, var3, var4);
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		if(!this.canBlockStay(var1, var2, var3, var4)) {
-			this.dropBlockAsItem(var1, (ItemStack)null, var2, var3, var4, var1.getBlockMetadata(var2, var3, var4));
-			var1.setBlockWithNotify(var2, var3, var4, 0);
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		if(!this.canBlockStay(world, x, y, z)) {
+			this.dropBlockAsItem(world, (ItemStack)null, x, y, z, world.getBlockMetadata(x, y, z));
+			world.setBlockWithNotify(x, y, z, 0);
 		}
 
 	}

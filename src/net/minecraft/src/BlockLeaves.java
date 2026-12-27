@@ -12,10 +12,10 @@ public class BlockLeaves extends BlockLeavesBase {
 		this.setTickOnLoad(true);
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
 		this.decayCounter = 0;
-		this.updateCurrentLeaves(var1, var2, var3, var4);
-		super.onNeighborBlockChange(var1, var2, var3, var4, var5);
+		this.updateCurrentLeaves(world, x, y, z);
+		super.onNeighborBlockChange(world, x, y, z, blockID);
 	}
 
 	public void updateConnectedLeaves(World var1, int var2, int var3, int var4, int var5) {
@@ -76,15 +76,15 @@ public class BlockLeaves extends BlockLeavesBase {
 		}
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random random) {
-		int var6 = var1.getBlockMetadata(var2, var3, var4);
+	public void updateTick(World world, int x, int y, int z, Random random) {
+		int var6 = world.getBlockMetadata(x, y, z);
 		if(var6 == 0) {
 			this.decayCounter = 0;
-			this.updateCurrentLeaves(var1, var2, var3, var4);
+			this.updateCurrentLeaves(world, x, y, z);
 		} else if(var6 == 1) {
-			this.removeLeaves(var1, var2, var3, var4);
+			this.removeLeaves(world, x, y, z);
 		} else if(random.nextInt(10) == 0) {
-			this.updateCurrentLeaves(var1, var2, var3, var4);
+			this.updateCurrentLeaves(world, x, y, z);
 		}
 
 	}
@@ -98,15 +98,15 @@ public class BlockLeaves extends BlockLeavesBase {
 		return random.nextInt(50) == 0 ? 1 : 0;
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		return Block.sapling.blockID;
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		return null;
 	}
 
-	public boolean shouldSideBeRendered(IBlockAccess var1, int var2, int var3, int var4, int var5) {
+	public boolean shouldSideBeRendered(IBlockAccess blockAccess, int x, int y, int z, int side) {
 		return true;
 	}
 

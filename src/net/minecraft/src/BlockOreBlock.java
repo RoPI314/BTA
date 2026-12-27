@@ -6,7 +6,7 @@ public class BlockOreBlock extends Block {
 		this.blockIndexInTexture = var2;
 	}
 
-	public int getBlockTextureFromSide(int var1) {
-		return var1 == 1 ? this.blockIndexInTexture - 16 : (var1 == 0 ? this.blockIndexInTexture + 16 : this.blockIndexInTexture);
+	public int getBlockTextureFromSide(int side) {
+		return side == 1 ? this.blockIndexInTexture - 16 : (side == 0 ? this.blockIndexInTexture + 16 : this.blockIndexInTexture);
 	}
 }

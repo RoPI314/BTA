@@ -8,8 +8,8 @@ public class BlockWorkbench extends Block {
 		this.blockIndexInTexture = 59;
 	}
 
-	public int getBlockTextureFromSide(int var1) {
-		return var1 == 1 ? this.blockIndexInTexture - 16 : (var1 == 0 ? Block.wood.getBlockTextureFromSide(0) : 79);
+	public int getBlockTextureFromSide(int side) {
+		return side == 1 ? this.blockIndexInTexture - 16 : (side == 0 ? Block.wood.getBlockTextureFromSide(0) : 79);
 	}
 
 	public boolean blockActivated(World var1, int var2, int var3, int var4, EntityPlayer var5) {

@@ -8,7 +8,7 @@ public class BlockButton extends Block {
 		this.setTickOnLoad(true);
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		return null;
 	}
 
@@ -51,43 +51,43 @@ public class BlockButton extends Block {
 		var1.setBlockMetadataWithNotify(var2, var3, var4, var6 + var7);
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
-		if(var1.isBlockNormalCube(var2 - 1, var3, var4)) {
-			var1.setBlockMetadataWithNotify(var2, var3, var4, 1);
-		} else if(var1.isBlockNormalCube(var2 + 1, var3, var4)) {
-			var1.setBlockMetadataWithNotify(var2, var3, var4, 2);
-		} else if(var1.isBlockNormalCube(var2, var3, var4 - 1)) {
-			var1.setBlockMetadataWithNotify(var2, var3, var4, 3);
-		} else if(var1.isBlockNormalCube(var2, var3, var4 + 1)) {
-			var1.setBlockMetadataWithNotify(var2, var3, var4, 4);
+	public void onBlockAdded(World world, int x, int y, int z) {
+		if(world.isBlockNormalCube(x - 1, y, z)) {
+			world.setBlockMetadataWithNotify(x, y, z, 1);
+		} else if(world.isBlockNormalCube(x + 1, y, z)) {
+			world.setBlockMetadataWithNotify(x, y, z, 2);
+		} else if(world.isBlockNormalCube(x, y, z - 1)) {
+			world.setBlockMetadataWithNotify(x, y, z, 3);
+		} else if(world.isBlockNormalCube(x, y, z + 1)) {
+			world.setBlockMetadataWithNotify(x, y, z, 4);
 		}
 
-		this.checkIfAttachedToBlock(var1, var2, var3, var4);
+		this.checkIfAttachedToBlock(world, x, y, z);
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		if(this.checkIfAttachedToBlock(var1, var2, var3, var4)) {
-			int var6 = var1.getBlockMetadata(var2, var3, var4) & 7;
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		if(this.checkIfAttachedToBlock(world, x, y, z)) {
+			int var6 = world.getBlockMetadata(x, y, z) & 7;
 			boolean var7 = false;
-			if(!var1.isBlockNormalCube(var2 - 1, var3, var4) && var6 == 1) {
+			if(!world.isBlockNormalCube(x - 1, y, z) && var6 == 1) {
 				var7 = true;
 			}
 
-			if(!var1.isBlockNormalCube(var2 + 1, var3, var4) && var6 == 2) {
+			if(!world.isBlockNormalCube(x + 1, y, z) && var6 == 2) {
 				var7 = true;
 			}
 
-			if(!var1.isBlockNormalCube(var2, var3, var4 - 1) && var6 == 3) {
+			if(!world.isBlockNormalCube(x, y, z - 1) && var6 == 3) {
 				var7 = true;
 			}
 
-			if(!var1.isBlockNormalCube(var2, var3, var4 + 1) && var6 == 4) {
+			if(!world.isBlockNormalCube(x, y, z + 1) && var6 == 4) {
 				var7 = true;
 			}
 
 			if(var7) {
-				this.dropBlockAsItem(var1, (ItemStack)null, var2, var3, var4, var1.getBlockMetadata(var2, var3, var4));
-				var1.setBlockWithNotify(var2, var3, var4, 0);
+				this.dropBlockAsItem(world, (ItemStack)null, x, y, z, world.getBlockMetadata(x, y, z));
+				world.setBlockWithNotify(x, y, z, 0);
 			}
 		}
 
@@ -159,25 +159,25 @@ public class BlockButton extends Block {
 		}
 	}
 
-	public void onBlockRemoval(World var1, int var2, int var3, int var4) {
-		int var5 = var1.getBlockMetadata(var2, var3, var4);
+	public void onBlockRemoval(World world, int x, int y, int z) {
+		int var5 = world.getBlockMetadata(x, y, z);
 		if((var5 & 8) > 0) {
-			var1.notifyBlocksOfNeighborChange(var2, var3, var4, this.blockID);
+			world.notifyBlocksOfNeighborChange(x, y, z, this.blockID);
 			int var6 = var5 & 7;
 			if(var6 == 1) {
-				var1.notifyBlocksOfNeighborChange(var2 - 1, var3, var4, this.blockID);
+				world.notifyBlocksOfNeighborChange(x - 1, y, z, this.blockID);
 			} else if(var6 == 2) {
-				var1.notifyBlocksOfNeighborChange(var2 + 1, var3, var4, this.blockID);
+				world.notifyBlocksOfNeighborChange(x + 1, y, z, this.blockID);
 			} else if(var6 == 3) {
-				var1.notifyBlocksOfNeighborChange(var2, var3, var4 - 1, this.blockID);
+				world.notifyBlocksOfNeighborChange(x, y, z - 1, this.blockID);
 			} else if(var6 == 4) {
-				var1.notifyBlocksOfNeighborChange(var2, var3, var4 + 1, this.blockID);
+				world.notifyBlocksOfNeighborChange(x, y, z + 1, this.blockID);
 			} else {
-				var1.notifyBlocksOfNeighborChange(var2, var3 - 1, var4, this.blockID);
+				world.notifyBlocksOfNeighborChange(x, y - 1, z, this.blockID);
 			}
 		}
 
-		super.onBlockRemoval(var1, var2, var3, var4);
+		super.onBlockRemoval(world, x, y, z);
 	}
 
 	public boolean isPoweringTo(IBlockAccess var1, int var2, int var3, int var4, int var5) {
@@ -198,26 +198,26 @@ public class BlockButton extends Block {
 		return true;
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
-		int var6 = var1.getBlockMetadata(var2, var3, var4);
+	public void updateTick(World world, int x, int y, int z, Random random) {
+		int var6 = world.getBlockMetadata(x, y, z);
 		if((var6 & 8) != 0) {
-			var1.setBlockMetadataWithNotify(var2, var3, var4, var6 & 7);
-			var1.notifyBlocksOfNeighborChange(var2, var3, var4, this.blockID);
+			world.setBlockMetadataWithNotify(x, y, z, var6 & 7);
+			world.notifyBlocksOfNeighborChange(x, y, z, this.blockID);
 			int var7 = var6 & 7;
 			if(var7 == 1) {
-				var1.notifyBlocksOfNeighborChange(var2 - 1, var3, var4, this.blockID);
+				world.notifyBlocksOfNeighborChange(x - 1, y, z, this.blockID);
 			} else if(var7 == 2) {
-				var1.notifyBlocksOfNeighborChange(var2 + 1, var3, var4, this.blockID);
+				world.notifyBlocksOfNeighborChange(x + 1, y, z, this.blockID);
 			} else if(var7 == 3) {
-				var1.notifyBlocksOfNeighborChange(var2, var3, var4 - 1, this.blockID);
+				world.notifyBlocksOfNeighborChange(x, y, z - 1, this.blockID);
 			} else if(var7 == 4) {
-				var1.notifyBlocksOfNeighborChange(var2, var3, var4 + 1, this.blockID);
+				world.notifyBlocksOfNeighborChange(x, y, z + 1, this.blockID);
 			} else {
-				var1.notifyBlocksOfNeighborChange(var2, var3 - 1, var4, this.blockID);
+				world.notifyBlocksOfNeighborChange(x, y - 1, z, this.blockID);
 			}
 
-			var1.playSoundEffect((double)var2 + 0.5D, (double)var3 + 0.5D, (double)var4 + 0.5D, "random.click", 0.3F, 0.5F);
-			var1.markBlocksDirty(var2, var3, var4, var2, var3, var4);
+			world.playSoundEffect((double) x + 0.5D, (double) y + 0.5D, (double) z + 0.5D, "random.click", 0.3F, 0.5F);
+			world.markBlocksDirty(x, y, z, x, y, z);
 		}
 
 	}

@@ -47,7 +47,7 @@ public class BlockOre extends Block {
 		// this.dropItems(world, x, y, z, this.idDropped(metadata, (ItemStack)null, world.rand), 1);
 	}
 
-	public int idDropped(int var1, ItemStack itemStack, Random random) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		int base = this.baseOreID;
 		boolean isCoal = base == Block.oreCoal.blockID;
 		boolean isIron = base == Block.oreIron.blockID;

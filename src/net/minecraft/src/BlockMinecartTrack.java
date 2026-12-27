@@ -8,7 +8,7 @@ public class BlockMinecartTrack extends Block {
 		this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 2.0F / 16.0F, 1.0F);
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		return null;
 	}
 
@@ -51,39 +51,39 @@ public class BlockMinecartTrack extends Block {
 		return var1.isBlockNormalCube(var2, var3 - 1, var4);
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
-		var1.setBlockMetadataWithNotify(var2, var3, var4, 15);
-		this.refreshTrackShape(var1, var2, var3, var4);
+	public void onBlockAdded(World world, int x, int y, int z) {
+		world.setBlockMetadataWithNotify(x, y, z, 15);
+		this.refreshTrackShape(world, x, y, z);
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		int var6 = var1.getBlockMetadata(var2, var3, var4);
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		int var6 = world.getBlockMetadata(x, y, z);
 		boolean var7 = false;
-		if(!var1.isBlockNormalCube(var2, var3 - 1, var4)) {
+		if(!world.isBlockNormalCube(x, y - 1, z)) {
 			var7 = true;
 		}
 
-		if(var6 == 2 && !var1.isBlockNormalCube(var2 + 1, var3, var4)) {
+		if(var6 == 2 && !world.isBlockNormalCube(x + 1, y, z)) {
 			var7 = true;
 		}
 
-		if(var6 == 3 && !var1.isBlockNormalCube(var2 - 1, var3, var4)) {
+		if(var6 == 3 && !world.isBlockNormalCube(x - 1, y, z)) {
 			var7 = true;
 		}
 
-		if(var6 == 4 && !var1.isBlockNormalCube(var2, var3, var4 - 1)) {
+		if(var6 == 4 && !world.isBlockNormalCube(x, y, z - 1)) {
 			var7 = true;
 		}
 
-		if(var6 == 5 && !var1.isBlockNormalCube(var2, var3, var4 + 1)) {
+		if(var6 == 5 && !world.isBlockNormalCube(x, y, z + 1)) {
 			var7 = true;
 		}
 
 		if(var7) {
-			this.dropBlockAsItem(var1, (ItemStack)null, var2, var3, var4, var1.getBlockMetadata(var2, var3, var4));
-			var1.setBlockWithNotify(var2, var3, var4, 0);
-		} else if(var5 > 0 && Block.blocksList[var5].canProvidePower() && MinecartTrackLogic.getNAdjacentTracks(new MinecartTrackLogic(this, var1, var2, var3, var4)) == 3) {
-			this.refreshTrackShape(var1, var2, var3, var4);
+			this.dropBlockAsItem(world, (ItemStack)null, x, y, z, world.getBlockMetadata(x, y, z));
+			world.setBlockWithNotify(x, y, z, 0);
+		} else if(blockID > 0 && Block.blocksList[blockID].canProvidePower() && MinecartTrackLogic.getNAdjacentTracks(new MinecartTrackLogic(this, world, x, y, z)) == 3) {
+			this.refreshTrackShape(world, x, y, z);
 		}
 
 	}

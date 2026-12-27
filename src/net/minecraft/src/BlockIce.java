@@ -13,14 +13,14 @@ public class BlockIce extends BlockBreakable {
 		return 1;
 	}
 
-	public boolean shouldSideBeRendered(IBlockAccess var1, int var2, int var3, int var4, int var5) {
-		return super.shouldSideBeRendered(var1, var2, var3, var4, 1 - var5);
+	public boolean shouldSideBeRendered(IBlockAccess blockAccess, int x, int y, int z, int side) {
+		return super.shouldSideBeRendered(blockAccess, x, y, z, 1 - side);
 	}
 
-	public void onBlockRemoval(World var1, int var2, int var3, int var4) {
-		Material var5 = var1.getBlockMaterial(var2, var3 - 1, var4);
+	public void onBlockRemoval(World world, int x, int y, int z) {
+		Material var5 = world.getBlockMaterial(x, y - 1, z);
 		if(var5.getIsSolid() || var5.getIsLiquid()) {
-			var1.setBlockWithNotify(var2, var3, var4, Block.waterMoving.blockID);
+			world.setBlockWithNotify(x, y, z, Block.waterMoving.blockID);
 		}
 
 	}
@@ -29,10 +29,10 @@ public class BlockIce extends BlockBreakable {
 		return 0;
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
-		if(var1.getSavedLightValue(EnumSkyBlock.Block, var2, var3, var4) > 11 - Block.lightOpacity[this.blockID]) {
-			this.dropBlockAsItem(var1, (ItemStack)null, var2, var3, var4, var1.getBlockMetadata(var2, var3, var4));
-			var1.setBlockWithNotify(var2, var3, var4, Block.waterStill.blockID);
+	public void updateTick(World world, int x, int y, int z, Random random) {
+		if(world.getSavedLightValue(EnumSkyBlock.Block, x, y, z) > 11 - Block.lightOpacity[this.blockID]) {
+			this.dropBlockAsItem(world, (ItemStack)null, x, y, z, world.getBlockMetadata(x, y, z));
+			world.setBlockWithNotify(x, y, z, Block.waterStill.blockID);
 		}
 
 	}

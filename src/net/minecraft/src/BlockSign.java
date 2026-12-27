@@ -16,13 +16,13 @@ public class BlockSign extends BlockContainer {
 		this.setBlockBounds(0.5F - var4, 0.0F, 0.5F - var4, 0.5F + var4, var5, 0.5F + var4);
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		return null;
 	}
 
-	public AxisAlignedBB getSelectedBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
-		this.setBlockBoundsBasedOnState(var1, var2, var3, var4);
-		return super.getSelectedBoundingBoxFromPool(var1, var2, var3, var4);
+	public AxisAlignedBB getSelectedBoundingBoxFromPool(World world, int x, int y, int z) {
+		this.setBlockBoundsBasedOnState(world, x, y, z);
+		return super.getSelectedBoundingBoxFromPool(world, x, y, z);
 	}
 
 	public void setBlockBoundsBasedOnState(IBlockAccess var1, int var2, int var3, int var4) {
@@ -73,41 +73,41 @@ public class BlockSign extends BlockContainer {
 		}
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		return Item.sign.shiftedIndex;
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
 		boolean var6 = false;
 		if(this.isFreestanding) {
-			if(!var1.getBlockMaterial(var2, var3 - 1, var4).isSolid()) {
+			if(!world.getBlockMaterial(x, y - 1, z).isSolid()) {
 				var6 = true;
 			}
 		} else {
-			int var7 = var1.getBlockMetadata(var2, var3, var4);
+			int var7 = world.getBlockMetadata(x, y, z);
 			var6 = true;
-			if(var7 == 2 && var1.getBlockMaterial(var2, var3, var4 + 1).isSolid()) {
+			if(var7 == 2 && world.getBlockMaterial(x, y, z + 1).isSolid()) {
 				var6 = false;
 			}
 
-			if(var7 == 3 && var1.getBlockMaterial(var2, var3, var4 - 1).isSolid()) {
+			if(var7 == 3 && world.getBlockMaterial(x, y, z - 1).isSolid()) {
 				var6 = false;
 			}
 
-			if(var7 == 4 && var1.getBlockMaterial(var2 + 1, var3, var4).isSolid()) {
+			if(var7 == 4 && world.getBlockMaterial(x + 1, y, z).isSolid()) {
 				var6 = false;
 			}
 
-			if(var7 == 5 && var1.getBlockMaterial(var2 - 1, var3, var4).isSolid()) {
+			if(var7 == 5 && world.getBlockMaterial(x - 1, y, z).isSolid()) {
 				var6 = false;
 			}
 		}
 
 		if(var6) {
-			this.dropBlockAsItem(var1, (ItemStack)null, var2, var3, var4, var1.getBlockMetadata(var2, var3, var4));
-			var1.setBlockWithNotify(var2, var3, var4, 0);
+			this.dropBlockAsItem(world, (ItemStack)null, x, y, z, world.getBlockMetadata(x, y, z));
+			world.setBlockWithNotify(x, y, z, 0);
 		}
 
-		super.onNeighborBlockChange(var1, var2, var3, var4, var5);
+		super.onNeighborBlockChange(world, x, y, z, blockID);
 	}
 }

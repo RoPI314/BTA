@@ -18,7 +18,7 @@ public class BlockPressurePlate extends Block {
 		return 20;
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		return null;
 	}
 
@@ -34,25 +34,25 @@ public class BlockPressurePlate extends Block {
 		return var1.isBlockNormalCube(var2, var3 - 1, var4);
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
+	public void onBlockAdded(World world, int x, int y, int z) {
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
 		boolean var6 = false;
-		if(!var1.isBlockNormalCube(var2, var3 - 1, var4)) {
+		if(!world.isBlockNormalCube(x, y - 1, z)) {
 			var6 = true;
 		}
 
 		if(var6) {
-			this.dropBlockAsItem(var1, (ItemStack)null, var2, var3, var4, var1.getBlockMetadata(var2, var3, var4));
-			var1.setBlockWithNotify(var2, var3, var4, 0);
+			this.dropBlockAsItem(world, (ItemStack)null, x, y, z, world.getBlockMetadata(x, y, z));
+			world.setBlockWithNotify(x, y, z, 0);
 		}
 
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
-		if(var1.getBlockMetadata(var2, var3, var4) != 0) {
-			this.setStateIfMobInteractsWithPlate(var1, var2, var3, var4);
+	public void updateTick(World world, int x, int y, int z, Random random) {
+		if(world.getBlockMetadata(x, y, z) != 0) {
+			this.setStateIfMobInteractsWithPlate(world, x, y, z);
 		}
 
 	}
@@ -107,14 +107,14 @@ public class BlockPressurePlate extends Block {
 
 	}
 
-	public void onBlockRemoval(World var1, int var2, int var3, int var4) {
-		int var5 = var1.getBlockMetadata(var2, var3, var4);
+	public void onBlockRemoval(World world, int x, int y, int z) {
+		int var5 = world.getBlockMetadata(x, y, z);
 		if(var5 > 0) {
-			var1.notifyBlocksOfNeighborChange(var2, var3, var4, this.blockID);
-			var1.notifyBlocksOfNeighborChange(var2, var3 - 1, var4, this.blockID);
+			world.notifyBlocksOfNeighborChange(x, y, z, this.blockID);
+			world.notifyBlocksOfNeighborChange(x, y - 1, z, this.blockID);
 		}
 
-		super.onBlockRemoval(var1, var2, var3, var4);
+		super.onBlockRemoval(world, x, y, z);
 	}
 
 	public void setBlockBoundsBasedOnState(IBlockAccess var1, int var2, int var3, int var4) {

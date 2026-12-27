@@ -7,8 +7,8 @@ public class BlockLooseDirtStep extends BlockFallingStep {
 		super(var1, var2, var3);
 	}
 
-	public int idDropped(int var1, ItemStack held, Random random) {
-		return isItemEfficient(held) ? Block.looseDirtStep.blockID : Item.dirtChunk.shiftedIndex;
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
+		return isItemEfficient(itemStack) ? Block.looseDirtStep.blockID : Item.dirtChunk.shiftedIndex;
 	}
 
 	@Override

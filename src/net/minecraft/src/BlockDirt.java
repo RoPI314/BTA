@@ -32,8 +32,8 @@ public class BlockDirt extends Block {
 		attemptToLoosen(world, x, y, z-1);
 	}
 
-	public int idDropped(int var1, ItemStack held, Random random) {
-		return isItemEfficient(held) ? Block.looseDirt.blockID : Item.dirtChunk.shiftedIndex;
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
+		return isItemEfficient(itemStack) ? Block.looseDirt.blockID : Item.dirtChunk.shiftedIndex;
 	}
 
 	@Override

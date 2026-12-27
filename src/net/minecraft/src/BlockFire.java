@@ -24,7 +24,7 @@ public class BlockFire extends Block {
 		this.abilityToCatchFire[var1] = var3;
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		return null;
 	}
 
@@ -48,39 +48,39 @@ public class BlockFire extends Block {
 		return 10;
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
-		int var6 = var1.getBlockMetadata(var2, var3, var4);
+	public void updateTick(World world, int x, int y, int z, Random random) {
+		int var6 = world.getBlockMetadata(x, y, z);
 		if(var6 < 15) {
-			var1.setBlockMetadataWithNotify(var2, var3, var4, var6 + 1);
-			var1.scheduleBlockUpdate(var2, var3, var4, this.blockID);
+			world.setBlockMetadataWithNotify(x, y, z, var6 + 1);
+			world.scheduleBlockUpdate(x, y, z, this.blockID);
 		}
 
-		if(!this.canNeighborBurn(var1, var2, var3, var4)) {
-			if((!var1.isBlockNormalCube(var2, var3 - 1, var4) || var6 > 3) && this.canExtinguish) {
-				var1.setBlockWithNotify(var2, var3, var4, 0);
+		if(!this.canNeighborBurn(world, x, y, z)) {
+			if((!world.isBlockNormalCube(x, y - 1, z) || var6 > 3) && this.canExtinguish) {
+				world.setBlockWithNotify(x, y, z, 0);
 			}
-		} else if(!this.canBlockCatchFire(var1, var2, var3 - 1, var4) && var6 == 15 && var5.nextInt(4) == 0 && this.canExtinguish) {
-			var1.setBlockWithNotify(var2, var3, var4, 0);
+		} else if(!this.canBlockCatchFire(world, x, y - 1, z) && var6 == 15 && random.nextInt(4) == 0 && this.canExtinguish) {
+			world.setBlockWithNotify(x, y, z, 0);
 		} else if(var6 % 2 == 0 && var6 > 2 && this.canExtinguish) {
-			this.tryToCatchBlockOnFire(var1, var2 + 1, var3, var4, 300, var5);
-			this.tryToCatchBlockOnFire(var1, var2 - 1, var3, var4, 300, var5);
-			this.tryToCatchBlockOnFire(var1, var2, var3 - 1, var4, 200, var5);
-			this.tryToCatchBlockOnFire(var1, var2, var3 + 1, var4, 250, var5);
-			this.tryToCatchBlockOnFire(var1, var2, var3, var4 - 1, 300, var5);
-			this.tryToCatchBlockOnFire(var1, var2, var3, var4 + 1, 300, var5);
+			this.tryToCatchBlockOnFire(world, x + 1, y, z, 300, random);
+			this.tryToCatchBlockOnFire(world, x - 1, y, z, 300, random);
+			this.tryToCatchBlockOnFire(world, x, y - 1, z, 200, random);
+			this.tryToCatchBlockOnFire(world, x, y + 1, z, 250, random);
+			this.tryToCatchBlockOnFire(world, x, y, z - 1, 300, random);
+			this.tryToCatchBlockOnFire(world, x, y, z + 1, 300, random);
 
-			for(int var7 = var2 - 1; var7 <= var2 + 1; ++var7) {
-				for(int var8 = var4 - 1; var8 <= var4 + 1; ++var8) {
-					for(int var9 = var3 - 1; var9 <= var3 + 4; ++var9) {
-						if(var7 != var2 || var9 != var3 || var8 != var4) {
+			for(int var7 = x - 1; var7 <= x + 1; ++var7) {
+				for(int var8 = z - 1; var8 <= z + 1; ++var8) {
+					for(int var9 = y - 1; var9 <= y + 4; ++var9) {
+						if(var7 != x || var9 != y || var8 != z) {
 							int var10 = 100;
-							if(var9 > var3 + 1) {
-								var10 += (var9 - (var3 + 1)) * 100;
+							if(var9 > y + 1) {
+								var10 += (var9 - (y + 1)) * 100;
 							}
 
-							int var11 = this.getChanceOfNeighborsEncouragingFire(var1, var7, var9, var8);
-							if(var11 > 0 && var5.nextInt(var10) <= var11) {
-								var1.setBlockWithNotify(var7, var9, var8, this.blockID);
+							int var11 = this.getChanceOfNeighborsEncouragingFire(world, var7, var9, var8);
+							if(var11 > 0 && random.nextInt(var10) <= var11) {
+								world.setBlockWithNotify(var7, var9, var8, this.blockID);
 							}
 						}
 					}
@@ -143,82 +143,82 @@ public class BlockFire extends Block {
 		return var1.isBlockNormalCube(var2, var3 - 1, var4) || this.canNeighborBurn(var1, var2, var3, var4);
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		if(!var1.isBlockNormalCube(var2, var3 - 1, var4) && !this.canNeighborBurn(var1, var2, var3, var4)) {
-			var1.setBlockWithNotify(var2, var3, var4, 0);
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		if(!world.isBlockNormalCube(x, y - 1, z) && !this.canNeighborBurn(world, x, y, z)) {
+			world.setBlockWithNotify(x, y, z, 0);
 		}
 
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
-		if(!var1.isBlockNormalCube(var2, var3 - 1, var4) && !this.canNeighborBurn(var1, var2, var3, var4)) {
-			var1.setBlockWithNotify(var2, var3, var4, 0);
+	public void onBlockAdded(World world, int x, int y, int z) {
+		if(!world.isBlockNormalCube(x, y - 1, z) && !this.canNeighborBurn(world, x, y, z)) {
+			world.setBlockWithNotify(x, y, z, 0);
 		} else {
-			var1.scheduleBlockUpdate(var2, var3, var4, this.blockID);
+			world.scheduleBlockUpdate(x, y, z, this.blockID);
 		}
 
 	}
 
-	public void randomDisplayTick(World var1, int var2, int var3, int var4, Random var5) {
-		if(var5.nextInt(24) == 0) {
-			var1.playSoundEffect((double)((float)var2 + 0.5F), (double)((float)var3 + 0.5F), (double)((float)var4 + 0.5F), "fire.fire", 1.0F + var5.nextFloat(), var5.nextFloat() * 0.7F + 0.3F);
+	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
+		if(random.nextInt(24) == 0) {
+			world.playSoundEffect((double)((float) x + 0.5F), (double)((float) y + 0.5F), (double)((float) z + 0.5F), "fire.fire", 1.0F + random.nextFloat(), random.nextFloat() * 0.7F + 0.3F);
 		}
 
 		int var6;
 		float var7;
 		float var8;
 		float var9;
-		if(!var1.isBlockNormalCube(var2, var3 - 1, var4) && !Block.fire.canBlockCatchFire(var1, var2, var3 - 1, var4)) {
-			if(Block.fire.canBlockCatchFire(var1, var2 - 1, var3, var4)) {
+		if(!world.isBlockNormalCube(x, y - 1, z) && !Block.fire.canBlockCatchFire(world, x, y - 1, z)) {
+			if(Block.fire.canBlockCatchFire(world, x - 1, y, z)) {
 				for(var6 = 0; var6 < 2; ++var6) {
-					var7 = (float)var2 + var5.nextFloat() * 0.1F;
-					var8 = (float)var3 + var5.nextFloat();
-					var9 = (float)var4 + var5.nextFloat();
-					var1.spawnParticle("largesmoke", (double)var7, (double)var8, (double)var9, 0.0D, 0.0D, 0.0D);
+					var7 = (float) x + random.nextFloat() * 0.1F;
+					var8 = (float) y + random.nextFloat();
+					var9 = (float) z + random.nextFloat();
+					world.spawnParticle("largesmoke", (double)var7, (double)var8, (double)var9, 0.0D, 0.0D, 0.0D);
 				}
 			}
 
-			if(Block.fire.canBlockCatchFire(var1, var2 + 1, var3, var4)) {
+			if(Block.fire.canBlockCatchFire(world, x + 1, y, z)) {
 				for(var6 = 0; var6 < 2; ++var6) {
-					var7 = (float)(var2 + 1) - var5.nextFloat() * 0.1F;
-					var8 = (float)var3 + var5.nextFloat();
-					var9 = (float)var4 + var5.nextFloat();
-					var1.spawnParticle("largesmoke", (double)var7, (double)var8, (double)var9, 0.0D, 0.0D, 0.0D);
+					var7 = (float)(x + 1) - random.nextFloat() * 0.1F;
+					var8 = (float) y + random.nextFloat();
+					var9 = (float) z + random.nextFloat();
+					world.spawnParticle("largesmoke", (double)var7, (double)var8, (double)var9, 0.0D, 0.0D, 0.0D);
 				}
 			}
 
-			if(Block.fire.canBlockCatchFire(var1, var2, var3, var4 - 1)) {
+			if(Block.fire.canBlockCatchFire(world, x, y, z - 1)) {
 				for(var6 = 0; var6 < 2; ++var6) {
-					var7 = (float)var2 + var5.nextFloat();
-					var8 = (float)var3 + var5.nextFloat();
-					var9 = (float)var4 + var5.nextFloat() * 0.1F;
-					var1.spawnParticle("largesmoke", (double)var7, (double)var8, (double)var9, 0.0D, 0.0D, 0.0D);
+					var7 = (float) x + random.nextFloat();
+					var8 = (float) y + random.nextFloat();
+					var9 = (float) z + random.nextFloat() * 0.1F;
+					world.spawnParticle("largesmoke", (double)var7, (double)var8, (double)var9, 0.0D, 0.0D, 0.0D);
 				}
 			}
 
-			if(Block.fire.canBlockCatchFire(var1, var2, var3, var4 + 1)) {
+			if(Block.fire.canBlockCatchFire(world, x, y, z + 1)) {
 				for(var6 = 0; var6 < 2; ++var6) {
-					var7 = (float)var2 + var5.nextFloat();
-					var8 = (float)var3 + var5.nextFloat();
-					var9 = (float)(var4 + 1) - var5.nextFloat() * 0.1F;
-					var1.spawnParticle("largesmoke", (double)var7, (double)var8, (double)var9, 0.0D, 0.0D, 0.0D);
+					var7 = (float) x + random.nextFloat();
+					var8 = (float) y + random.nextFloat();
+					var9 = (float)(z + 1) - random.nextFloat() * 0.1F;
+					world.spawnParticle("largesmoke", (double)var7, (double)var8, (double)var9, 0.0D, 0.0D, 0.0D);
 				}
 			}
 
-			if(Block.fire.canBlockCatchFire(var1, var2, var3 + 1, var4)) {
+			if(Block.fire.canBlockCatchFire(world, x, y + 1, z)) {
 				for(var6 = 0; var6 < 2; ++var6) {
-					var7 = (float)var2 + var5.nextFloat();
-					var8 = (float)(var3 + 1) - var5.nextFloat() * 0.1F;
-					var9 = (float)var4 + var5.nextFloat();
-					var1.spawnParticle("largesmoke", (double)var7, (double)var8, (double)var9, 0.0D, 0.0D, 0.0D);
+					var7 = (float) x + random.nextFloat();
+					var8 = (float)(y + 1) - random.nextFloat() * 0.1F;
+					var9 = (float) z + random.nextFloat();
+					world.spawnParticle("largesmoke", (double)var7, (double)var8, (double)var9, 0.0D, 0.0D, 0.0D);
 				}
 			}
 		} else {
 			for(var6 = 0; var6 < 3; ++var6) {
-				var7 = (float)var2 + var5.nextFloat();
-				var8 = (float)var3 + var5.nextFloat() * 0.5F + 0.5F;
-				var9 = (float)var4 + var5.nextFloat();
-				var1.spawnParticle("largesmoke", (double)var7, (double)var8, (double)var9, 0.0D, 0.0D, 0.0D);
+				var7 = (float) x + random.nextFloat();
+				var8 = (float) y + random.nextFloat() * 0.5F + 0.5F;
+				var9 = (float) z + random.nextFloat();
+				world.spawnParticle("largesmoke", (double)var7, (double)var8, (double)var9, 0.0D, 0.0D, 0.0D);
 			}
 		}
 

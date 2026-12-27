@@ -5,7 +5,7 @@ public class BlockLever extends Block {
 		super(var1, var2, Material.circuits);
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		return null;
 	}
 
@@ -52,49 +52,49 @@ public class BlockLever extends Block {
 		var1.setBlockMetadataWithNotify(var2, var3, var4, var6 + var7);
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
-		if(var1.isBlockNormalCube(var2 - 1, var3, var4)) {
-			var1.setBlockMetadataWithNotify(var2, var3, var4, 1);
-		} else if(var1.isBlockNormalCube(var2 + 1, var3, var4)) {
-			var1.setBlockMetadataWithNotify(var2, var3, var4, 2);
-		} else if(var1.isBlockNormalCube(var2, var3, var4 - 1)) {
-			var1.setBlockMetadataWithNotify(var2, var3, var4, 3);
-		} else if(var1.isBlockNormalCube(var2, var3, var4 + 1)) {
-			var1.setBlockMetadataWithNotify(var2, var3, var4, 4);
-		} else if(var1.isBlockNormalCube(var2, var3 - 1, var4)) {
-			var1.setBlockMetadataWithNotify(var2, var3, var4, 5 + var1.rand.nextInt(2));
+	public void onBlockAdded(World world, int x, int y, int z) {
+		if(world.isBlockNormalCube(x - 1, y, z)) {
+			world.setBlockMetadataWithNotify(x, y, z, 1);
+		} else if(world.isBlockNormalCube(x + 1, y, z)) {
+			world.setBlockMetadataWithNotify(x, y, z, 2);
+		} else if(world.isBlockNormalCube(x, y, z - 1)) {
+			world.setBlockMetadataWithNotify(x, y, z, 3);
+		} else if(world.isBlockNormalCube(x, y, z + 1)) {
+			world.setBlockMetadataWithNotify(x, y, z, 4);
+		} else if(world.isBlockNormalCube(x, y - 1, z)) {
+			world.setBlockMetadataWithNotify(x, y, z, 5 + world.rand.nextInt(2));
 		}
 
-		this.checkIfAttachedToBlock(var1, var2, var3, var4);
+		this.checkIfAttachedToBlock(world, x, y, z);
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		if(this.checkIfAttachedToBlock(var1, var2, var3, var4)) {
-			int var6 = var1.getBlockMetadata(var2, var3, var4) & 7;
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		if(this.checkIfAttachedToBlock(world, x, y, z)) {
+			int var6 = world.getBlockMetadata(x, y, z) & 7;
 			boolean var7 = false;
-			if(!var1.isBlockNormalCube(var2 - 1, var3, var4) && var6 == 1) {
+			if(!world.isBlockNormalCube(x - 1, y, z) && var6 == 1) {
 				var7 = true;
 			}
 
-			if(!var1.isBlockNormalCube(var2 + 1, var3, var4) && var6 == 2) {
+			if(!world.isBlockNormalCube(x + 1, y, z) && var6 == 2) {
 				var7 = true;
 			}
 
-			if(!var1.isBlockNormalCube(var2, var3, var4 - 1) && var6 == 3) {
+			if(!world.isBlockNormalCube(x, y, z - 1) && var6 == 3) {
 				var7 = true;
 			}
 
-			if(!var1.isBlockNormalCube(var2, var3, var4 + 1) && var6 == 4) {
+			if(!world.isBlockNormalCube(x, y, z + 1) && var6 == 4) {
 				var7 = true;
 			}
 
-			if(!var1.isBlockNormalCube(var2, var3 - 1, var4) && var6 == 5) {
+			if(!world.isBlockNormalCube(x, y - 1, z) && var6 == 5) {
 				var7 = true;
 			}
 
 			if(var7) {
-				this.dropBlockAsItem(var1, (ItemStack)null, var2, var3, var4, var1.getBlockMetadata(var2, var3, var4));
-				var1.setBlockWithNotify(var2, var3, var4, 0);
+				this.dropBlockAsItem(world, (ItemStack)null, x, y, z, world.getBlockMetadata(x, y, z));
+				world.setBlockWithNotify(x, y, z, 0);
 			}
 		}
 
@@ -155,25 +155,25 @@ public class BlockLever extends Block {
 		return true;
 	}
 
-	public void onBlockRemoval(World var1, int var2, int var3, int var4) {
-		int var5 = var1.getBlockMetadata(var2, var3, var4);
+	public void onBlockRemoval(World world, int x, int y, int z) {
+		int var5 = world.getBlockMetadata(x, y, z);
 		if((var5 & 8) > 0) {
-			var1.notifyBlocksOfNeighborChange(var2, var3, var4, this.blockID);
+			world.notifyBlocksOfNeighborChange(x, y, z, this.blockID);
 			int var6 = var5 & 7;
 			if(var6 == 1) {
-				var1.notifyBlocksOfNeighborChange(var2 - 1, var3, var4, this.blockID);
+				world.notifyBlocksOfNeighborChange(x - 1, y, z, this.blockID);
 			} else if(var6 == 2) {
-				var1.notifyBlocksOfNeighborChange(var2 + 1, var3, var4, this.blockID);
+				world.notifyBlocksOfNeighborChange(x + 1, y, z, this.blockID);
 			} else if(var6 == 3) {
-				var1.notifyBlocksOfNeighborChange(var2, var3, var4 - 1, this.blockID);
+				world.notifyBlocksOfNeighborChange(x, y, z - 1, this.blockID);
 			} else if(var6 == 4) {
-				var1.notifyBlocksOfNeighborChange(var2, var3, var4 + 1, this.blockID);
+				world.notifyBlocksOfNeighborChange(x, y, z + 1, this.blockID);
 			} else {
-				var1.notifyBlocksOfNeighborChange(var2, var3 - 1, var4, this.blockID);
+				world.notifyBlocksOfNeighborChange(x, y - 1, z, this.blockID);
 			}
 		}
 
-		super.onBlockRemoval(var1, var2, var3, var4);
+		super.onBlockRemoval(world, x, y, z);
 	}
 
 	public boolean isPoweringTo(IBlockAccess var1, int var2, int var3, int var4, int var5) {

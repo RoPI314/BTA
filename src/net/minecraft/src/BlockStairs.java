@@ -26,54 +26,54 @@ public class BlockStairs extends Block {
 		return 10;
 	}
 
-	public boolean shouldSideBeRendered(IBlockAccess var1, int var2, int var3, int var4, int var5) {
-		return super.shouldSideBeRendered(var1, var2, var3, var4, var5);
+	public boolean shouldSideBeRendered(IBlockAccess blockAccess, int x, int y, int z, int side) {
+		return super.shouldSideBeRendered(blockAccess, x, y, z, side);
 	}
 
-	public void getCollidingBoundingBoxes(World var1, int var2, int var3, int var4, AxisAlignedBB var5, ArrayList var6) {
-		int var7 = var1.getBlockMetadata(var2, var3, var4);
+	public void getCollidingBoundingBoxes(World world, int x, int y, int z, AxisAlignedBB AABB, ArrayList list) {
+		int var7 = world.getBlockMetadata(x, y, z);
 		if(var7 == 0) {
 			this.setBlockBounds(0.0F, 0.0F, 0.0F, 0.5F, 0.5F, 1.0F);
-			super.getCollidingBoundingBoxes(var1, var2, var3, var4, var5, var6);
+			super.getCollidingBoundingBoxes(world, x, y, z, AABB, list);
 			this.setBlockBounds(0.5F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
-			super.getCollidingBoundingBoxes(var1, var2, var3, var4, var5, var6);
+			super.getCollidingBoundingBoxes(world, x, y, z, AABB, list);
 		} else if(var7 == 1) {
 			this.setBlockBounds(0.0F, 0.0F, 0.0F, 0.5F, 1.0F, 1.0F);
-			super.getCollidingBoundingBoxes(var1, var2, var3, var4, var5, var6);
+			super.getCollidingBoundingBoxes(world, x, y, z, AABB, list);
 			this.setBlockBounds(0.5F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F);
-			super.getCollidingBoundingBoxes(var1, var2, var3, var4, var5, var6);
+			super.getCollidingBoundingBoxes(world, x, y, z, AABB, list);
 		} else if(var7 == 2) {
 			this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 0.5F);
-			super.getCollidingBoundingBoxes(var1, var2, var3, var4, var5, var6);
+			super.getCollidingBoundingBoxes(world, x, y, z, AABB, list);
 			this.setBlockBounds(0.0F, 0.0F, 0.5F, 1.0F, 1.0F, 1.0F);
-			super.getCollidingBoundingBoxes(var1, var2, var3, var4, var5, var6);
+			super.getCollidingBoundingBoxes(world, x, y, z, AABB, list);
 		} else if(var7 == 3) {
 			this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 0.5F);
-			super.getCollidingBoundingBoxes(var1, var2, var3, var4, var5, var6);
+			super.getCollidingBoundingBoxes(world, x, y, z, AABB, list);
 			this.setBlockBounds(0.0F, 0.0F, 0.5F, 1.0F, 0.5F, 1.0F);
-			super.getCollidingBoundingBoxes(var1, var2, var3, var4, var5, var6);
+			super.getCollidingBoundingBoxes(world, x, y, z, AABB, list);
 		}
 
 		this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		if(!var1.multiplayerWorld) {
-			if(var1.getBlockMaterial(var2, var3 + 1, var4).isSolid()) {
-				var1.setBlockWithNotify(var2, var3, var4, this.modelBlock.blockID);
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		if(!world.multiplayerWorld) {
+			if(world.getBlockMaterial(x, y + 1, z).isSolid()) {
+				world.setBlockWithNotify(x, y, z, this.modelBlock.blockID);
 			} else {
-				this.updateState(var1, var2, var3, var4);
-				this.updateState(var1, var2 + 1, var3 - 1, var4);
-				this.updateState(var1, var2 - 1, var3 - 1, var4);
-				this.updateState(var1, var2, var3 - 1, var4 - 1);
-				this.updateState(var1, var2, var3 - 1, var4 + 1);
-				this.updateState(var1, var2 + 1, var3 + 1, var4);
-				this.updateState(var1, var2 - 1, var3 + 1, var4);
-				this.updateState(var1, var2, var3 + 1, var4 - 1);
-				this.updateState(var1, var2, var3 + 1, var4 + 1);
+				this.updateState(world, x, y, z);
+				this.updateState(world, x + 1, y - 1, z);
+				this.updateState(world, x - 1, y - 1, z);
+				this.updateState(world, x, y - 1, z - 1);
+				this.updateState(world, x, y - 1, z + 1);
+				this.updateState(world, x + 1, y + 1, z);
+				this.updateState(world, x - 1, y + 1, z);
+				this.updateState(world, x, y + 1, z - 1);
+				this.updateState(world, x, y + 1, z + 1);
 			}
 
-			this.modelBlock.onNeighborBlockChange(var1, var2, var3, var4, var5);
+			this.modelBlock.onNeighborBlockChange(world, x, y, z, blockID);
 		}
 
 	}
@@ -149,8 +149,8 @@ public class BlockStairs extends Block {
 		return var5 == 0 ? false : Block.blocksList[var5].getRenderType() == 10;
 	}
 
-	public void randomDisplayTick(World var1, int var2, int var3, int var4, Random var5) {
-		this.modelBlock.randomDisplayTick(var1, var2, var3, var4, var5);
+	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
+		this.modelBlock.randomDisplayTick(world, x, y, z, random);
 	}
 
 	public void onBlockClicked(World var1, int var2, int var3, int var4, EntityPlayer var5) {
@@ -161,8 +161,8 @@ public class BlockStairs extends Block {
 		this.modelBlock.onBlockDestroyedByPlayer(world, player, x, y, z, metadata);
 	}
 
-	public float getBlockBrightness(IBlockAccess var1, int var2, int var3, int var4) {
-		return this.modelBlock.getBlockBrightness(var1, var2, var3, var4);
+	public float getBlockBrightness(IBlockAccess blockAccess, int x, int y, int z) {
+		return this.modelBlock.getBlockBrightness(blockAccess, x, y, z);
 	}
 
 	public float getExplosionResistance(Entity var1) {
@@ -173,8 +173,8 @@ public class BlockStairs extends Block {
 		return this.modelBlock.getRenderBlockPass();
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
-		return this.modelBlock.idDropped(var1, var2, var3);
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
+		return this.modelBlock.idDropped(metadata, itemStack, randomg);
 	}
 
 	public int quantityDropped(Random random) {
@@ -185,8 +185,8 @@ public class BlockStairs extends Block {
 		return this.modelBlock.getBlockTextureFromSideAndMetadata(side, metadata);
 	}
 
-	public int getBlockTextureFromSide(int var1) {
-		return this.modelBlock.getBlockTextureFromSide(var1);
+	public int getBlockTextureFromSide(int side) {
+		return this.modelBlock.getBlockTextureFromSide(side);
 	}
 
 	public int getBlockTexture(IBlockAccess blockAccess, int x, int y, int z, int side) {
@@ -197,8 +197,8 @@ public class BlockStairs extends Block {
 		return this.modelBlock.tickRate();
 	}
 
-	public AxisAlignedBB getSelectedBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
-		return this.modelBlock.getSelectedBoundingBoxFromPool(var1, var2, var3, var4);
+	public AxisAlignedBB getSelectedBoundingBoxFromPool(World world, int x, int y, int z) {
+		return this.modelBlock.getSelectedBoundingBoxFromPool(world, x, y, z);
 	}
 
 	public void velocityToAddToEntity(World var1, int var2, int var3, int var4, Entity var5, Vec3D var6) {
@@ -217,29 +217,29 @@ public class BlockStairs extends Block {
 		return this.modelBlock.canPlaceBlockAt(var1, var2, var3, var4);
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
-		this.onNeighborBlockChange(var1, var2, var3, var4, 0);
-		this.modelBlock.onBlockAdded(var1, var2, var3, var4);
+	public void onBlockAdded(World world, int x, int y, int z) {
+		this.onNeighborBlockChange(world, x, y, z, 0);
+		this.modelBlock.onBlockAdded(world, x, y, z);
 	}
 
-	public void onBlockRemoval(World var1, int var2, int var3, int var4) {
-		this.modelBlock.onBlockRemoval(var1, var2, var3, var4);
+	public void onBlockRemoval(World world, int x, int y, int z) {
+		this.modelBlock.onBlockRemoval(world, x, y, z);
 	}
 
-	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int var6, float var7) {
-		this.modelBlock.dropBlockAsItemWithChance(world, itemStack, x, y, z, var6, var7);
+	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int metadata, float chance) {
+		this.modelBlock.dropBlockAsItemWithChance(world, itemStack, x, y, z, metadata, chance);
 	}
 
-	public void dropBlockAsItem(World var1, ItemStack var2, int var3, int var4, int var5, int var6) {
-		this.modelBlock.dropBlockAsItem(var1, var2, var3, var4, var5, var6);
+	public void dropBlockAsItem(World world, ItemStack itemStack, int x, int y, int z, int metadata) {
+		this.modelBlock.dropBlockAsItem(world, itemStack, x, y, z, metadata);
 	}
 
 	public void onEntityWalking(World var1, int var2, int var3, int var4, Entity var5) {
 		this.modelBlock.onEntityWalking(var1, var2, var3, var4, var5);
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
-		this.modelBlock.updateTick(var1, var2, var3, var4, var5);
+	public void updateTick(World world, int x, int y, int z, Random random) {
+		this.modelBlock.updateTick(world, x, y, z, random);
 	}
 
 	public boolean blockActivated(World var1, int var2, int var3, int var4, EntityPlayer var5) {

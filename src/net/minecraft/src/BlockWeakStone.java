@@ -38,8 +38,8 @@ public class BlockWeakStone extends Block {
 	}
 
 	@Override
-	public int idDropped(int var1, ItemStack var2, Random var3) {
-		return (var1 & 1) == 0 && var1 < MAX_LEVEL ? Item.looseStone.shiftedIndex : Item.gravelChunk.shiftedIndex;
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
+		return (metadata & 1) == 0 && metadata < MAX_LEVEL ? Item.looseStone.shiftedIndex : Item.gravelChunk.shiftedIndex;
 	}
 
 	@Override
@@ -62,8 +62,8 @@ public class BlockWeakStone extends Block {
 		return this.blockIndexInTexture + metadata;
 	}
 
-	public int getBlockTextureFromSide(int var1) {
-		return this.getBlockTextureFromSideAndMetadata(var1, 0);
+	public int getBlockTextureFromSide(int side) {
+		return this.getBlockTextureFromSideAndMetadata(side, 0);
 	}
 
 	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {

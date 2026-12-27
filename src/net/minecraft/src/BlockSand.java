@@ -27,13 +27,13 @@ public class BlockSand extends Block {
 
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
-		this.compact(var1, var2, var3, var4);
-		this.tryToFall(var1, var2, var3, var4);
+	public void onBlockAdded(World world, int x, int y, int z) {
+		this.compact(world, x, y, z);
+		this.tryToFall(world, x, y, z);
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		this.tryToFall(var1, var2, var3, var4);
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		this.tryToFall(world, x, y, z);
 	}
 
 	private void tryToFall(World var1, int var2, int var3, int var4) {
@@ -83,8 +83,8 @@ public class BlockSand extends Block {
 	}
 
 	@Override
-	public int idDropped(int var1, ItemStack held, Random random) {
-		return isItemEfficient(held) ? Block.sand.blockID : Item.sandChunk.shiftedIndex;
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
+		return isItemEfficient(itemStack) ? Block.sand.blockID : Item.sandChunk.shiftedIndex;
 	}
 
 	@Override

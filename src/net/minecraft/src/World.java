@@ -546,20 +546,20 @@ public class World implements IBlockAccess {
 
 	}
 
-	public void notifyBlocksOfNeighborChange(int var1, int var2, int var3, int var4) {
-		this.notifyBlockOfNeighborChange(var1 - 1, var2, var3, var4);
-		this.notifyBlockOfNeighborChange(var1 + 1, var2, var3, var4);
-		this.notifyBlockOfNeighborChange(var1, var2 - 1, var3, var4);
-		this.notifyBlockOfNeighborChange(var1, var2 + 1, var3, var4);
-		this.notifyBlockOfNeighborChange(var1, var2, var3 - 1, var4);
-		this.notifyBlockOfNeighborChange(var1, var2, var3 + 1, var4);
+	public void notifyBlocksOfNeighborChange(int x, int y, int z, int blockID) {
+		this.notifyBlockOfNeighborChange(x - 1, y, z, blockID);
+		this.notifyBlockOfNeighborChange(x + 1, y, z, blockID);
+		this.notifyBlockOfNeighborChange(x, y - 1, z, blockID);
+		this.notifyBlockOfNeighborChange(x, y + 1, z, blockID);
+		this.notifyBlockOfNeighborChange(x, y, z - 1, blockID);
+		this.notifyBlockOfNeighborChange(x, y, z + 1, blockID);
 	}
 
-	private void notifyBlockOfNeighborChange(int var1, int var2, int var3, int var4) {
+	private void notifyBlockOfNeighborChange(int x, int y, int z, int blockID) {
 		if(!this.editingBlocks && !this.multiplayerWorld) {
-			Block var5 = Block.blocksList[this.getBlockId(var1, var2, var3)];
-			if(var5 != null) {
-				var5.onNeighborBlockChange(this, var1, var2, var3, var4);
+			Block block = Block.blocksList[this.getBlockId(x, y, z)];
+			if(block != null) {
+				block.onNeighborBlockChange(this, x, y, z, blockID);
 			}
 		}
 

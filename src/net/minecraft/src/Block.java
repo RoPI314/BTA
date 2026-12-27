@@ -257,21 +257,27 @@ public class Block {
 		tickOnLoad[this.blockID] = var1;
 	}
 
-	public void setBlockBounds(float var1, float var2, float var3, float var4, float var5, float var6) {
-		this.minX = (double)var1;
-		this.minY = (double)var2;
-		this.minZ = (double)var3;
-		this.maxX = (double)var4;
-		this.maxY = (double)var5;
-		this.maxZ = (double)var6;
+	public void setBlockBounds(float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {
+		this.minX = (double)minX;
+		this.minY = (double)minY;
+		this.minZ = (double)minZ;
+		this.maxX = (double)maxX;
+		this.maxY = (double)maxY;
+		this.maxZ = (double)maxZ;
 	}
 
-	public float getBlockBrightness(IBlockAccess var1, int var2, int var3, int var4) {
-		return var1.getBrightness(var2, var3, var4);
+	public float getBlockBrightness(IBlockAccess blockAccess, int x, int y, int z) {
+		return blockAccess.getBrightness(x, y, z);
 	}
 
-	public boolean shouldSideBeRendered(IBlockAccess var1, int var2, int var3, int var4, int var5) {
-		return var5 == 0 && this.minY > 0.0D || var5 == 1 && this.maxY < 1.0D || var5 == 2 && this.minZ > 0.0D || var5 == 3 && this.maxZ < 1.0D || var5 == 4 && this.minX > 0.0D || var5 == 5 && this.maxX < 1.0D || !var1.isBlockNormalCube(var2, var3, var4);
+	public boolean shouldSideBeRendered(IBlockAccess blockAccess, int x, int y, int z, int side) {
+		return side == 0 && this.minY > 0.0D
+				|| side == 1 && this.maxY < 1.0D
+				|| side == 2 && this.minZ > 0.0D
+				|| side == 3 && this.maxZ < 1.0D
+				|| side == 4 && this.minX > 0.0D
+				|| side == 5 && this.maxX < 1.0D
+				|| !blockAccess.isBlockNormalCube(x, y, z);
 	}
 
 	public int getBlockTexture(IBlockAccess blockAccess, int x, int y, int z, int side) {
@@ -282,24 +288,24 @@ public class Block {
 		return this.getBlockTextureFromSide(side);
 	}
 
-	public int getBlockTextureFromSide(int var1) {
+	public int getBlockTextureFromSide(int side) {
 		return this.blockIndexInTexture;
 	}
 
-	public AxisAlignedBB getSelectedBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
-		return AxisAlignedBB.getBoundingBoxFromPool((double)var2 + this.minX, (double)var3 + this.minY, (double)var4 + this.minZ, (double)var2 + this.maxX, (double)var3 + this.maxY, (double)var4 + this.maxZ);
+	public AxisAlignedBB getSelectedBoundingBoxFromPool(World world, int x, int y, int z) {
+		return AxisAlignedBB.getBoundingBoxFromPool((double)x + this.minX, (double)y + this.minY, (double)z + this.minZ, (double)x + this.maxX, (double)y + this.maxY, (double)z + this.maxZ);
 	}
 
-	public void getCollidingBoundingBoxes(World var1, int var2, int var3, int var4, AxisAlignedBB var5, ArrayList var6) {
-		AxisAlignedBB var7 = this.getCollisionBoundingBoxFromPool(var1, var2, var3, var4);
-		if(var7 != null && var5.intersectsWith(var7)) {
-			var6.add(var7);
+	public void getCollidingBoundingBoxes(World world, int x, int y, int z, AxisAlignedBB AABB, ArrayList list) {
+		AxisAlignedBB blockBoundingBox = this.getCollisionBoundingBoxFromPool(world, x, y, z);
+		if(blockBoundingBox != null && AABB.intersectsWith(blockBoundingBox)) {
+			list.add(blockBoundingBox);
 		}
 
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
-		return AxisAlignedBB.getBoundingBoxFromPool((double)var2 + this.minX, (double)var3 + this.minY, (double)var4 + this.minZ, (double)var2 + this.maxX, (double)var3 + this.maxY, (double)var4 + this.maxZ);
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
+		return AxisAlignedBB.getBoundingBoxFromPool((double)x + this.minX, (double)y + this.minY, (double)z + this.minZ, (double)x + this.maxX, (double)y + this.maxY, (double)z + this.maxZ);
 	}
 
 	public boolean isOpaqueCube() {
@@ -314,26 +320,26 @@ public class Block {
 		return true;
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
+	public void updateTick(World world, int x, int y, int z, Random random) {
 	}
 
-	public void randomDisplayTick(World var1, int var2, int var3, int var4, Random var5) {
+	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
 	}
 
 	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
 	}
 
 	public int tickRate() {
 		return 10;
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
+	public void onBlockAdded(World world, int x, int y, int z) {
 	}
 
-	public void onBlockRemoval(World var1, int var2, int var3, int var4) {
+	public void onBlockRemoval(World world, int x, int y, int z) {
 	}
 
 	public int quantityDropped(Random random) {
@@ -348,12 +354,12 @@ public class Block {
 		return -1;
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		return this.blockID;
 	}
 
-	public float blockStrength(EntityPlayer var1) {
-		return this.hardness < 0.0F ? 0.0F : var1.getCurrentPlayerStrVsBlock(this) / this.hardness / 100.0F;
+	public float blockStrength(EntityPlayer player) {
+		return this.hardness < 0.0F ? 0.0F : player.getCurrentPlayerStrVsBlock(this) / this.hardness / 100.0F;
 	}
 
 	public void dropItems(World world, int x, int y, int z, int itemID, int quantity) {
@@ -363,38 +369,66 @@ public class Block {
 
 	}
 
-	public void dropItem(World var1, int var2, int var3, int var4, int var5) {
-		if(var5 > 0) {
-			this.dropItemStack(var1, var2, var3, var4, new ItemStack(var5));
+	public void dropItem(World world, int x, int y, int z, int itemID) {
+		if(itemID > 0) {
+			this.dropItemStack(world, x, y, z, new ItemStack(itemID));
+		}
+	}
+
+	public void dropItemStackFromSide(World world, int x, int y, int z, int side, ItemStack itemStack) {
+		// original position
+		float scatterSize = 0.7F;
+		double dx = (double)(world.rand.nextFloat() * scatterSize) + (double)(1.0F - scatterSize) * 0.5D;
+		double dy = (double)(world.rand.nextFloat() * scatterSize) + (double)(1.0F - scatterSize) * 0.5D;
+		double dz = (double)(world.rand.nextFloat() * scatterSize) + (double)(1.0F - scatterSize) * 0.5D;
+
+		// side handling (flatten along a side)
+		double sx = 0.0D, sy = 0.0D, sz = 0.0D;
+		switch (side) {
+			case 0: sy = 1.0D; dy = 0.0D; break;
+			case 1: sy = -1.0D; dy = 0.0D; break;
+			case 2: sz = 1.0D; dz = 0.0D; break;
+			case 3: sz = -1.0D; dz = 0.0D; break;
+			case 4: sx = 1.0D; dx = 0.0D; break;
+			case 5: sx = -1.0D; dx = 0.0D; break;
 		}
 
+		// move along the side
+		dx += sx * 0.5D;
+		dy += sy * 0.5D;
+		dz += sz * 0.5D;
+
+		// drop the side
+		EntityItem entity = new EntityItem(world, (double)x + dx, (double)y + dy, (double)z + dz, itemStack);
+		entity.delayBeforeCanPickup = 10;
+		world.spawnEntityInWorld(entity);
 	}
 
-	public void dropItemStack(World var1, int var2, int var3, int var4, ItemStack var5) {
-		float var6 = 0.7F;
-		double var7 = (double)(var1.rand.nextFloat() * var6) + (double)(1.0F - var6) * 0.5D;
-		double var9 = (double)(var1.rand.nextFloat() * var6) + (double)(1.0F - var6) * 0.5D;
-		double var11 = (double)(var1.rand.nextFloat() * var6) + (double)(1.0F - var6) * 0.5D;
-		EntityItem var13 = new EntityItem(var1, (double)var2 + var7, (double)var3 + var9, (double)var4 + var11, var5);
-		var13.delayBeforeCanPickup = 10;
-		var1.spawnEntityInWorld(var13);
+	public void dropItemStack(World world, int x, int y, int z, ItemStack itemStack) {
+		float randomRadius = 0.7F;
+		double dx = (double)(world.rand.nextFloat() * randomRadius) + (double)(1.0F - randomRadius) * 0.5D;
+		double dy = (double)(world.rand.nextFloat() * randomRadius) + (double)(1.0F - randomRadius) * 0.5D;
+		double dz = (double)(world.rand.nextFloat() * randomRadius) + (double)(1.0F - randomRadius) * 0.5D;
+		EntityItem entity = new EntityItem(world, (double)x + dx, (double)y + dy, (double)z + dz, itemStack);
+		entity.delayBeforeCanPickup = 10;
+		world.spawnEntityInWorld(entity);
 	}
 
-	public void dropBlockAsItem(World var1, ItemStack var2, int var3, int var4, int var5, int var6) {
-		this.dropBlockAsItemWithChance(var1, var2, var3, var4, var5, var6, 1.0F);
+	public void dropBlockAsItem(World world, ItemStack itemStack, int x, int y, int z, int metadata) {
+		this.dropBlockAsItemWithChance(world, itemStack, x, y, z, metadata, 1.0F);
 	}
 
-	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int var6, float var7) {
+	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int metadata, float chance) {
 		if(!world.multiplayerWorld) {
 			int quantity = this.quantityDropped(world.rand);
 			int quantity1 = this.quantityDropped(itemStack, world.rand);
-			int quantity2 = this.quantityDropped(var6, itemStack, world.rand);
+			int quantity2 = this.quantityDropped(metadata, itemStack, world.rand);
 			quantity = quantity2 > -1 ? quantity2 : (quantity1 > -1 ? quantity1 : (quantity > -1 ? quantity : 1));
 
 			for(int i = 0; i < quantity; ++i) {
-				if(world.rand.nextFloat() <= var7) {
-					int var11 = this.idDropped(var6, itemStack, world.rand);
-					this.dropItem(world, x, y, z, var11);
+				if(world.rand.nextFloat() <= chance) {
+					int itemID = this.idDropped(metadata, itemStack, world.rand);
+					this.dropItem(world, x, y, z, itemID);
 				}
 			}
 		}
@@ -578,8 +612,8 @@ public class Block {
 	public void setBlockBoundsForItemRender() {
 	}
 
-	public void harvestBlock(World var1, ItemStack var2, int var3, int var4, int var5, int var6) {
-		this.dropBlockAsItem(var1, var2, var3, var4, var5, var6);
+	public void harvestBlock(World world, ItemStack itemStack, int x, int y, int z, int var6) {
+		this.dropBlockAsItem(world, itemStack, x, y, z, var6);
 	}
 
 	public boolean canBlockStay(World var1, int var2, int var3, int var4) {

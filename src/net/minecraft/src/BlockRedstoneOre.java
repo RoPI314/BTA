@@ -71,14 +71,14 @@ public class BlockRedstoneOre extends Block {
 
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
+	public void updateTick(World world, int x, int y, int z, Random random) {
 		if(this.glowing) {
-			var1.setBlockWithNotify(var2, var3, var4, unlitID(this.strength));
+			world.setBlockWithNotify(x, y, z, unlitID(this.strength));
 		}
 
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		return Item.redstone.shiftedIndex;
 	}
 
@@ -86,9 +86,9 @@ public class BlockRedstoneOre extends Block {
 		return 4 + random.nextInt(2);
 	}
 
-	public void randomDisplayTick(World var1, int var2, int var3, int var4, Random var5) {
+	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
 		if(this.glowing) {
-			this.sparkle(var1, var2, var3, var4);
+			this.sparkle(world, x, y, z);
 		}
 
 	}

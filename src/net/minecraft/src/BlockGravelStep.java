@@ -7,8 +7,8 @@ public class BlockGravelStep extends BlockFallingStep {
 		super(var1, var2, var3);
 	}
 
-	public int idDropped(int var1, ItemStack held, Random random) {
-		return isItemEfficient(held) ? Block.gravelStep.blockID : Item.gravelChunk.shiftedIndex;
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
+		return isItemEfficient(itemStack) ? Block.gravelStep.blockID : Item.gravelChunk.shiftedIndex;
 	}
 
 	@Override

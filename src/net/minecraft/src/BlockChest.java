@@ -97,8 +97,8 @@ public class BlockChest extends BlockContainer {
 		}
 	}
 
-	public int getBlockTextureFromSide(int var1) {
-		return var1 == 1 ? this.blockIndexInTexture - 1 : (var1 == 0 ? this.blockIndexInTexture - 1 : (var1 == 3 ? this.blockIndexInTexture + 1 : this.blockIndexInTexture));
+	public int getBlockTextureFromSide(int side) {
+		return side == 1 ? this.blockIndexInTexture - 1 : (side == 0 ? this.blockIndexInTexture - 1 : (side == 3 ? this.blockIndexInTexture + 1 : this.blockIndexInTexture));
 	}
 
 	public boolean canPlaceBlockAt(World var1, int var2, int var3, int var4) {
@@ -126,8 +126,8 @@ public class BlockChest extends BlockContainer {
 		return var1.getBlockId(var2, var3, var4) != this.blockID ? false : (var1.getBlockId(var2 - 1, var3, var4) == this.blockID ? true : (var1.getBlockId(var2 + 1, var3, var4) == this.blockID ? true : (var1.getBlockId(var2, var3, var4 - 1) == this.blockID ? true : var1.getBlockId(var2, var3, var4 + 1) == this.blockID)));
 	}
 
-	public void onBlockRemoval(World var1, int var2, int var3, int var4) {
-		TileEntityChest var5 = (TileEntityChest)var1.getBlockTileEntity(var2, var3, var4);
+	public void onBlockRemoval(World world, int x, int y, int z) {
+		TileEntityChest var5 = (TileEntityChest) world.getBlockTileEntity(x, y, z);
 
 		for(int var6 = 0; var6 < var5.getSizeInventory(); ++var6) {
 			ItemStack var7 = var5.getStackInSlot(var6);
@@ -143,17 +143,17 @@ public class BlockChest extends BlockContainer {
 					}
 
 					var7.stackSize -= var11;
-					EntityItem var12 = new EntityItem(var1, (double)((float)var2 + var8), (double)((float)var3 + var9), (double)((float)var4 + var10), new ItemStack(var7.itemID, var11, var7.itemDmg));
+					EntityItem var12 = new EntityItem(world, (double)((float) x + var8), (double)((float) y + var9), (double)((float) z + var10), new ItemStack(var7.itemID, var11, var7.itemDmg));
 					float var13 = 0.05F;
 					var12.motionX = (double)((float)this.random.nextGaussian() * var13);
 					var12.motionY = (double)((float)this.random.nextGaussian() * var13 + 0.2F);
 					var12.motionZ = (double)((float)this.random.nextGaussian() * var13);
-					var1.spawnEntityInWorld(var12);
+					world.spawnEntityInWorld(var12);
 				}
 			}
 		}
 
-		super.onBlockRemoval(var1, var2, var3, var4);
+		super.onBlockRemoval(world, x, y, z);
 	}
 
 	public boolean blockActivated(World var1, int var2, int var3, int var4, EntityPlayer var5) {

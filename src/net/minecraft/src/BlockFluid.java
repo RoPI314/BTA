@@ -26,8 +26,8 @@ public abstract class BlockFluid extends Block {
 		return var1;
 	}
 
-	public int getBlockTextureFromSide(int var1) {
-		return var1 != 0 && var1 != 1 ? this.blockIndexInTexture + 1 : this.blockIndexInTexture;
+	public int getBlockTextureFromSide(int side) {
+		return side != 0 && side != 1 ? this.blockIndexInTexture + 1 : this.blockIndexInTexture;
 	}
 
 	protected int getFlowDecay(World var1, int var2, int var3, int var4) {
@@ -59,12 +59,12 @@ public abstract class BlockFluid extends Block {
 		return var2 && var1 == 0;
 	}
 
-	public boolean shouldSideBeRendered(IBlockAccess var1, int var2, int var3, int var4, int var5) {
-		Material var6 = var1.getBlockMaterial(var2, var3, var4);
-		return var6 == this.material ? false : (var6 == Material.ice ? false : (var5 == 1 ? true : super.shouldSideBeRendered(var1, var2, var3, var4, var5)));
+	public boolean shouldSideBeRendered(IBlockAccess blockAccess, int x, int y, int z, int side) {
+		Material var6 = blockAccess.getBlockMaterial(x, y, z);
+		return var6 == this.material ? false : (var6 == Material.ice ? false : (side == 1 ? true : super.shouldSideBeRendered(blockAccess, x, y, z, side)));
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		return null;
 	}
 
@@ -72,7 +72,7 @@ public abstract class BlockFluid extends Block {
 		return 4;
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		return 0;
 	}
 
@@ -173,33 +173,33 @@ public abstract class BlockFluid extends Block {
 		return this.material == Material.water ? 5 : (this.material == Material.lava ? 30 : 0);
 	}
 
-	public float getBlockBrightness(IBlockAccess var1, int var2, int var3, int var4) {
-		float var5 = var1.getBrightness(var2, var3, var4);
-		float var6 = var1.getBrightness(var2, var3 + 1, var4);
+	public float getBlockBrightness(IBlockAccess blockAccess, int x, int y, int z) {
+		float var5 = blockAccess.getBrightness(x, y, z);
+		float var6 = blockAccess.getBrightness(x, y + 1, z);
 		return var5 > var6 ? var5 : var6;
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
-		super.updateTick(var1, var2, var3, var4, var5);
+	public void updateTick(World world, int x, int y, int z, Random random) {
+		super.updateTick(world, x, y, z, random);
 	}
 
 	public int getRenderBlockPass() {
 		return this.material == Material.water ? 1 : 0;
 	}
 
-	public void randomDisplayTick(World var1, int var2, int var3, int var4, Random var5) {
-		if(this.material == Material.water && var5.nextInt(64) == 0) {
-			int var6 = var1.getBlockMetadata(var2, var3, var4);
+	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
+		if(this.material == Material.water && random.nextInt(64) == 0) {
+			int var6 = world.getBlockMetadata(x, y, z);
 			if(var6 > 0 && var6 < 8) {
-				var1.playSoundEffect((double)((float)var2 + 0.5F), (double)((float)var3 + 0.5F), (double)((float)var4 + 0.5F), "liquid.water", var5.nextFloat() * 0.25F + 12.0F / 16.0F, var5.nextFloat() * 1.0F + 0.5F);
+				world.playSoundEffect((double)((float) x + 0.5F), (double)((float) y + 0.5F), (double)((float) z + 0.5F), "liquid.water", random.nextFloat() * 0.25F + 12.0F / 16.0F, random.nextFloat() * 1.0F + 0.5F);
 			}
 		}
 
-		if(this.material == Material.lava && var1.getBlockMaterial(var2, var3 + 1, var4) == Material.air && !var1.isBlockNormalCube(var2, var3 + 1, var4) && var5.nextInt(100) == 0) {
-			double var12 = (double)((float)var2 + var5.nextFloat());
-			double var8 = (double)var3 + this.maxY;
-			double var10 = (double)((float)var4 + var5.nextFloat());
-			var1.spawnParticle("lava", var12, var8, var10, 0.0D, 0.0D, 0.0D);
+		if(this.material == Material.lava && world.getBlockMaterial(x, y + 1, z) == Material.air && !world.isBlockNormalCube(x, y + 1, z) && random.nextInt(100) == 0) {
+			double var12 = (double)((float) x + random.nextFloat());
+			double var8 = (double) y + this.maxY;
+			double var10 = (double)((float) z + random.nextFloat());
+			world.spawnParticle("lava", var12, var8, var10, 0.0D, 0.0D, 0.0D);
 		}
 
 	}
@@ -217,12 +217,12 @@ public abstract class BlockFluid extends Block {
 		return var5.xCoord == 0.0D && var5.zCoord == 0.0D ? -1000.0D : Math.atan2(var5.zCoord, var5.xCoord) - Math.PI * 0.5D;
 	}
 
-	public void onBlockAdded(World var1, int var2, int var3, int var4) {
-		this.checkForHarden(var1, var2, var3, var4);
+	public void onBlockAdded(World world, int x, int y, int z) {
+		this.checkForHarden(world, x, y, z);
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		this.checkForHarden(var1, var2, var3, var4);
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		this.checkForHarden(world, x, y, z);
 	}
 
 	private void checkForHarden(World var1, int var2, int var3, int var4) {

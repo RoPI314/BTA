@@ -9,7 +9,7 @@ public class BlockSnow extends Block {
 		this.setTickOnLoad(true);
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		return null;
 	}
 
@@ -26,8 +26,8 @@ public class BlockSnow extends Block {
 		return var5 != 0 && Block.blocksList[var5].isOpaqueCube() ? var1.getBlockMaterial(var2, var3 - 1, var4).getIsSolid() : false;
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		this.canSnowStay(var1, var2, var3, var4);
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		this.canSnowStay(world, x, y, z);
 	}
 
 	private boolean canSnowStay(World var1, int var2, int var3, int var4) {
@@ -39,12 +39,12 @@ public class BlockSnow extends Block {
 		}
 	}
 
-	public void harvestBlock(World var1, ItemStack var2, int var3, int var4, int var5, int var6) {
-		this.dropItem(var1, var3, var4, var5, Item.snowball.shiftedIndex);
-		var1.setBlockWithNotify(var3, var4, var5, 0);
+	public void harvestBlock(World world, ItemStack itemStack, int x, int y, int z, int var6) {
+		this.dropItem(world, x, y, z, Item.snowball.shiftedIndex);
+		world.setBlockWithNotify(x, y, z, 0);
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
 		return Item.snowball.shiftedIndex;
 	}
 
@@ -52,16 +52,16 @@ public class BlockSnow extends Block {
 		return 1;
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
-		if(var1.getSavedLightValue(EnumSkyBlock.Block, var2, var3, var4) > 11) {
-			this.dropBlockAsItem(var1, (ItemStack)null, var2, var3, var4, var1.getBlockMetadata(var2, var3, var4));
-			var1.setBlockWithNotify(var2, var3, var4, 0);
+	public void updateTick(World world, int x, int y, int z, Random random) {
+		if(world.getSavedLightValue(EnumSkyBlock.Block, x, y, z) > 11) {
+			this.dropBlockAsItem(world, (ItemStack)null, x, y, z, world.getBlockMetadata(x, y, z));
+			world.setBlockWithNotify(x, y, z, 0);
 		}
 
 	}
 
-	public boolean shouldSideBeRendered(IBlockAccess var1, int var2, int var3, int var4, int var5) {
-		Material var6 = var1.getBlockMaterial(var2, var3, var4);
-		return var5 == 1 ? true : (var6 == this.material ? false : super.shouldSideBeRendered(var1, var2, var3, var4, var5));
+	public boolean shouldSideBeRendered(IBlockAccess blockAccess, int x, int y, int z, int side) {
+		Material var6 = blockAccess.getBlockMaterial(x, y, z);
+		return side == 1 ? true : (var6 == this.material ? false : super.shouldSideBeRendered(blockAccess, x, y, z, side));
 	}
 }

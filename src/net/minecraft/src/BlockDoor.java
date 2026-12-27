@@ -47,14 +47,14 @@ public class BlockDoor extends Block {
 		return 7;
 	}
 
-	public AxisAlignedBB getSelectedBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
-		this.setBlockBoundsBasedOnState(var1, var2, var3, var4);
-		return super.getSelectedBoundingBoxFromPool(var1, var2, var3, var4);
+	public AxisAlignedBB getSelectedBoundingBoxFromPool(World world, int x, int y, int z) {
+		this.setBlockBoundsBasedOnState(world, x, y, z);
+		return super.getSelectedBoundingBoxFromPool(world, x, y, z);
 	}
 
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World var1, int var2, int var3, int var4) {
-		this.setBlockBoundsBasedOnState(var1, var2, var3, var4);
-		return super.getCollisionBoundingBoxFromPool(var1, var2, var3, var4);
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
+		this.setBlockBoundsBasedOnState(world, x, y, z);
+		return super.getCollisionBoundingBoxFromPool(world, x, y, z);
 	}
 
 	public void setBlockBoundsBasedOnState(IBlockAccess var1, int var2, int var3, int var4) {
@@ -140,43 +140,43 @@ public class BlockDoor extends Block {
 
 	}
 
-	public void onNeighborBlockChange(World var1, int var2, int var3, int var4, int var5) {
-		int var6 = var1.getBlockMetadata(var2, var3, var4);
+	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
+		int var6 = world.getBlockMetadata(x, y, z);
 		if((var6 & 8) != 0) {
-			if(var1.getBlockId(var2, var3 - 1, var4) != this.blockID) {
-				var1.setBlockWithNotify(var2, var3, var4, 0);
+			if(world.getBlockId(x, y - 1, z) != this.blockID) {
+				world.setBlockWithNotify(x, y, z, 0);
 			}
 
-			if(var5 > 0 && Block.blocksList[var5].canProvidePower()) {
-				this.onNeighborBlockChange(var1, var2, var3 - 1, var4, var5);
+			if(blockID > 0 && Block.blocksList[blockID].canProvidePower()) {
+				this.onNeighborBlockChange(world, x, y - 1, z, blockID);
 			}
 		} else {
 			boolean var7 = false;
-			if(var1.getBlockId(var2, var3 + 1, var4) != this.blockID) {
-				var1.setBlockWithNotify(var2, var3, var4, 0);
+			if(world.getBlockId(x, y + 1, z) != this.blockID) {
+				world.setBlockWithNotify(x, y, z, 0);
 				var7 = true;
 			}
 
-			if(!var1.isBlockNormalCube(var2, var3 - 1, var4)) {
-				var1.setBlockWithNotify(var2, var3, var4, 0);
+			if(!world.isBlockNormalCube(x, y - 1, z)) {
+				world.setBlockWithNotify(x, y, z, 0);
 				var7 = true;
-				if(var1.getBlockId(var2, var3 + 1, var4) == this.blockID) {
-					var1.setBlockWithNotify(var2, var3 + 1, var4, 0);
+				if(world.getBlockId(x, y + 1, z) == this.blockID) {
+					world.setBlockWithNotify(x, y + 1, z, 0);
 				}
 			}
 
 			if(var7) {
-				this.dropBlockAsItem(var1, (ItemStack)null, var2, var3, var4, var6);
-			} else if(var5 > 0 && Block.blocksList[var5].canProvidePower()) {
-				boolean var8 = var1.isBlockIndirectlyGettingPowered(var2, var3, var4) || var1.isBlockIndirectlyGettingPowered(var2, var3 + 1, var4);
-				this.onPoweredBlockChange(var1, var2, var3, var4, var8);
+				this.dropBlockAsItem(world, (ItemStack)null, x, y, z, var6);
+			} else if(blockID > 0 && Block.blocksList[blockID].canProvidePower()) {
+				boolean var8 = world.isBlockIndirectlyGettingPowered(x, y, z) || world.isBlockIndirectlyGettingPowered(x, y + 1, z);
+				this.onPoweredBlockChange(world, x, y, z, var8);
 			}
 		}
 
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
-		return (var1 & 8) != 0 ? 0 : (this.material == Material.iron ? Item.doorSteel.shiftedIndex : Item.doorWood.shiftedIndex);
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
+		return (metadata & 8) != 0 ? 0 : (this.material == Material.iron ? Item.doorSteel.shiftedIndex : Item.doorWood.shiftedIndex);
 	}
 
 	public MovingObjectPosition collisionRayTrace(World var1, int var2, int var3, int var4, Vec3D var5, Vec3D var6) {

@@ -15,15 +15,15 @@ public class BlockCrops extends BlockFlower {
 		return var1 == Block.tilledField.blockID;
 	}
 
-	public void updateTick(World var1, int var2, int var3, int var4, Random var5) {
-		super.updateTick(var1, var2, var3, var4, var5);
-		if(var1.getBlockLightValue(var2, var3 + 1, var4) >= 9) {
-			int var6 = var1.getBlockMetadata(var2, var3, var4);
+	public void updateTick(World world, int x, int y, int z, Random random) {
+		super.updateTick(world, x, y, z, random);
+		if(world.getBlockLightValue(x, y + 1, z) >= 9) {
+			int var6 = world.getBlockMetadata(x, y, z);
 			if(var6 < 7) {
-				float var7 = this.getGrowthRate(var1, var2, var3, var4);
-				if(var5.nextInt((int)(100.0F / var7)) == 0) {
+				float var7 = this.getGrowthRate(world, x, y, z);
+				if(random.nextInt((int)(100.0F / var7)) == 0) {
 					++var6;
-					var1.setBlockMetadataWithNotify(var2, var3, var4, var6);
+					world.setBlockMetadataWithNotify(x, y, z, var6);
 				}
 			}
 		}
@@ -99,9 +99,9 @@ public class BlockCrops extends BlockFlower {
 
 	}
 
-	public int idDropped(int var1, ItemStack var2, Random var3) {
-		System.out.println("Get resource: " + var1);
-		return var1 == 7 ? Item.wheat.shiftedIndex : -1;
+	public int idDropped(int metadata, ItemStack itemStack, Random randomg) {
+		System.out.println("Get resource: " + metadata);
+		return metadata == 7 ? Item.wheat.shiftedIndex : -1;
 	}
 
 	public int quantityDropped(Random random) {
