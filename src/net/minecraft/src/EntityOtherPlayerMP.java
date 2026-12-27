@@ -23,7 +23,7 @@ public class EntityOtherPlayerMP extends EntityPlayer {
 		this.renderDistanceWeight = 10.0D;
 	}
 
-	public boolean attackEntityFrom(Entity attacker, int damage) {
+	public boolean attackEntityFrom(Entity attacker, int damage, String deathMessage) {
 		return true;
 	}
 

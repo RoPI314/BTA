@@ -245,7 +245,12 @@ public class EntityPlayer extends EntityLiving {
 		return 0.12F;
 	}
 
-	public boolean attackEntityFrom(Entity attacker, int damage) {
+	public boolean attackEntityFrom(Entity attacker, int damage, String deathMessage) {
+		// /kill ignores armor and invulnerability frames
+		if(damage >= 1000000) {
+			return super.attackEntityFrom(attacker, damage, deathMessage);
+		}
+
 		this.entityAge = 0;
 		if(this.health <= 0) {
 			return false;
@@ -271,7 +276,7 @@ public class EntityPlayer extends EntityLiving {
 			this.inventory.damageArmor(damage);
 			damage = var4 / 25;
 			this.damageRemainder = var4 % 25;
-			return damage == 0 ? false : super.attackEntityFrom(attacker, damage);
+			return damage == 0 ? false : super.attackEntityFrom(attacker, damage, deathMessage);
 		}
 	}
 

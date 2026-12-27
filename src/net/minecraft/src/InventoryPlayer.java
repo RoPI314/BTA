@@ -310,27 +310,15 @@ public class InventoryPlayer implements IInventory {
 	}
 
 	public int getTotalArmorValue() {
-		int var1 = 0;
-		int var2 = 0;
-		int var3 = 0;
+		int total = 0;
 
-		for(int var4 = 0; var4 < this.armorInventory.length; ++var4) {
-			if(this.armorInventory[var4] != null && this.armorInventory[var4].getItem() instanceof ItemArmor) {
-				int var5 = this.armorInventory[var4].getMaxDamage();
-				int var6 = this.armorInventory[var4].itemDmg;
-				int var7 = var5 - var6;
-				var2 += var7;
-				var3 += var5;
-				int var8 = ((ItemArmor)this.armorInventory[var4].getItem()).damageReduceAmount;
-				var1 += var8;
+		for(int i = 0; i < this.armorInventory.length; ++i) {
+			if(this.armorInventory[i] != null && this.armorInventory[i].getItem() instanceof ItemArmor) {
+				total += ((ItemArmor)this.armorInventory[i].getItem()).damageReduceAmount;
 			}
 		}
 
-		if(var3 == 0) {
-			return 0;
-		} else {
-			return (var1 - 1) * var2 / var3 + 1;
-		}
+		return total;
 	}
 
 	public void damageArmor(int var1) {
