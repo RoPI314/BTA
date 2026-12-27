@@ -23,7 +23,7 @@ public class BlockSapling extends BlockFlower {
 				}
 
 				if(!((WorldGenerator)worldGenTree).generate(world, random, x, y, z)) {
-					world.setBlock(x, y, z, this.blockID);
+					world.setBlockAndMetadata(x, y, z, this.blockID, 15);
 				}
 			}
 		}
