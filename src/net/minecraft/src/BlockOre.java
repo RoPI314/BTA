@@ -31,10 +31,10 @@ public class BlockOre extends Block {
 		return Block.stone.blockID;
 	}
 
-	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
+	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata, int side) {
 		int dropID = this.idDropped(metadata, player.getCurrentEquippedItem(), world.rand);
 		if(dropID > 0) {
-			this.dropItems(world, x, y, z, dropID, 1);
+			this.dropItems(world, x, y, z, dropID, 1, side);
 		}
 		world.setBlockAndMetadata(x, y, z, BlockWeakStone.idForStrength(this.strength), BlockWeakStone.ORE_LEFTOVER_METADATA);	}
 

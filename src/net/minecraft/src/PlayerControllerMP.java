@@ -38,7 +38,7 @@ public class PlayerControllerMP extends PlayerController {
 		}
 
 		if(var7 && this.mc.thePlayer.canHarvestBlock(Block.blocksList[var5])) {
-			Block.blocksList[var5].dropBlockAsItem(this.mc.theWorld, var8, var1, var2, var3, var6);
+			Block.blocksList[var5].dropBlockAsItem(this.mc.theWorld, var8, var1, var2, var3, var6, var4);
 		}
 
 		return var7;

@@ -27,7 +27,7 @@ public class PlayerController {
 		boolean var8 = var5.setBlockWithNotify(var1, var2, var3, 0);
 		if(var6 != null && var8) {
 			this.mc.sndManager.playSound(var6.stepSound.getBreakSound(), (float)var1 + 0.5F, (float)var2 + 0.5F, (float)var3 + 0.5F, (var6.stepSound.getVolume() + 1.0F) / 2.0F, var6.stepSound.getPitch() * 0.8F);
-			var6.onBlockDestroyedByPlayer(var5, this.mc.thePlayer, var1, var2, var3, var7);
+			var6.onBlockDestroyedByPlayer(var5, this.mc.thePlayer, var1, var2, var3, var7, var4);
 		}
 
 		return var8;

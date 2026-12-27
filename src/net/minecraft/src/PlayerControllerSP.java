@@ -38,7 +38,7 @@ public class PlayerControllerSP extends PlayerController {
 		}
 
 		if(var7 && var9) {
-			Block.blocksList[var5].harvestBlock(this.mc.theWorld, var8, var1, var2, var3, var6);
+			Block.blocksList[var5].harvestBlock(this.mc.theWorld, var8, var1, var2, var3, var6, var4);
 		}
 
 		return var7;

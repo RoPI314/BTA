@@ -13,7 +13,7 @@ public class BlockTNT extends Block {
 
 	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
 		if(blockID > 0 && Block.blocksList[blockID].canProvidePower() && world.isBlockIndirectlyGettingPowered(x, y, z)) {
-			this.onBlockDestroyedByPlayer(world, (EntityPlayer)null, x, y, z, 0);
+			this.onBlockDestroyedByPlayer(world, (EntityPlayer)null, x, y, z, 0, -1);
 			world.setBlockWithNotify(x, y, z, 0);
 		}
 
@@ -29,7 +29,7 @@ public class BlockTNT extends Block {
 		world.spawnEntityInWorld(var6);
 	}
 
-	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
+	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata, int side) {
 		EntityTNTPrimed var7 = new EntityTNTPrimed(world, (float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F);
 		world.spawnEntityInWorld(var7);
 		world.playSoundAtEntity(var7, "random.fuse", 1.0F, 1.0F);

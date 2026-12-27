@@ -66,7 +66,7 @@ public class BlockWeakStone extends Block {
 		return this.getBlockTextureFromSideAndMetadata(side, 0);
 	}
 
-	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
+	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata, int side) {
 		if(metadata < MAX_LEVEL) {
 			world.setBlockAndMetadata(x, y, z, this.blockID, metadata + 1);
 		}

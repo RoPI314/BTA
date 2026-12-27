@@ -20,7 +20,7 @@ public class BlockDirt extends Block {
 		}
 	}
 
-	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
+	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata, int side) {
 		ItemStack held = player.getCurrentEquippedItem();
 		if (held != null && isItemEfficient(held)) return;
 

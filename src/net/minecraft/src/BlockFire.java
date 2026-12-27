@@ -101,7 +101,7 @@ public class BlockFire extends Block {
 			}
 
 			if(var8) {
-				Block.tnt.onBlockDestroyedByPlayer(var1, (EntityPlayer)null, var2, var3, var4, 0);
+				Block.tnt.onBlockDestroyedByPlayer(var1, (EntityPlayer)null, var2, var3, var4, 0, -1);
 			}
 		}
 

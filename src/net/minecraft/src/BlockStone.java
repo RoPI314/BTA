@@ -24,7 +24,7 @@ public class BlockStone extends Block {
 		return Block.weakStone.blockID;
 	}
 
-	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
+	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata, int side) {
 		world.setBlockAndMetadata(x, y, z, this.getWeakVariantID(), 0);
 	}
 

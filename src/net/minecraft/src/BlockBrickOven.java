@@ -11,23 +11,23 @@ public class BlockBrickOven extends BlockContainer {
 		this.blockIndexInTexture = 108;
 	}
 
-	protected void breakOven(World var1, int var2, int var3, int var4) {
-		this.dropItems(var1, var2, var3, var4, Item.brick.shiftedIndex, 4 + var1.rand.nextInt(7));
+	protected void breakOven(World var1, int var2, int var3, int var4, int side) {
+		this.dropItems(var1, var2, var3, var4, Item.brick.shiftedIndex, 4 + var1.rand.nextInt(7), side);
 		var1.playSoundEffect((double)var2 + 0.5D, (double)var3, (double)var4 + 0.5D, this.stepSound.getStepSound(), (this.stepSound.getVolume() + 1.0F) / 2.0F, this.stepSound.getPitch() * 0.8F);
 		var1.setBlockWithNotify(var2, var3, var4, 0);
 	}
 
-	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
-		this.breakOven(world, x, y, z);
+	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata, int side) {
+		this.breakOven(world, x, y, z, side);
 	}
 
 	public void onBlockDestroyedByExplosion(World world, int x, int y, int z, int metadata) {
-		this.breakOven(world, x, y, z);
+		this.breakOven(world, x, y, z, -1);
 	}
 
 	protected final void checkBlockCoordValid(World var1, int var2, int var3, int var4) {
 		if(!this.canBlockStay(var1, var2, var3, var4)) {
-			this.breakOven(var1, var2, var3, var4);
+			this.breakOven(var1, var2, var3, var4, -1);
 		}
 
 	}

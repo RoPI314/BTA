@@ -7,7 +7,7 @@ public class BlockClayOre extends BlockSand {
 		super(blockID, textureID, -1);
 	}
 
-	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
+	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata, int side) {
 		world.setBlockWithNotify(x, y, z, Block.sand.blockID);
 	}
 

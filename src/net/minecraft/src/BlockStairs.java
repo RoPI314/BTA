@@ -157,8 +157,8 @@ public class BlockStairs extends Block {
 		this.modelBlock.onBlockClicked(var1, var2, var3, var4, var5);
 	}
 
-	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
-		this.modelBlock.onBlockDestroyedByPlayer(world, player, x, y, z, metadata);
+	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata, int side) {
+		this.modelBlock.onBlockDestroyedByPlayer(world, player, x, y, z, metadata, side);
 	}
 
 	public float getBlockBrightness(IBlockAccess blockAccess, int x, int y, int z) {
@@ -226,12 +226,12 @@ public class BlockStairs extends Block {
 		this.modelBlock.onBlockRemoval(world, x, y, z);
 	}
 
-	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int metadata, float chance) {
-		this.modelBlock.dropBlockAsItemWithChance(world, itemStack, x, y, z, metadata, chance);
+	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int metadata, float chance, int side) {
+		this.modelBlock.dropBlockAsItemWithChance(world, itemStack, x, y, z, metadata, chance, side);
 	}
 
-	public void dropBlockAsItem(World world, ItemStack itemStack, int x, int y, int z, int metadata) {
-		this.modelBlock.dropBlockAsItem(world, itemStack, x, y, z, metadata);
+	public void dropBlockAsItem(World world, ItemStack itemStack, int x, int y, int z, int metadata, int side) {
+		this.modelBlock.dropBlockAsItem(world, itemStack, x, y, z, metadata, side);
 	}
 
 	public void onEntityWalking(World var1, int var2, int var3, int var4, Entity var5) {

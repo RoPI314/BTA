@@ -22,7 +22,7 @@ public class BlockStump extends Block {
 
 	}
 
-	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
+	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata, int side) {
 		ItemStack var7 = player != null ? player.getCurrentEquippedItem() : null;
 		if(var7 != null && var7.canHarvestBlock(this)) {
 			this.chisel(world, x, y, z, metadata);

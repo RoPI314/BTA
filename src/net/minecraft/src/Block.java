@@ -326,7 +326,7 @@ public class Block {
 	public void randomDisplayTick(World world, int x, int y, int z, Random random) {
 	}
 
-	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
+	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata, int side) {
 	}
 
 	public void onNeighborBlockChange(World world, int x, int y, int z, int blockID) {
@@ -363,15 +363,23 @@ public class Block {
 	}
 
 	public void dropItems(World world, int x, int y, int z, int itemID, int quantity) {
+		this.dropItems(world, x, y, z, itemID, quantity, -1);
+	}
+
+	public void dropItems(World world, int x, int y, int z, int itemID, int quantity, int side) {
 		for(int var7 = 0; var7 < quantity; ++var7) {
-			this.dropItem(world, x, y, z, itemID);
+			this.dropItem(world, x, y, z, itemID, side);
 		}
 
 	}
 
 	public void dropItem(World world, int x, int y, int z, int itemID) {
+		this.dropItem(world, x, y, z, itemID, -1);
+	}
+
+	public void dropItem(World world, int x, int y, int z, int itemID, int side) {
 		if(itemID > 0) {
-			this.dropItemStack(world, x, y, z, new ItemStack(itemID));
+			this.dropItemStackFromSide(world, x, y, z, side, new ItemStack(itemID));
 		}
 	}
 
@@ -382,21 +390,17 @@ public class Block {
 		double dy = (double)(world.rand.nextFloat() * scatterSize) + (double)(1.0F - scatterSize) * 0.5D;
 		double dz = (double)(world.rand.nextFloat() * scatterSize) + (double)(1.0F - scatterSize) * 0.5D;
 
-		// side handling (flatten along a side)
-		double sx = 0.0D, sy = 0.0D, sz = 0.0D;
+		// Place the item just outside the broken face of the block's bounds.
+		// -1 keeps the random position.
+		double gap = 0.125D; // half the width of an item entity
 		switch (side) {
-			case 0: sy = 1.0D; dy = 0.0D; break;
-			case 1: sy = -1.0D; dy = 0.0D; break;
-			case 2: sz = 1.0D; dz = 0.0D; break;
-			case 3: sz = -1.0D; dz = 0.0D; break;
-			case 4: sx = 1.0D; dx = 0.0D; break;
-			case 5: sx = -1.0D; dx = 0.0D; break;
+			case 0: dy = this.minY - gap; break;
+			case 1: dy = this.maxY + gap; break;
+			case 2: dz = this.minZ - gap; break;
+			case 3: dz = this.maxZ + gap; break;
+			case 4: dx = this.minX - gap; break;
+			case 5: dx = this.maxX + gap; break;
 		}
-
-		// move along the side
-		dx += sx * 0.5D;
-		dy += sy * 0.5D;
-		dz += sz * 0.5D;
 
 		// drop the side
 		EntityItem entity = new EntityItem(world, (double)x + dx, (double)y + dy, (double)z + dz, itemStack);
@@ -405,20 +409,22 @@ public class Block {
 	}
 
 	public void dropItemStack(World world, int x, int y, int z, ItemStack itemStack) {
-		float randomRadius = 0.7F;
-		double dx = (double)(world.rand.nextFloat() * randomRadius) + (double)(1.0F - randomRadius) * 0.5D;
-		double dy = (double)(world.rand.nextFloat() * randomRadius) + (double)(1.0F - randomRadius) * 0.5D;
-		double dz = (double)(world.rand.nextFloat() * randomRadius) + (double)(1.0F - randomRadius) * 0.5D;
-		EntityItem entity = new EntityItem(world, (double)x + dx, (double)y + dy, (double)z + dz, itemStack);
-		entity.delayBeforeCanPickup = 10;
-		world.spawnEntityInWorld(entity);
+		this.dropItemStackFromSide(world, x, y, z, -1, itemStack);
 	}
 
-	public void dropBlockAsItem(World world, ItemStack itemStack, int x, int y, int z, int metadata) {
-		this.dropBlockAsItemWithChance(world, itemStack, x, y, z, metadata, 1.0F);
+	public final void dropBlockAsItem(World world, ItemStack itemStack, int x, int y, int z, int metadata) {
+		this.dropBlockAsItem(world, itemStack, x, y, z, metadata, -1);
 	}
 
-	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int metadata, float chance) {
+	public void dropBlockAsItem(World world, ItemStack itemStack, int x, int y, int z, int metadata, int side) {
+		this.dropBlockAsItemWithChance(world, itemStack, x, y, z, metadata, 1.0F, side);
+	}
+
+	public final void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int metadata, float chance) {
+		this.dropBlockAsItemWithChance(world, itemStack, x, y, z, metadata, chance, -1);
+	}
+
+	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int metadata, float chance, int side) {
 		if(!world.multiplayerWorld) {
 			int quantity = this.quantityDropped(world.rand);
 			int quantity1 = this.quantityDropped(itemStack, world.rand);
@@ -428,7 +434,7 @@ public class Block {
 			for(int i = 0; i < quantity; ++i) {
 				if(world.rand.nextFloat() <= chance) {
 					int itemID = this.idDropped(metadata, itemStack, world.rand);
-					this.dropItem(world, x, y, z, itemID);
+					this.dropItem(world, x, y, z, itemID, side);
 				}
 			}
 		}
@@ -612,8 +618,8 @@ public class Block {
 	public void setBlockBoundsForItemRender() {
 	}
 
-	public void harvestBlock(World world, ItemStack itemStack, int x, int y, int z, int var6) {
-		this.dropBlockAsItem(world, itemStack, x, y, z, var6);
+	public void harvestBlock(World world, ItemStack itemStack, int x, int y, int z, int var6, int side) {
+		this.dropBlockAsItem(world, itemStack, x, y, z, var6, side);
 	}
 
 	public boolean canBlockStay(World var1, int var2, int var3, int var4) {

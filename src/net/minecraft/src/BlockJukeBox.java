@@ -20,9 +20,18 @@ public class BlockJukeBox extends Block {
 	}
 
 	public void ejectRecord(World var1, int var2, int var3, int var4, int var5) {
+		this.ejectRecord(var1, var2, var3, var4, var5, -1);
+	}
+
+	public void ejectRecord(World var1, int var2, int var3, int var4, int var5, int side) {
 		var1.playRecord((String)null, var2, var3, var4);
 		var1.setBlockMetadataWithNotify(var2, var3, var4, 0);
 		int var6 = Item.record13.shiftedIndex + var5 - 1;
+		if(side >= 0) {
+			this.dropItemStackFromSide(var1, var2, var3, var4, side, new ItemStack(var6));
+			return;
+		}
+
 		float var7 = 0.7F;
 		double var8 = (double)(var1.rand.nextFloat() * var7) + (double)(1.0F - var7) * 0.5D;
 		double var10 = (double)(var1.rand.nextFloat() * var7) + (double)(1.0F - var7) * 0.2D + 0.6D;
@@ -32,13 +41,13 @@ public class BlockJukeBox extends Block {
 		var1.spawnEntityInWorld(var14);
 	}
 
-	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int metadata, float chance) {
+	public void dropBlockAsItemWithChance(World world, ItemStack itemStack, int x, int y, int z, int metadata, float chance, int side) {
 		if(!world.multiplayerWorld) {
 			if(metadata > 0) {
-				this.ejectRecord(world, x, y, z, metadata);
+				this.ejectRecord(world, x, y, z, metadata, side);
 			}
 
-			super.dropBlockAsItemWithChance(world, itemStack, x, y, z, metadata, chance);
+			super.dropBlockAsItemWithChance(world, itemStack, x, y, z, metadata, chance, side);
 		}
 
 	}

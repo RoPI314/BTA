@@ -39,8 +39,8 @@ public class BlockSnow extends Block {
 		}
 	}
 
-	public void harvestBlock(World world, ItemStack itemStack, int x, int y, int z, int var6) {
-		this.dropItem(world, x, y, z, Item.snowball.shiftedIndex);
+	public void harvestBlock(World world, ItemStack itemStack, int x, int y, int z, int var6, int side) {
+		this.dropItem(world, x, y, z, Item.snowball.shiftedIndex, side);
 		world.setBlockWithNotify(x, y, z, 0);
 	}
 

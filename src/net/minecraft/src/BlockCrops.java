@@ -82,18 +82,12 @@ public class BlockCrops extends BlockFlower {
 		return 6;
 	}
 
-	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata) {
-		super.onBlockDestroyedByPlayer(world, player, x, y, z, metadata);
+	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata, int side) {
+		super.onBlockDestroyedByPlayer(world, player, x, y, z, metadata, side);
 
 		for(int var7 = 0; var7 < 3; ++var7) {
 			if(world.rand.nextInt(15) <= metadata) {
-				float var8 = 0.7F;
-				float var9 = world.rand.nextFloat() * var8 + (1.0F - var8) * 0.5F;
-				float var10 = world.rand.nextFloat() * var8 + (1.0F - var8) * 0.5F;
-				float var11 = world.rand.nextFloat() * var8 + (1.0F - var8) * 0.5F;
-				EntityItem var12 = new EntityItem(world, (double)((float) x + var9), (double)((float) y + var10), (double)((float) z + var11), new ItemStack(Item.seeds));
-				var12.delayBeforeCanPickup = 10;
-				world.spawnEntityInWorld(var12);
+				this.dropItem(world, x, y, z, Item.seeds.shiftedIndex, side);
 			}
 		}
 
