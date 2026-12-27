@@ -299,3 +299,5 @@ gui.create_world.seed=Seed for the world generator
 gui.create_world.seed_hint=Leave blank for a random seed
 gui.create_world.create=Create New World
 gui.create_world.cancel=Cancel
+gui.create_world.cheats_on=Cheats: ON
+gui.create_world.cheats_off=Cheats: OFF
