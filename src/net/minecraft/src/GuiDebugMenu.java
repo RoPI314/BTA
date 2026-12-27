@@ -135,6 +135,11 @@ public class GuiDebugMenu extends GuiScreen {
 
 		Item item = this.itemAt(mouseX, mouseY);
 		if(item != null && (button == 0 || button == 1)) {
+			if(!this.mc.theWorld.cheatsEnabled) {
+				print("Cheats are disabled in this world");
+				return;
+			}
+
 			int given = DebugCommands.give(this.mc, item, button == 0 ? 1 : item.getItemStackLimit());
 			print("Gave " + given + " x " + item.getDisplayName());
 		}

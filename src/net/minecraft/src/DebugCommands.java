@@ -34,6 +34,8 @@ public class DebugCommands {
 		Command command = commands.get(tokens.get(0).toLowerCase());
 		if(command == null) return "Unknown command: " + tokens.get(0) + " (try help)";
 
+		if(!mc.theWorld.cheatsEnabled && !command.name.equals("help")) return "Cheats are disabled in this world";
+
 		tokens.remove(0);
 		try {
 			return command.run(mc, tokens.toArray(new String[tokens.size()]));

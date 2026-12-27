@@ -67,12 +67,12 @@ public class GuiSelectWorld extends GuiScreen {
 		}
 	}
 
-	public void selectWorld(int worldNumber, long seed) {
+	public void selectWorld(int worldNumber, long seed, boolean cheatsEnabled) {
 		this.mc.displayGuiScreen((GuiScreen)null);
 		if(!this.selected) {
 			this.selected = true;
 			this.mc.playerController = new PlayerControllerSP(this.mc);
-			this.mc.startWorld("World" + worldNumber, seed);
+			this.mc.startWorld("World" + worldNumber, seed, cheatsEnabled);
 			this.mc.displayGuiScreen((GuiScreen)null);
 		}
 	}

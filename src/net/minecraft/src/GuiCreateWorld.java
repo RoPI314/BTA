@@ -8,6 +8,7 @@ public class GuiCreateWorld extends GuiScreen {
     private final int slot;
     private String seedText = "";
     private int cursorCounter = 0;
+    private boolean cheatsEnabled = false;
 
     public GuiCreateWorld(GuiScreen parentScreen, int worldNumber) {
         this.parentScreen = parentScreen;
@@ -21,6 +22,8 @@ public class GuiCreateWorld extends GuiScreen {
                 Localization.get("gui.create_world.create")));
         this.controlList.add(new GuiButton(1, this.width / 2 - 100, this.height / 4 + 132,
                 Localization.get("gui.create_world.cancel")));
+        this.controlList.add(new GuiButton(2, this.width / 2 - 100, this.height / 4 + 84,
+                this.getCheatsLabel()));
     }
 
     public void onGuiClosed() {
@@ -31,13 +34,20 @@ public class GuiCreateWorld extends GuiScreen {
         ++this.cursorCounter;
     }
 
+    private String getCheatsLabel() {
+        return Localization.get(this.cheatsEnabled ? "gui.create_world.cheats_on" : "gui.create_world.cheats_off");
+    }
+
     protected void actionPerformed(GuiButton button) {
         if (!button.enabled) return;
 
         if (button.id == 1) {
             this.mc.displayGuiScreen(this.parentScreen);
         } else if (button.id == 0) {
-            ((GuiSelectWorld)this.parentScreen).selectWorld(this.slot, this.parseSeed());
+            ((GuiSelectWorld)this.parentScreen).selectWorld(this.slot, this.parseSeed(), this.cheatsEnabled);
+        } else if (button.id == 2) {
+            this.cheatsEnabled = !this.cheatsEnabled;
+            button.displayString = this.getCheatsLabel();
         }
     }
 

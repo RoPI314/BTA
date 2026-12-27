@@ -955,7 +955,7 @@ public abstract class Minecraft implements Runnable {
 		this.loadWorld(var1);
 	}
 
-	public void startWorld(String var1, long seed) {
+	public void startWorld(String var1, long seed, boolean cheatsEnabled) {
 		// A save already exists: its stored seed wins, so use the normal path
 		// (this keeps the version warning working)
 		if(World.getLevelData(getMinecraftDir(), var1) != null) {
@@ -963,7 +963,7 @@ public abstract class Minecraft implements Runnable {
 			return;
 		}
 
-		this.loadWorld(var1, seed);
+		this.loadWorld(var1, seed, cheatsEnabled);
 	}
 
 	public void loadWorldAfterWarning(String var1) {
@@ -973,14 +973,15 @@ public abstract class Minecraft implements Runnable {
 	}
 
 	public void loadWorld(String var1) {
-		this.loadWorld(var1, (new Random()).nextLong());
+		this.loadWorld(var1, (new Random()).nextLong(), false);
 	}
 
-	public void loadWorld(String var1, long seed) {
+	public void loadWorld(String var1, long seed, boolean cheatsEnabled) {
 		this.changeWorld1((World)null);
 		System.gc();
 		World var2 = new World(new File(getMinecraftDir(), "saves"), var1, seed);
 		if(var2.isNewWorld) {
+			var2.cheatsEnabled = cheatsEnabled;
 			this.changeWorld(var2, Localization.get("gui.level_generating"));
 		} else {
 			this.changeWorld(var2, Localization.get("gui.level_loading"));
