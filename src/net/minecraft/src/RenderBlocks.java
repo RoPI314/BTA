@@ -2004,10 +2004,6 @@ public class RenderBlocks {
 
 	/** The block to draw in 3D for this item ID, or null to draw its flat icon. */
 	public static Block getBlockToRender(int itemID) {
-		// door items borrow the model of the block they place
-		if(itemID == Item.doorWood.shiftedIndex) return Block.doorWood;
-		if(itemID == Item.doorSteel.shiftedIndex) return Block.doorSteel;
-
 		if(itemID < 256 && renderItemIn3d(Block.blocksList[itemID].getRenderType())) return Block.blocksList[itemID];
 		return null;
 	}
