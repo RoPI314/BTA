@@ -76,7 +76,7 @@ public abstract class Minecraft implements Runnable {
 
 	public static int RESPAWN_RADIUS = 2500;
 
-	public static String version = "0.4.1";
+	public static String version = "0.4.2";
 	public static String githubURL = "https://github.com/RoPI314/BTA";
 
 	public Minecraft(Component var1, Canvas var2, MinecraftApplet var3, int var4, int var5, boolean var6) {
