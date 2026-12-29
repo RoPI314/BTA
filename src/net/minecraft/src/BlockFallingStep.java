@@ -11,6 +11,12 @@ public class BlockFallingStep extends BlockSand {
 		this.fullBlockID = var3;
 	}
 
+	protected BlockFallingStep(int blockID, int textureID, int fullBlockID, Material material) {
+		super(blockID, textureID, blockID, material);
+		this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F);
+		this.fullBlockID = fullBlockID;
+	}
+
 	public boolean isOpaqueCube() {
 		return false;
 	}

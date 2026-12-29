@@ -23,5 +23,6 @@ public class RecipesMaterials {
 		// Ores
 		CM.addShapelessRecipe(new ItemStack(Item.coal, 1), "coal_dust", "coal_dust");
 		CM.addShapelessRecipe(new ItemStack(Item.ironChunk, 1), "iron_dust", "iron_dust");
+		CM.addShapelessRecipe(new ItemStack(Item.goldChunk, 1), "gold_dust", "gold_dust");
 	}
 }

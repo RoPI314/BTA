@@ -4,7 +4,7 @@ public class RecipesTools {
 	public void addRecipes(CraftingManager CM) {
 		// Misc.
 		CM.addRecipe(new ItemStack(Item.firePlough, 1), new Object[]{"##", Character.valueOf('#'), "stick"});
-		CM.addShapelessRecipe(new ItemStack(Item.sinewExtraction, 1), "sharp_stone", "pork_cooked", "pork_cooked");
+		CM.addShapelessRecipe(new ItemStack(Item.sinewExtraction, 1), "sharp_stone", "#minecraft:porkchop", "#minecraft:porkchop");
 		CM.addRecipe(new ItemStack(Item.unlitTorch, 1), new Object[]{"X", "#", Character.valueOf('X'), "coal", Character.valueOf('#'), "stick"});
 		CM.addShapelessRecipe(new ItemStack(Item.striker, 1), "flint", "iron_nugget");
 
@@ -20,7 +20,7 @@ public class RecipesTools {
 		CM.addRecipe(
 				new ItemStack(Item.shovelStone, 1),
                 " A", "BC",
-                Character.valueOf('A'), "loose_stone",
+                Character.valueOf('A'), "#bta:rock",
                 Character.valueOf('B'), "#minecraft:string",
                 Character.valueOf('C'), "stick");
 
@@ -28,7 +28,7 @@ public class RecipesTools {
 		CM.addRecipe(
 				new ItemStack(Item.axeStone, 1),
                 "AB", "AC",
-                Character.valueOf('A'), "loose_stone",
+                Character.valueOf('A'), "#bta:rock",
                 Character.valueOf('B'), "#minecraft:string",
                 Character.valueOf('C'), "stick");
 
@@ -36,7 +36,7 @@ public class RecipesTools {
 		CM.addRecipe(
 				new ItemStack(Item.pickaxeStone, 1),
                 "AAA", "BC ", " C ",
-                Character.valueOf('A'), "loose_stone",
+                Character.valueOf('A'), "#bta:rock",
                 Character.valueOf('B'), "#minecraft:string",
                 Character.valueOf('C'), "stick");
 
@@ -44,7 +44,7 @@ public class RecipesTools {
 		CM.addRecipe(
 				new ItemStack(Item.hoeStone, 1),
                 "AC ", "BC ", " C ",
-                Character.valueOf('A'), "loose_stone",
+                Character.valueOf('A'), "#bta:rock",
                 Character.valueOf('B'), "#minecraft:string",
                 Character.valueOf('C'), "stick");
 

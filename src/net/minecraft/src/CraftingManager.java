@@ -23,12 +23,26 @@ public class CraftingManager {
 		(new RecipesArmor()).addRecipes(this);
 		(new RecipesMaterials()).addRecipes(this);
 
+		// Loose Cobblestone Recipes
+		this.addRecipe(new ItemStack(Block.looseCobblestoneStep, 1), "##", "##", Character.valueOf('#'), "loose_stone");
+		this.addRecipe(new ItemStack(Block.looseCobblestoneDeepslateStep, 1), "##", "##", Character.valueOf('#'), "loose_deepslate");
+		this.addRecipe(new ItemStack(Block.looseCobblestoneBlackstoneStep, 1), "##", "##", Character.valueOf('#'), "loose_blackstone");
+		this.addRecipe(new ItemStack(Block.looseCobblestoneStep, 4), "##", Character.valueOf('#'), "loose_cobblestone");
+		this.addRecipe(new ItemStack(Block.looseCobblestoneDeepslateStep, 4), "##", Character.valueOf('#'), "loose_cobblestone_deepslate");
+		this.addRecipe(new ItemStack(Block.looseCobblestoneBlackstoneStep, 4), "##", Character.valueOf('#'), "loose_cobblestone_blackstone");
+		this.addShapelessRecipe(new ItemStack(Block.looseCobblestone, 1), "loose_cobblestone_step", "loose_cobblestone_step");
+		this.addShapelessRecipe(new ItemStack(Block.looseCobblestoneDeepslate, 1), "loose_cobblestone_deepslate_step", "loose_cobblestone_deepslate_step");
+		this.addShapelessRecipe(new ItemStack(Block.looseCobblestoneBlackstone, 1), "loose_cobblestone_blackstone_step", "loose_cobblestone_blackstone_step");
+		this.addRecipe(new ItemStack(Item.looseStone, 8), "#", Character.valueOf('#'), "loose_cobblestone");
+		this.addRecipe(new ItemStack(Item.looseDeepslate, 8), "#", Character.valueOf('#'), "loose_cobblestone_deepslate");
+		this.addRecipe(new ItemStack(Item.looseBlackstone, 8), "#", Character.valueOf('#'), "loose_cobblestone_blackstone");
+
 		this.addRecipe(new ItemStack(Item.paper, 3), new Object[]{"###", Character.valueOf('#'), "reed"});
 		this.addRecipe(new ItemStack(Item.book, 1), new Object[]{"#", "#", "#", Character.valueOf('#'), "paper"});
 		this.addRecipe(new ItemStack(Block.fence, 2), new Object[]{"###", "###", Character.valueOf('#'), "stick"});
 		this.addRecipe(new ItemStack(Block.jukebox, 1), new Object[]{"###", "#X#", "###", Character.valueOf('#'), "planks", Character.valueOf('X'), "diamond"});
 		this.addRecipe(new ItemStack(Block.bookshelf, 1), new Object[]{"###", "XXX", "###", Character.valueOf('#'), "planks", Character.valueOf('X'), "book"});
-		this.addRecipe(new ItemStack(Block.cloth, 1), new Object[]{"###", "###", "###", Character.valueOf('#'), "silk"});
+		this.addRecipe(new ItemStack(Block.cloth, 1), new Object[]{"###", "###", "###", Character.valueOf('#'), "#minecraft:string"});
 		this.addRecipe(new ItemStack(Block.tnt, 1), new Object[]{"X#X", "#X#", "X#X", Character.valueOf('X'), "gunpowder", Character.valueOf('#'), "sand"});
 		this.addRecipe(new ItemStack(Block.stairSingle, 3), new Object[]{"###", Character.valueOf('#'), "cobblestone"});
 		this.addRecipe(new ItemStack(Block.ladder, 2), new Object[]{"#S#", "###", "#S#", Character.valueOf('#'), "stick", Character.valueOf('S'), "#minecraft:string"});
@@ -55,15 +69,15 @@ public class CraftingManager {
 		this.addRecipe(new ItemStack(Block.pressurePlateStone, 1), new Object[]{"###", Character.valueOf('#'), "stone"});
 		this.addRecipe(new ItemStack(Block.pressurePlateWood, 1), new Object[]{"###", Character.valueOf('#'), "planks"});
 
-		this.addRecipe(new ItemStack(Block.looseDirtStep, 1), new Object[]{"##", "##", Character.valueOf('#'), "dirt_chunk"});
-		this.addRecipe(new ItemStack(Block.looseDirtStep, 4), new Object[]{"##", Character.valueOf('#'), "loose_dirt"});
-		this.addRecipe(new ItemStack(Block.looseDirt, 1), new Object[]{"#", "#", Character.valueOf('#'), "loose_dirt_step"});
-		this.addRecipe(new ItemStack(Block.sandStep, 1), new Object[]{"##", "##", Character.valueOf('#'), "sand_chunk"});
-		this.addRecipe(new ItemStack(Block.sandStep, 4), new Object[]{"##", Character.valueOf('#'), "sand"});
-		this.addRecipe(new ItemStack(Block.sand, 1), new Object[]{"#", "#", Character.valueOf('#'), "sand_step"});
-		this.addRecipe(new ItemStack(Block.gravelStep, 1), new Object[]{"##", "##", Character.valueOf('#'), "gravel_chunk"});
-		this.addRecipe(new ItemStack(Block.gravelStep, 4), new Object[]{"##", Character.valueOf('#'), "gravel"});
-		this.addRecipe(new ItemStack(Block.gravel, 1), new Object[]{"#", "#", Character.valueOf('#'), "gravel_step"});
+		this.addRecipe(new ItemStack(Block.looseDirtStep, 1), "##", "##", Character.valueOf('#'), "dirt_chunk");
+		this.addRecipe(new ItemStack(Block.looseDirtStep, 4), "##", Character.valueOf('#'), "loose_dirt");
+		this.addShapelessRecipe(new ItemStack(Block.looseDirt, 1), "loose_dirt_step", "loose_dirt_step");
+		this.addRecipe(new ItemStack(Block.sandStep, 1), "##", "##", Character.valueOf('#'), "sand_chunk");
+		this.addRecipe(new ItemStack(Block.sandStep, 4), "##", Character.valueOf('#'), "sand");
+		this.addShapelessRecipe(new ItemStack(Block.sand, 1), "sand_step", "sand_step");
+		this.addRecipe(new ItemStack(Block.gravelStep, 1), "##", "##", Character.valueOf('#'), "gravel_chunk");
+		this.addRecipe(new ItemStack(Block.gravelStep, 4), "##", Character.valueOf('#'), "gravel");
+		this.addShapelessRecipe(new ItemStack(Block.gravel, 1), "gravel_step", "gravel_step");
 
 		this.addRecipe(new ItemStack(Item.dirtChunk, 4), new Object[]{"#", Character.valueOf('#'), "loose_dirt_step"});
 		this.addRecipe(new ItemStack(Item.dirtChunk, 8), new Object[]{"#", Character.valueOf('#'), "loose_dirt"});

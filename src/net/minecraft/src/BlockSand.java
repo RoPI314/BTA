@@ -11,6 +11,11 @@ public class BlockSand extends Block {
 		this.stepID = stepID;
 	}
 
+	protected BlockSand(int blockID, int textureID, int stepID, Material material) {
+		super(blockID, textureID, material);
+		this.stepID = stepID;
+	}
+
 	protected boolean isItemEfficient(ItemStack held) {
 		return (held != null) && (held.itemID == Item.shovel.shiftedIndex
 				|| held.itemID == Item.shovelDiamond.shiftedIndex);

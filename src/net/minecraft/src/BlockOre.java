@@ -3,8 +3,8 @@ package net.minecraft.src;
 import java.util.Random;
 
 public class BlockOre extends Block {
-	// Tiles to the right of the base ore texture for each stone strength
-	public static final int TEXTURE_STRIDE = 1;
+	// Tiles upwards of the base ore texture for each stone strength
+	public static final int TEXTURE_STRIDE = -16;
 
 	public final int strength;
 	private final int baseOreID;
@@ -29,6 +29,16 @@ public class BlockOre extends Block {
 		if (this.strength == 1) return Block.deepslate.blockID;
 		if (this.strength == 2) return Block.blackstone.blockID;
 		return Block.stone.blockID;
+	}
+
+	// BTW bases ore mining speed on the ore's tier, not the stone layer
+	@Override
+	public float blockStrength(EntityPlayer player) {
+		int needed = 0; // coal
+		if (this.baseOreID == Block.oreIron.blockID) needed = 1;
+		else if (this.baseOreID == Block.oreGold.blockID || this.baseOreID == Block.oreDiamond.blockID) needed = 2;
+
+		return BlockWeakStone.miningSpeed(player, this.hardness, needed, true);
 	}
 
 	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata, int side) {

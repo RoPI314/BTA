@@ -13,7 +13,9 @@ public class ItemPickaxe extends ItemTool {
 			Block.oreCoalBlackstone, Block.oreIronBlackstone, Block.oreGoldBlackstone, Block.oreDiamondBlackstone, Block.oreRedstoneBlackstone, Block.oreRedstoneBlackstoneGlowing,
 			Block.blockGold,
 			Block.blockDiamond,
-			Block.ice
+			Block.ice,
+			Block.looseCobblestone, Block.looseCobblestoneDeepslate, Block.looseCobblestoneBlackstone,
+			Block.looseCobblestoneStep, Block.looseCobblestoneDeepslateStep, Block.looseCobblestoneBlackstoneStep
 	};
 
 	private int harvestLevel;

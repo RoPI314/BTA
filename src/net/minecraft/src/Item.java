@@ -74,8 +74,8 @@ public class Item {
 	public static Item bootsGold = (new ItemArmor(61, 1, 4, 3)).setIconIndex(52).setItemName("boots_gold");
 
 	public static Item flint = (new Item(62)).setIconIndex(6).setItemName("flint");
-	public static Item porkRaw = (new ItemFood(63, 2)).setIconIndex(87).setItemName("pork_raw");
-	public static Item porkCooked = (new ItemFood(64, 7)).setIconIndex(88).setItemName("pork_cooked");
+	public static Item porkRaw = (new ItemFood(63, 2)).setIconIndex(87).setItemName("pork_raw").addTag("minecraft:porkchop");
+	public static Item porkCooked = (new ItemFood(64, 7)).setIconIndex(88).setItemName("pork_cooked").addTag("minecraft:porkchop");
 	public static Item painting = (new ItemPainting(65)).setIconIndex(26).setItemName("painting");
 	public static Item appleGold = (new ItemFood(66, 42)).setIconIndex(11).setItemName("apple_gold");
 	public static Item sign = (new ItemSign(67)).setIconIndex(42).setItemName("sign");
@@ -107,7 +107,11 @@ public class Item {
 	public static Item sandChunk = (new Item(92)).setIconIndex(29).setItemName("sand_chunk").addTag("bta:chunk");
 	public static Item gravelChunk = (new Item(93)).setIconIndex(45).setItemName("gravel_chunk").addTag("bta:chunk");
 
-	public static Item looseStone = (new Item(94)).setIconIndex(73).setItemName("loose_stone");
+	// TODO: Update these textures!
+	public static Item looseStone = (new Item(94)).setIconIndex(73).setItemName("loose_stone").addTag("bta:rock");
+	public static Item looseDeepslate = (new Item(111)).setIconIndex(73).setItemName("loose_deepslate").addTag("bta:rock");
+	public static Item looseBlackstone = (new Item(112)).setIconIndex(73).setItemName("loose_blackstone").addTag("bta:rock");
+
 	public static Item pointyStick = (new ItemPointyStick(95)).setIconIndex(70).setItemName("pointy_stick");
 	public static Item sharpStone = (new ItemSharpStone(96)).setIconIndex(86).setItemName("sharp_stone");
 	public static Item ironChisel = (new ItemIronChisel(97)).setIconIndex(102).setItemName("iron_chisel");
@@ -123,13 +127,14 @@ public class Item {
 
 	public static Item firePlough = (new ItemFirePlough(107, 250)).setIconIndex(90).setItemName("fire_plough").addTag("bta:firestarter");
 	public static Item sinewExtraction = (new ItemSinewExtraction(108, 250)).setIconIndex(89).setItemName("sinew_extraction");
+	public static Item sinew = (new Item(109)).setIconIndex(105).setItemName("sinew").addTag("minecraft:string");
 
 	public static Item nitre = (new Item(110)).setIconIndex(79).setItemName("nitre").addTag("bta:ore_dust");
 
 	public static Item ironChunk = (new Item(120)).setIconIndex(92).setItemName("iron_chunk").addTag("bta:ore_chunk");
 	public static Item ironNugget = (new Item(121)).setIconIndex(91).setItemName("iron_nugget").addTag("bta:ore_nugget");
 	public static Item goldChunk = (new Item(130)).setIconIndex(108).setItemName("gold_chunk").addTag("bta:ore_chunk");
-	public static Item goldNugget = (new Item(131)).setIconIndex(109).setItemName("gold_nugget").addTag("bta:ore_nugget");
+	public static Item goldNugget = (new Item(131)).setIconIndex(107).setItemName("gold_nugget").addTag("bta:ore_nugget");
 
 	public static Item burntMeat = (new ItemFood(140, 3)).setIconIndex(120).setItemName("burnt_meat").addTag("minecraft:food");
 	public static Item curedMeat = (new ItemFood(141, 3)).setIconIndex(120).setItemName("cured_meat").addTag("minecraft:food");

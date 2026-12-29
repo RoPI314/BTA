@@ -11,9 +11,9 @@ public abstract class Render {
 
 	public abstract void doRender(Entity var1, double var2, double var4, double var6, float var8, float var9);
 
-	protected void loadTexture(String var1) {
+	protected void loadTexture(String texture) {
 		RenderEngine var2 = this.renderManager.renderEngine;
-		var2.bindTexture(var2.getTexture(var1));
+		var2.bindTexture(var2.getTexture(texture));
 	}
 
 	protected void loadDownloadableImageTexture(String var1, String var2) {

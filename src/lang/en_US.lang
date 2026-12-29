@@ -28,50 +28,56 @@ item.silk.name=String
 item.leather.name=Leather
 item.feather.name=Feather
 item.bone.name=Bone
-item.gunpowder.name=Sulphur
+item.gunpowder.name=Gunpowder
 item.nitre.name=Nitre
-item.slime_ball.name=Slime Ball
+item.slime_ball.name=Slimeball
 
 # Materials #
-item.sawdust.name=Sawdust
+item.sawdust.name=Saw Dust
 item.bark.name=Bark
-item.stick.name=Stick
-item.loose_stone.name=Loose Stone
-item.brick.name=Dry Brick
-item.clay.name=Clay Ball
+item.stick.name=Shaft
+item.sinew.name=Sinew
+item.brick.name=Brick
+item.clay.name=Clay
 item.clay.desc=Needs to dry.
 item.flint.name=Flint
-item.reed.name=Reeds
+item.reed.name=Sugar Canes
 
-item.dirt_chunk.name=Chunk of Dirt
-item.sand_chunk.name=Pile of Sand
-item.gravel_chunk.name=Pile of Gravel
+item.loose_stone.name=Stone
+item.loose_deepslate.name=Stone
+item.loose_blackstone.name=Stone
+tag.bta.rock=Rock
+tag.bta.club=Club
+
+item.dirt_chunk.name=Dirt Pile
+item.sand_chunk.name=Sand Pile
+item.gravel_chunk.name=Gravel Pile
 
 # Misc. Tools #
 item.fishing_rod.name=Fishing Rod
 item.unlit_torch.name=Torch
 item.torch.name=Lit Torch
 item.compass.name=Compass
-item.saddle.name=Pig Saddle
+item.saddle.name=Saddle
 item.sinew_extraction.name=Sinew Extraction
 
 # Buckets #
 item.bucket_empty.name=Bucket
-item.bucket_water.name=Bucket of Water
-item.bucket_lava.name=Bucket of Lava
+item.bucket_water.name=Water Bucket
+item.bucket_lava.name=Lava Bucket
 
 # Consumables & Crops #
-item.pork_raw.name=Porkchop
+item.pork_raw.name=Raw Porkchop
 item.pork_cooked.name=Cooked Porkchop
-item.burnt_meat.name=Burnt Meat
+item.burnt_meat.name=Burned Meat
 item.cured_meat.name=Cured Meat
 item.apple_red.name=Apple
 item.apple_gold.name=Golden Apple
-item.bowl_soup.name=Cream of Mushroom
-item.bread.name=Bread Loaf
-item.seeds.name=Wheat Seeds
+item.bowl_soup.name=Mushroom Stew
+item.bread.name=Bread
+item.seeds.name=Seeds
 item.wheat.name=Wheat
-item.bucket_milk.name=Bucket of Milk
+item.bucket_milk.name=Milk
 
 # Tools #
 item.shovel_wood.name=Wooden Shovel
@@ -114,7 +120,7 @@ tag.bta.firestarter=Firestarter
 
 # Chisels #
 item.pointy_stick.name=Pointy Stick
-item.sharp_stone.name=Pointy Stone
+item.sharp_stone.name=Sharp Stone
 item.iron_chisel.name=Iron Chisel
 item.iron_chisel.desc=Can etch and carve.
 tag.minecraft.chisel=Chisel
@@ -129,8 +135,8 @@ tag.minecraft.sword=Sword
 
 # Misc. Weapons #
 item.bow.name=Bow
-item.arrow.name=Iron Arrow
-item.club.name=Wooden Club
+item.arrow.name=Arrow
+item.club.name=Club
 item.bone_club.name=Bone Club
 tag.minecraft.club=Club
 
@@ -139,6 +145,11 @@ item.helmet_leather.name=Leather Cap
 item.plate_leather.name=Leather Shirt
 item.legs_leather.name=Leather Pants
 item.boots_leather.name=Leather Boots
+
+item.helmet_chain.name=Chain Helmet
+item.plate_chain.name=Chain Chestplate
+item.legs_chain.name=Chain Leggings
+item.boots_chain.name=Chain Boots
 
 item.helmet_steel.name=Iron Helmet
 item.plate_steel.name=Iron Chestplate
@@ -151,27 +162,27 @@ item.legs_diamond.name=Diamond Leggings
 item.boots_diamond.name=Diamond Boots
 
 item.helmet_gold.name=Golden Helmet
-item.chest_gold.name=Golden Chestplate
+item.plate_gold.name=Golden Chestplate
 item.legs_gold.name=Golden Leggings
 item.boots_gold.name=Golden Boots
 
 # Ores #
 item.coal_dust.name=Coal Dust
-item.iron_dust.name=Iron Dust
-item.gold_dust.name=Gold Dust
+item.iron_dust.name=Pile of Iron Ore
+item.gold_dust.name=Pile of Gold Ore
 item.coal.name=Coal
-item.iron_chunk.name=Raw Iron
+item.iron_chunk.name=Chunk of Iron Ore
 item.iron_nugget.name=Iron Nugget
-item.gold_chunk.name=Raw Gold
+item.gold_chunk.name=Chunk of Gold Ore
 item.gold_nugget.name=Gold Nugget
 item.diamond.name=Rough Diamond
 item.diamond.desc=Too jagged to use properly.
+item.ingot_diamond.name=Diamond Ingot
 item.ingot_iron.name=Iron Ingot
 item.ingot_gold.name=Gold Ingot
 item.redstone.name=Redstone
 
 # Tiles / Blocks #
-tile.stone.name=Stone
 tile.grass.name=Grass
 tile.dirt.name=Dirt
 tile.cobblestone.name=Cobblestone
@@ -189,48 +200,48 @@ tile.gravel.name=Gravel
 tile.ore_gold.name=Gold Ore
 tile.ore_iron.name=Iron Ore
 tile.ore_coal.name=Coal Ore
-tile.wood.name=Log
+tile.wood.name=Wood
 tile.leaves.name=Leaves
 tile.sponge.name=Sponge
 tile.glass.name=Glass
-tile.cloth.name=Cloth
-tile.plant_yellow.name=Yellow Flower
-tile.plant_red.name=Red Flower
-tile.mushroom_brown.name=Brown Mushroom
-tile.mushroom_red.name=Red Mushroom
-tile.stair_double.name=Double Stone Steps
-tile.stair_single.name=Stone Step
+tile.cloth.name=Wool
+tile.plant_yellow.name=Flower
+tile.plant_red.name=Rose
+tile.mushroom_brown.name=Mushroom
+tile.mushroom_red.name=Mushroom
+tile.stair_double.name=Double Stone Slab
+tile.stair_single.name=Stone Slab
 tile.brick.name=Bricks
 tile.tnt.name=TNT
 tile.bookshelf.name=Bookshelf
-tile.cobblestone_mossy.name=Mossy Cobblestone
+tile.cobblestone_mossy.name=Moss Stone
 tile.obsidian.name=Obsidian
 tile.torch.name=Lit Torch
 item.torch.desc=Hot.
 tile.fire.name=Fire
-tile.mob_spawner.name=Spawner
-tile.stair_compact_wood.name=Wooden Step
+tile.mob_spawner.name=Monster Spawner
+tile.stair_compact_wood.name=Wooden Stairs
 tile.chest.name=Chest
 tile.redstone_wire.name=Redstone Wire
 tile.ore_diamond.name=Diamond Ore
 tile.block_diamond.name=Diamond Block
-tile.workbench.name=Workbench Stump
-tile.crops.name=Wheat Crop
-tile.tilled_field.name=Tilled Dirt
-tile.stone_oven_idle.name=Stone Oven
-tile.stone_oven_active.name=Stone Oven
+tile.workbench.name=Work Stump
+tile.crops.name=Wheat
+tile.tilled_field.name=Farmland
+tile.stone_oven_idle.name=Oven
+tile.stone_oven_active.name=Oven
 tile.sign_standing.name=Sign
 tile.door_wood.name=Wooden Door
 tile.ladder.name=Ladder
-tile.minecart_track.name=Track
-tile.stair_compact_stone.name=Stone Step
+tile.minecart_track.name=Rail
+tile.stair_compact_stone.name=Cobblestone Stairs
 tile.sign_wall.name=Sign
 tile.lever.name=Lever
-tile.pressure_plate_stone.name=Stone Pressure Plate
+tile.pressure_plate_stone.name=Pressure Plate
 tile.door_steel.name=Iron Door
-tile.pressure_plate_wood.name=Wooden Pressure Plate
+tile.pressure_plate_wood.name=Pressure Plate
 tile.ore_redstone.name=Redstone Ore
-tile.ore_redstone_glowing.name=Redstone Ore
+tile.ore_redstone_glowing.name=Redstone Ore (Glowing)
 tile.torch_redstone_idle.name=Redstone Torch
 tile.torch_redstone_active.name=Redstone Torch
 tile.button.name=Button
@@ -238,34 +249,36 @@ tile.snow.name=Snow
 tile.ice.name=Ice
 tile.block_snow.name=Snow
 tile.cactus.name=Cactus
-tile.block_clay.name=Block of Clay
-tile.reed.name=Reeds
+tile.block_clay.name=Clay
+tile.reed.name=Sugar Canes
 tile.jukebox.name=Jukebox
-tile.fence.name=Fencing
+tile.fence.name=Fence
 
 tile.stripped_log.name=Stripped Log
 tile.stump.name=Stump
 tile.clay_ore.name=Clay Ore
 tile.loose_dirt.name=Loose Dirt
-tile.loose_dirt_step.name=Loose Dirt Step
-tile.sand_step.name=Sand Step
-tile.gravel_step.name=Gravel Step
+tile.loose_dirt_step.name=Loose Dirt Slab
+tile.sand_step.name=Sand Slab
+tile.gravel_step.name=Gravel Slab
 tile.clay_brick.name=Wet Brick
 tile.dried_brick.name=Dry Brick
 tile.loose_brick.name=Loose Bricks
-tile.loose_brick_step.name=Loose Brick Step
+tile.loose_brick_step.name=Loose Brick Slab
 tile.brick_oven_idle.name=Brick Oven
 tile.brick_oven_active.name=Brick Oven
 tile.unlit_torch.name=Unlit Torch
 tile.permanent_fire.name=Fire
 tile.reed_roots.name=Reed Roots
+
+tile.stone.name=Stone
 tile.deepslate.name=Deepslate
 tile.blackstone.name=Blackstone
 tile.weak_stone.name=Weak Stone
 tile.weak_deepslate.name=Weak Deepslate
 tile.weak_blackstone.name=Weak Blackstone
 tile.ore_coal_deepslate.name=Deepslate Coal Ore
-tile.ore_coal_blackstone.name=Blackstone Coal 
+tile.ore_coal_blackstone.name=Blackstone Coal Ore
 tile.ore_iron_deepslate.name=Deepslate Iron Ore
 tile.ore_iron_blackstone.name=Blackstone Iron Ore
 tile.ore_gold_deepslate.name=Deepslate Gold Ore
@@ -273,9 +286,15 @@ tile.ore_gold_blackstone.name=Blackstone Gold Ore
 tile.ore_diamond_deepslate.name=Deepslate Diamond Ore
 tile.ore_diamond_blackstone.name=Blackstone Diamond Ore
 tile.ore_redstone_deepslate.name=Deepslate Redstone Ore
-tile.ore_redstone_deepslate_glowing.name=Deepslate Redstone Ore
+tile.ore_redstone_deepslate_glowing.name=Deepslate Redstone Ore (Glowing)
 tile.ore_redstone_blackstone.name=Blackstone Redstone Ore
-tile.ore_redstone_blackstone_glowing.name=Blackstone Redstone Ore
+tile.ore_redstone_blackstone_glowing.name=Blackstone Redstone Ore (Glowing)
+tile.loose_cobblestone.name=Loose Cobblestone
+tile.loose_cobblestone_step.name=Loose Cobblestone Slab
+tile.loose_cobblestone_deepslate.name=Loose Cobblestone
+tile.loose_cobblestone_deepslate_step.name=Loose Cobblestone Slab
+tile.loose_cobblestone_blackstone.name=Loose Cobblestone
+tile.loose_cobblestone_blackstone_step.name=Loose Cobblestone Slab
 
 # In-game GUI #
 gui.container.sort=Sort
@@ -284,7 +303,7 @@ gui.inventory=Inventory
 gui.crafting=Crafting
 gui.craft_result=Result
 gui.brick_oven=Brick Oven
-gui.furnace=Furnace
+gui.furnace=Oven
 gui.chest=Chest
 gui.large_chest=Large Chest
 gui.minecart=Minecart

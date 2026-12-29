@@ -6,6 +6,6 @@ public class ItemSinewExtraction extends ItemKnitting {
 	}
 
 	protected ItemStack onItemKnitted() {
-		return new ItemStack(Item.silk);
+		return new ItemStack(Item.sinew);
 	}
 }

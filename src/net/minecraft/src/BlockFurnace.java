@@ -20,11 +20,11 @@ public class BlockFurnace extends BlockContainer {
 		this.setDefaultDirection(world, x, y, z);
 	}
 
-	private void setDefaultDirection(World var1, int var2, int var3, int var4) {
-		int var5 = var1.getBlockId(var2, var3, var4 - 1);
-		int var6 = var1.getBlockId(var2, var3, var4 + 1);
-		int var7 = var1.getBlockId(var2 - 1, var3, var4);
-		int var8 = var1.getBlockId(var2 + 1, var3, var4);
+	private void setDefaultDirection(World world, int x, int y, int z) {
+		int var5 = world.getBlockId(x, y, z - 1);
+		int var6 = world.getBlockId(x, y, z + 1);
+		int var7 = world.getBlockId(x - 1, y, z);
+		int var8 = world.getBlockId(x + 1, y, z);
 		byte var9 = 3;
 		if(Block.opaqueCubeLookup[var5] && !Block.opaqueCubeLookup[var6]) {
 			var9 = 3;
@@ -42,7 +42,7 @@ public class BlockFurnace extends BlockContainer {
 			var9 = 4;
 		}
 
-		var1.setBlockMetadataWithNotify(var2, var3, var4, var9);
+		world.setBlockMetadataWithNotify(x, y, z, var9);
 	}
 
 	public int getBlockTexture(IBlockAccess blockAccess, int x, int y, int z, int side) {
@@ -82,7 +82,7 @@ public class BlockFurnace extends BlockContainer {
 	}
 
 	public int getBlockTextureFromSide(int side) {
-		return side == 1 ? Block.stone.blockID : (side == 0 ? Block.stone.blockID : (side == 3 ? this.blockIndexInTexture - 1 : this.blockIndexInTexture));
+		return side == 1 ? Block.stone.blockIndexInTexture : (side == 0 ? Block.stone.blockIndexInTexture : (side == 3 ? this.blockIndexInTexture - 1 : this.blockIndexInTexture));
 	}
 
 	public boolean blockActivated(World var1, int var2, int var3, int var4, EntityPlayer var5) {

@@ -40,6 +40,11 @@ public class BlockRedstoneOre extends Block {
 		return Block.oreRedstoneGlowing.blockID;
 	}
 
+	@Override
+	public float blockStrength(EntityPlayer player) {
+		return BlockWeakStone.miningSpeed(player, this.hardness, 2, true);
+	}
+
 	public void onBlockDestroyedByPlayer(World world, EntityPlayer player, int x, int y, int z, int metadata, int side) {
 		world.setBlockAndMetadata(x, y, z, BlockWeakStone.idForStrength(this.strength), BlockWeakStone.ORE_LEFTOVER_METADATA);
 	}
